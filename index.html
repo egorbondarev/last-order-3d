@@ -94,8 +94,11 @@ canvas#cv{position:absolute; inset:0; width:100%; height:100%; display:block; cu
 /* ---------- экраны ---------- */
 .screen{position:absolute; inset:0; display:grid; place-items:center; padding:4cqw;
   background:radial-gradient(ellipse at 50% 40%, rgba(10,11,14,.86), rgba(4,5,6,.96));
-  backdrop-filter:blur(2px); z-index:5}
+  backdrop-filter:blur(2px); z-index:5; overflow:auto; overscroll-behavior:contain}
 .screen.hidden{display:none !important}
+/* на низких окнах меню не обрезается, а прокручивается */
+#deathmatch,#workshop{align-items:start; padding-top:2.4cqw; padding-bottom:2.4cqw}
+#deathmatch .card,#workshop .card{max-height:none}
 .card{max-width:52cqw; color:var(--ink)}
 .card.small{max-width:34cqw; border:1px solid var(--line); padding:2.6cqw 2.8cqw; background:var(--panel)}
 .kicker{font-family:var(--mono); font-size:max(10px,1.05cqw); letter-spacing:.34em; color:var(--rust); margin:0 0 1.6cqw}
@@ -182,6 +185,59 @@ kbd{font-family:var(--mono); font-size:.92em; padding:.12em .5em; border:1px sol
   .mission-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 
+/* ---------- арены, мастерская, редактор ---------- */
+.mission-card{display:grid; gap:.35cqw; padding:1.1cqw 1.2cqw; border:1px solid var(--line);
+  background:rgba(8,9,11,.55); cursor:pointer; text-align:left; color:var(--ink);
+  font-family:var(--mono); font-size:max(10px,1.05cqw); transition:border-color .15s ease, background .15s ease}
+.mission-card:hover{border-color:rgba(217,162,74,.55); background:rgba(217,162,74,.08)}
+.mission-card .m-num{font-size:.82em; letter-spacing:.24em; color:var(--rust)}
+.mission-card .m-name{font-family:var(--sans); font-size:1.15em; letter-spacing:.02em}
+.mission-card .m-state{font-size:.82em; letter-spacing:.1em; color:var(--dim)}
+.mission-card.dm-arena{border-color:rgba(184,73,47,.5); background:rgba(184,73,47,.07)}
+.mission-card.wk-arena{border-color:rgba(120,190,255,.4); background:rgba(120,190,255,.06)}
+.dm-custom{margin:1.6cqw 0 .4cqw; padding-top:1.2cqw; border-top:1px solid var(--line)}
+.dm-custom .mission-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+
+.shop-tabs{display:flex; gap:.6cqw; flex-wrap:wrap; margin:1.2cqw 0 .6cqw}
+.shop-tab{font-family:var(--mono); font-size:max(9px,.92cqw); letter-spacing:.18em; padding:.7cqw 1.1cqw;
+  border:1px solid var(--line); background:rgba(8,9,11,.5); color:var(--dim); cursor:pointer}
+.shop-tab.on{border-color:var(--amber); color:var(--amber); background:rgba(217,162,74,.1)}
+.shop-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.shop-card{cursor:default}
+.shop-acts{display:flex; gap:.4cqw; flex-wrap:wrap; margin-top:.4cqw}
+.shop-act{font-family:var(--mono); font-size:max(8px,.8em); letter-spacing:.14em; padding:.35cqw .7cqw;
+  border:1px solid rgba(236,229,215,.22); background:rgba(236,229,215,.04); color:var(--ink); cursor:pointer}
+.shop-act:hover{border-color:var(--amber); color:var(--amber)}
+.shop-panel{margin:1.2cqw 0; padding:1.2cqw; border:1px solid var(--line); background:rgba(8,9,11,.6)}
+.shop-panel-kicker{font-family:var(--mono); font-size:max(9px,.92cqw); letter-spacing:.26em; color:var(--rust); margin:0 0 .8cqw}
+.shop-panel textarea{width:100%; min-height:9cqw; resize:vertical; font-family:var(--mono); font-size:max(9px,.9cqw);
+  color:var(--ink); background:rgba(4,5,6,.8); border:1px solid var(--line); padding:.8cqw; margin-bottom:.8cqw}
+.shop-empty{font-family:var(--mono); font-size:max(10px,1cqw); line-height:1.7; color:var(--dim); margin:1cqw 0; max-width:58cqw}
+
+/* редактор карт: план сверху */
+#editor{position:absolute; inset:0; z-index:7; display:grid; grid-template-rows:auto 1fr auto;
+  background:radial-gradient(ellipse at 50% 40%, rgba(10,11,14,.97), rgba(4,5,6,.99)); font-family:var(--mono)}
+.ed-bar{display:flex; align-items:center; gap:1.2cqw; flex-wrap:wrap; padding:.9cqw 1.4cqw;
+  background:rgba(8,9,11,.9); border-bottom:1px solid var(--line)}
+.ed-bottom{border-bottom:none; border-top:1px solid var(--line); display:grid; gap:.6cqw}
+.ed-title{font-size:max(9px,.95cqw); letter-spacing:.28em; color:var(--rust)}
+.ed-fields{display:flex; gap:.9cqw; flex-wrap:wrap; align-items:flex-end}
+.ed-fields label{display:grid; gap:.3cqw; font-size:max(8px,.78cqw); letter-spacing:.16em; color:var(--dim)}
+.ed-fields input,.ed-fields select{font-family:var(--mono); font-size:max(10px,1cqw); color:var(--ink);
+  background:rgba(4,5,6,.85); border:1px solid var(--line); padding:.45cqw .7cqw; min-width:11cqw}
+.ed-dirty{font-size:max(8px,.8cqw); letter-spacing:.2em; color:var(--dim)}
+.ed-dirty.dirty{color:var(--amber)}
+.ed-actions{display:flex; gap:.5cqw; flex-wrap:wrap; margin-left:auto}
+.ed-actions .btn{padding:.7cqw 1.1cqw; font-size:max(9px,.9cqw); letter-spacing:.16em}
+.ed-canvas-wrap{position:relative; display:grid; place-items:center; overflow:hidden; padding:1cqw}
+#edCanvas{display:block; background:#15161a; border:1px solid var(--line); cursor:crosshair; box-shadow:0 0 3cqw rgba(0,0,0,.6)}
+.ed-palette{display:flex; gap:.4cqw; flex-wrap:wrap; align-items:center}
+.ed-group{font-size:max(8px,.78cqw); letter-spacing:.2em; color:rgba(155,147,132,.7); margin:.3cqw .5cqw .3cqw 0}
+.ed-tool{font-family:var(--mono); font-size:max(8px,.82cqw); letter-spacing:.14em; padding:.5cqw .8cqw;
+  border:1px solid var(--line); background:rgba(8,9,11,.6); color:var(--dim); cursor:pointer}
+.ed-tool.on{border-color:var(--amber); color:var(--amber); background:rgba(217,162,74,.12)}
+#edHint{font-size:max(9px,.9cqw); letter-spacing:.08em; color:var(--dim); margin:0; line-height:1.6}
+
 </style>
 </head>
 <body>
@@ -260,10 +316,13 @@ kbd{font-family:var(--mono); font-size:.92em; padding:.12em .5em; border:1px sol
         <li><kbd>E</kbd><span>взять / действие</span></li>
         <li><kbd>SHIFT</kbd><span>бег</span></li>
         <li><kbd>ESC</kbd><span>пауза</span></li>
+        <li><kbd>Q / F</kbd><span>сброс снабжения</span></li>
       </ul>
       <div class="menu-actions">
         <button id="startBtn" class="btn">Новая игра</button>
         <button id="selectBtn" class="btn secondary">Выбор миссии</button>
+        <button id="dmBtn" class="btn secondary">Deathmatch</button>
+        <button id="shopBtn" class="btn secondary">Мастерская</button>
         <button id="loadBtn" class="btn secondary">Загрузить</button>
         <button id="settingsBtn" class="btn secondary">Настройки</button>
       </div>
@@ -360,6 +419,108 @@ kbd{font-family:var(--mono); font-size:.92em; padding:.12em .5em; border:1px sol
       </div>
     </div>
   </div>
+
+  <!-- ================= DEATHMATCH ================= -->
+  <div id="deathmatch" class="screen hidden">
+    <div class="card select-card">
+      <p class="kicker">DEATHMATCH · БОТЫ И ИГРОКИ</p>
+      <h2>Одиннадцать арен</h2>
+      <p class="lead" id="dmLead">
+        Против тебя семь бойцов-ботов, матч — до 50 фрагов. Каждую минуту карта обновляется,
+        а в бинокле ровно 12 зарядов снабжения.
+      </p>
+      <div id="dmGrid" class="mission-grid"></div>
+      <div class="dm-custom">
+        <p class="set-kicker">КАРТЫ МАСТЕРСКОЙ</p>
+        <div id="dmCustomGrid" class="mission-grid"></div>
+        <p id="dmCustomHint" class="set-hint"></p>
+      </div>
+      <p id="dmHint" class="select-hint">
+        Бинокль на арене всегда с собой: <kbd>Q</kbd> — сброс боеприпасов, <kbd>F</kbd> — сброс аптечки.
+        Боты дерутся и между собой. Клавиши: <kbd>1—4</kbd> оружие, <kbd>R</kbd> перезарядка, <kbd>ESC</kbd> пауза.
+      </p>
+      <div class="menu-actions">
+        <button id="dmEditBtn" class="btn" type="button">Редактор карт</button>
+        <button id="dmShopBtn" class="btn secondary" type="button">Мастерская</button>
+        <button id="dmBackBtn" class="btn secondary" type="button">Назад</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= МАСТЕРСКАЯ ================= -->
+  <div id="workshop" class="screen hidden">
+    <div class="card select-card">
+      <p class="kicker">МАСТЕРСКАЯ · КАРТЫ ДЛЯ DEATHMATCH</p>
+      <h2>Мастерская</h2>
+      <p class="lead" id="shopLead">
+        Карты, собранные здесь, лежат в браузере и играются как арены Deathmatch:
+        боты, 12 зарядов снабжения, обновление каждую минуту.
+      </p>
+      <div class="shop-tabs" id="shopTabs"></div>
+      <div id="shopGrid" class="mission-grid shop-grid"></div>
+      <div id="shopShare" class="shop-panel hidden">
+        <p class="shop-panel-kicker" id="shopShareTitle">ПОДЕЛИТЬСЯ КАРТОЙ</p>
+        <textarea id="shopCode" readonly spellcheck="false"></textarea>
+        <div class="menu-actions">
+          <button id="shopLinkBtn" class="btn secondary" type="button">Скопировать ссылку</button>
+          <button id="shopFileBtn" class="btn secondary" type="button">Скачать .json</button>
+          <button id="shopGhBtn" class="btn secondary" type="button">Отправить в GitHub</button>
+          <button id="shopShareCloseBtn" class="btn ghost" type="button">Закрыть</button>
+        </div>
+        <p id="shopShareHint" class="set-hint"></p>
+      </div>
+      <div id="shopImportBox" class="shop-panel hidden">
+        <p class="shop-panel-kicker">ИМПОРТ КАРТЫ</p>
+        <textarea id="shopImportCode" spellcheck="false" placeholder="Вставь код карты или ссылку вида …/#map=…"></textarea>
+        <div class="menu-actions">
+          <button id="shopImportDoBtn" class="btn" type="button">Добавить</button>
+          <button id="shopImportFileBtn" class="btn secondary" type="button">Открыть файл .json</button>
+          <button id="shopImportCloseBtn" class="btn ghost" type="button">Закрыть</button>
+        </div>
+        <input id="shopImportFile" type="file" accept=".json,application/json" class="hidden" />
+        <p id="shopImportHint" class="set-hint"></p>
+      </div>
+      <p id="shopHint" class="select-hint"></p>
+      <div class="menu-actions">
+        <button id="shopNewBtn" class="btn" type="button">Создать карту</button>
+        <button id="shopImportBtn" class="btn secondary" type="button">Импорт кода</button>
+        <button id="shopRefreshBtn" class="btn secondary" type="button">Обновить</button>
+        <button id="shopHowBtn" class="btn ghost hidden" type="button">Как публиковать</button>
+        <button id="shopBackBtn" class="btn secondary" type="button">Назад</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= РЕДАКТОР КАРТ ================= -->
+  <div id="editor" class="hidden">
+    <div class="ed-bar ed-top">
+      <span class="ed-title">РЕДАКТОР КАРТ · DEATHMATCH</span>
+      <div class="ed-fields">
+        <label>НАЗВАНИЕ<input id="edTitle" type="text" maxlength="40" value="Новая арена" /></label>
+        <label>АВТОР<input id="edAuthor" type="text" maxlength="24" /></label>
+        <label>ПОЛ<select id="edTheme">
+          <option value="asphalt">АСФАЛЬТ</option>
+          <option value="concrete">БЕТОН</option>
+          <option value="dirt">ЗЕМЛЯ</option>
+          <option value="grass">ТРАВА</option>
+          <option value="sand">ПЕСОК</option>
+        </select></label>
+      </div>
+      <span id="edDirty" class="ed-dirty">СОХРАНЕНО</span>
+      <div class="ed-actions">
+        <button id="edTestBtn" class="btn" type="button">Тест · играть</button>
+        <button id="edSaveBtn" class="btn secondary" type="button">Сохранить</button>
+        <button id="edUndoBtn" class="btn secondary" type="button">Отмена</button>
+        <button id="edClearBtn" class="btn ghost" type="button">Очистить</button>
+        <button id="edBackBtn" class="btn ghost" type="button">В мастерскую</button>
+      </div>
+    </div>
+    <div class="ed-canvas-wrap"><canvas id="edCanvas"></canvas></div>
+    <div class="ed-bar ed-bottom">
+      <p id="edHint"></p>
+      <div class="ed-palette" id="edPalette"></div>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -410,7 +571,14 @@ const els = {
   soundToggle: $('soundToggle'), shakeToggle: $('shakeToggle'), sensToggle: $('sensToggle'),
   briefKicker: $('briefKicker'), briefTitle: $('briefTitle'), briefText: $('briefText'), briefBody: $('briefBody'),
   endKicker: $('endKicker'), endTitle: $('endTitle'), endText: $('endText'), endStats: $('endStats'),
-  pauseMeta: $('pauseMeta'), nextBtn: $('nextBtn')
+  pauseMeta: $('pauseMeta'), nextBtn: $('nextBtn'),
+  deathmatch: $('deathmatch'), workshop: $('workshop'), editor: $('editor'),
+  dmGrid: $('dmGrid'), dmLead: $('dmLead'), dmHint: $('dmHint'),
+  dmCustomGrid: $('dmCustomGrid'), dmCustomHint: $('dmCustomHint'),
+  shopTabs: $('shopTabs'), shopGrid: $('shopGrid'), shopLead: $('shopLead'), shopHint: $('shopHint'),
+  shopShare: $('shopShare'), shopShareTitle: $('shopShareTitle'), shopCode: $('shopCode'), shopShareHint: $('shopShareHint'),
+  shopImportBox: $('shopImportBox'), shopImportCode: $('shopImportCode'), shopImportHint: $('shopImportHint'),
+  shopImportFile: $('shopImportFile'), shopHowBtn: $('shopHowBtn')
 };
 
 /* ---------- математика ---------- */
@@ -1263,6 +1431,35 @@ function propDefault(p) {
   return g;
 }
 
+/* вода: тёмная гладь ниже уровня пола, по краям — откосы */
+function propWater(p) {
+  const g = new THREE.Group();
+  const w = p.w * S, d = p.h * S;
+  const surf = new THREE.Mesh(new THREE.PlaneGeometry(w, d),
+    new THREE.MeshStandardMaterial({
+      color: 0x16262e, roughness: .18, metalness: .55,
+      transparent: true, opacity: .92
+    }));
+  surf.rotation.x = -Math.PI / 2;
+  surf.position.y = 4;
+  g.add(surf);
+  /* блики на воде */
+  for (let i = 0; i < 18; i++) {
+    const s = glow(0x9ad0e8, rand(40, 120), .16);
+    s.position.set(rand(-w / 2, w / 2), 8, rand(-d / 2, d / 2));
+    g.add(s);
+  }
+  /* низкие откосы-парапеты по длинным сторонам */
+  if (w > d) {
+    g.add(box(w, 22, 12, mat('concrete', 0x3a382e, .96), 0, 11, -d / 2 + 6));
+    g.add(box(w, 22, 12, mat('concrete', 0x3a382e, .96), 0, 11, d / 2 - 6));
+  } else {
+    g.add(box(12, 22, d, mat('concrete', 0x3a382e, .96), -w / 2 + 6, 11, 0));
+    g.add(box(12, 22, d, mat('concrete', 0x3a382e, .96), w / 2 - 6, 11, 0));
+  }
+  return g;
+}
+
 const PROP_BUILDERS = {
   counter: propCounter, shelf: propShelf, table: propTable, rubble: propRubble,
   pillar: propPillar, crate: propCrate, barrel: propBarrel, dumpster: propDumpster,
@@ -1275,7 +1472,7 @@ const PROP_BUILDERS = {
   press: propPress, facwall: propFacwall, cityup: propCityup, citydown: propCityup,
   vent: propVent, tank: propTank, duct: propDuct, ant: propAnt, elev: propElev,
   col: propCol, bldg: propBldg, fuel: propFuel, tower: propTower, pit: propPit,
-  flood: propFlood, dado: propDado, sofa: propSofa, plant: propPlant
+  flood: propFlood, dado: propDado, sofa: propSofa, plant: propPlant, water: propWater
 };
 
 /* ---------------- темы уровней ---------------- */
@@ -1843,6 +2040,7 @@ function fireWeapon() {
   const w = wcfg();
   const st = wcur();
   if (PLAYER.reloading > 0 || PLAYER.fireCd > 0 || PLAYER.dead) return;
+  if (DMGAME.on && DMGAME.deadT > 0) return;
   if (!st.owned) return;
   if (st.mag <= 0) {
     if (st.reserve > 0) startReload();
@@ -1890,7 +2088,8 @@ function fireWeapon() {
     const vDrop = Math.tan(pitch) * distCm;
     const ey = EYE + vDrop;
     if (best) {
-      damageEnemy(best, w.dmg, PLAYER.x, PLAYER.y, 'player');
+      if (best.isBot) dmDamageBot(best, w.dmg, null, dx, dy);
+      else damageEnemy(best, w.dmg, PLAYER.x, PLAYER.y, 'player');
       spawnBlood(wx(hitX), ey, wz(hitY), Math.atan2(dy, dx));
     } else if (bestTarget) {
       damageTarget(bestTarget, w.dmg);
@@ -1946,7 +2145,8 @@ function hurtPlayer(n) {
   sfx.hurt();
   if (PLAYER.hp <= 0) {
     PLAYER.hp = 0;
-    playerDown();
+    if (DMGAME.on) dmPlayerDown();
+    else playerDown();
   }
   updateHud();
 }
@@ -2037,6 +2237,8 @@ function bindInput() {
     if (e.code === 'Digit4') switchWeapon('smg');
     if (e.code === 'KeyR') startReload();
     if (e.code === 'KeyE') interact();
+    if (e.code === 'KeyQ') dropSupply('ammo');
+    if (e.code === 'KeyF') dropSupply('medkit');
     if (e.code === 'Space') e.preventDefault();
   });
   window.addEventListener('keyup', e => { keys[e.code] = false; });
@@ -2073,6 +2275,7 @@ function requestLock() {
 /* ---------------- обновление игрока ---------------- */
 function updatePlayer(dt) {
   if (PLAYER.dead) { syncCamera(); return; }
+  if (DMGAME.on && DMGAME.deadT > 0) { syncCamera(); return; }   /* снят: ждём возрождения */
   PLAYER.invuln = Math.max(0, PLAYER.invuln - dt);
   PLAYER.fireCd = Math.max(0, PLAYER.fireCd - dt);
   PLAYER.recoil = Math.max(0, PLAYER.recoil - dt * 6);
@@ -2509,6 +2712,7 @@ function destroyTarget(t) {
 }
 
 function updateTargets(dt) {
+  if (DMGAME.on) return;   /* на арене техникой управляет режим Deathmatch */
   for (const t of TARGETS) {
     if (t.dead) continue;
     const dx = PLAYER.x - t.x, dy = PLAYER.y - t.y;
@@ -2840,6 +3044,7 @@ function unlockedCount() {
 }
 function writeSave() {
   if (!GAME.mission) return;
+  if (DMGAME.on) { toast('Deathmatch не сохраняется — прогресс кампании не тронут.', 2400); return; }
   const st = {
     v: 1, mission: GAME.mission, hp: PLAYER.hp, bottles: PLAYER.bottles, weapon: PLAYER.weapon,
     weapons: {}, binocs: PLAYER.binocs, at: Date.now()
@@ -2897,6 +3102,14 @@ function updateObjectives() {
   ).join('');
 }
 function updateWaveHud() {
+  if (DMGAME.on) {
+    els.missionTag.textContent = 'DEATHMATCH';
+    els.waveLabel.textContent = 'ФРАГИ';
+    els.waveNum.textContent = DMGAME.score.you + ' / ' + DM.killTarget;
+    els.waveLeft.textContent = '· обновление ' + Math.ceil(Math.max(0, DMGAME.refreshT)) + ' с' +
+      (DMGAME.deadT > 0 ? ' · возрождение ' + Math.ceil(DMGAME.deadT) : '');
+    return;
+  }
   const id = LEVEL.id;
   const label = id === 'bar' ? 'ВОЛНА' : (id === 'village' ? 'ПВО' : (id === 'roof' ? 'МИНОМЁТЫ' : (id === 'fort' ? 'БРОНЯ' : (id === 'res' ? 'ЭТАЖ' : 'РУБЕЖ'))));
   els.waveLabel.textContent = label;
@@ -2912,19 +3125,22 @@ function updateWaveHud() {
 }
 
 /* ---------------- экраны ---------------- */
+const SCREENS = ['menu', 'select', 'settings', 'pause', 'brief', 'end', 'deathmatch', 'workshop'];
 function showScreen(name) {
-  ['menu', 'select', 'settings', 'pause', 'brief', 'end'].forEach(n => {
+  SCREENS.forEach(n => {
     const el = els[n];
     if (el) el.classList.toggle('hidden', n !== name);
   });
+  if (els.editor) els.editor.classList.add('hidden');
   if (name !== 'pause' && name !== 'brief' && name !== 'end') {
     els.hud.classList.add('hidden');
   }
 }
 function hideScreens() {
-  ['menu', 'select', 'settings', 'pause', 'brief', 'end'].forEach(n => {
+  SCREENS.forEach(n => {
     if (els[n]) els[n].classList.add('hidden');
   });
+  if (els.editor) els.editor.classList.add('hidden');
   els.hud.classList.remove('hidden');
 }
 
@@ -2984,6 +3200,7 @@ function openBrief(id) {
 
 /* ---------------- проблемы / завершение ---------------- */
 function playerDown() {
+  if (DMGAME.on) { dmPlayerDown(); return; }
   GAME.over = true;
   PLAYER.dead = true;
   if (document.exitPointerLock) document.exitPointerLock();
@@ -3038,7 +3255,9 @@ function togglePause() {
     GAME.state = 'pause';
     if (document.exitPointerLock) document.exitPointerLock();
     showScreen('pause');
-    els.pauseMeta.textContent = TITLES[GAME.mission].toUpperCase() + ' · СЛОЖНОСТЬ ' + DIFF.list[SETTINGS.difficulty].name;
+    els.pauseMeta.textContent = DMGAME.on
+      ? 'DEATHMATCH · ' + (LEVEL.dm ? LEVEL.dm.title.toUpperCase() : 'АРЕНА') + ' · ' + DMGAME.score.you + ' ФРАГОВ'
+      : TITLES[GAME.mission].toUpperCase() + ' · СЛОЖНОСТЬ ' + DIFF.list[SETTINGS.difficulty].name;
     sfx.click();
   } else if (GAME.state === 'pause') {
     resumeGame();
@@ -3114,11 +3333,12 @@ function objDone(id) {
   return !!(o && o.done);
 }
 
-function resetPlayer(id) {
+function resetPlayer(id, dm) {
   PLAYER.x = 400; PLAYER.y = 600; PLAYER.yaw = -Math.PI / 2; PLAYER.pitch = 0;
   PLAYER.hp = 100; PLAYER.maxhp = 100; PLAYER.bottles = 0; PLAYER.dead = false;
   PLAYER.invuln = 0; PLAYER.recoil = 0; PLAYER.kick = 0; PLAYER.bob = 0;
   PLAYER.weapon = 'pistol'; PLAYER.reloading = 0; PLAYER.fireCd = 0;
+  PLAYER.lastHitBy = null;
   PLAYER.weapons = {
     pistol: { owned: false, mag: 0, reserve: 0 },
     plasma: { owned: false, mag: 0, reserve: 0 },
@@ -3126,6 +3346,20 @@ function resetPlayer(id) {
     smg: { owned: false, mag: 0, reserve: 0 }
   };
   PLAYER.binocs = false;
+  if (dm) {
+    /* арена: всё оружие сразу, бинокль с зарядами снабжения */
+    PLAYER.weapons = {
+      pistol: { owned: true, mag: 8, reserve: 60 },
+      plasma: { owned: true, mag: 20, reserve: 60 },
+      shotgun: { owned: true, mag: 6, reserve: 30 },
+      smg: { owned: true, mag: 32, reserve: 160 }
+    };
+    PLAYER.weapon = 'smg';
+    PLAYER.bottles = 2;
+    PLAYER.binocs = true;
+    buildViewGun('smg');
+    return;
+  }
   const n = ORDER.indexOf(id) + 1;
   if (n >= 2) { PLAYER.weapons.pistol = { owned: true, mag: 8, reserve: 24 }; }
   if (n >= 3) { PLAYER.weapons.plasma = { owned: true, mag: 20, reserve: 40 }; PLAYER.weapon = 'plasma'; }
@@ -3247,6 +3481,7 @@ function spawnResStuff(def) {
 
 /* ---------------- запуск миссии ---------------- */
 function startMission(id) {
+  dmStop();
   GAME.mission = id;
   GAME.completed = false;
   GAME.over = false;
@@ -3542,13 +3777,19 @@ let lastT = 0, hudT = 0, syncT = 0, lightT = 0;
 function update(dt) {
   STATS.time += dt;
   updatePlayer(dt);
-  updateEnemies(dt);
-  updateTargets(dt);
-  directorUpdate(dt);
+  if (DMGAME.on) {
+    /* арена Deathmatch: свои боты, техника и обновление карты */
+    updateDm(dt);
+    dmUpdateTargets(dt);
+  } else {
+    updateEnemies(dt);
+    updateTargets(dt);
+    directorUpdate(dt);
+    checkMissionUnlock();
+  }
   updateMolotovs(dt);
   updateEffects(dt);
   updateRain(dt);
-  checkMissionUnlock();
   updateHint();
   HELI.forEach(h => { if (h.rotor) h.rotor.rotation.y += dt * 26; });
 
@@ -3563,7 +3804,11 @@ function update(dt) {
   }
 
   syncT += dt;
-  if (syncT > .35) { syncT = 0; syncMission(); updateWaveHud(); }
+  if (syncT > .35) {
+    syncT = 0;
+    if (!DMGAME.on) syncMission();
+    updateWaveHud();
+  }
 
   if (toastT > 0) {
     toastT -= dt;
@@ -3586,6 +3831,7 @@ function frame(now) {
 
 /* ---------------- события миссий ---------------- */
 onKill = function (e) {
+  if (DMGAME.on) return;
   syncMission();
   if (GAME.mission === 'bar') {
     /* выпадение спирта из мародёров */
@@ -3596,9 +3842,11 @@ onKill = function (e) {
 };
 onTargetDown = function (t) {
   spawnSpark(t.mesh.position.x, 120, t.mesh.position.z, 0xffa040, 30, 340);
+  if (DMGAME.on) return;
   syncMission();
 };
 onPickup = function (type) {
+  if (DMGAME.on) return;
   if (GAME.mission === 'bar' && (type === 'bottle' || type === 'whiskey')) {
     GAME.bottlesGot = (GAME.bottlesGot || 0) + (type === 'whiskey' ? 1 : 1);
   }
@@ -3644,6 +3892,7 @@ function bindMenus() {
     startMission(PROGRESS.saved.mission);
   });
   $('menuBtn').addEventListener('click', () => {
+    dmStop();
     GAME.state = 'menu';
     GAME.mission = null;
     showScreen('menu');
@@ -3651,16 +3900,21 @@ function bindMenus() {
     renderMissionSelect();
     if (document.exitPointerLock) document.exitPointerLock();
   });
-  $('againBtn').addEventListener('click', () => startMission(GAME.mission));
+  $('againBtn').addEventListener('click', () => {
+    if (DMGAME.on) enterDm(GAME.mission);
+    else startMission(GAME.mission);
+  });
   $('nextBtn').addEventListener('click', () => {
     const n = $('nextBtn').dataset.next;
     if (n) startMission(n);
   });
   $('endMenuBtn').addEventListener('click', () => {
+    dmStop();
     GAME.state = 'menu';
     GAME.mission = null;
     showScreen('menu');
     renderMissionSelect();
+    renderDmCustom();
   });
   els.soundToggle.addEventListener('click', () => {
     SETTINGS.sound = !SETTINGS.sound;
@@ -3686,11 +3940,16 @@ function bindMenus() {
 function boot() {
   readSettings();
   loadProgress();
+  shopLoad();
   bindInput();
   bindMenus();
+  bindWorkshopUi();
   renderSettings();
   renderSaveMeta();
   renderMissionSelect();
+  renderDeathmatch();
+  const shared = shopReadLocation();
+  if (shared) toast('Карта из ссылки добавлена: «' + shared.map.title + '».', 3200);
   resize();
   showScreen('menu');
   /* пустая сцена для меню: тихий фон */
@@ -3720,10 +3979,2128 @@ function boot() {
     killAll: () => { ENEMIES.forEach(e => { if (!e.dead) damageEnemy(e, 9999, PLAYER.x, PLAYER.y, 'player'); }); },
     winNow: () => { DIRECTOR.done = true; unlockExit(); },
     complete: () => missionComplete(),
+    DMGAME: DMGAME, DM: DM, SHOP: SHOP, DM_ARENAS: DM_ARENAS,
+    enterDm: (id) => enterDm(id), dmStart: () => enterDm('dm_bar'),
+    editorOpen: (m) => editorOpen(m), wkPlay: (m) => wkPlay(m),
+    dmBots: () => ENEMIES.filter(e => e.isBot).map(e => ({ n: e.name, k: e.roster ? e.roster.kills : 0, hp: e.hp })),
+    dmFrag: (n) => { DMGAME.score.you += (n || 1); dmCheckFrags(); syncDmObjectives(); },
     look(x, y, yaw, pitch) { PLAYER.x = x; PLAYER.y = y; PLAYER.yaw = yaw; PLAYER.pitch = pitch || 0; syncCamera(); }
   };
 }
 
+
+/* ============================================================
+   DEATHMATCH · БОТЫ-«ИГРОКИ», ТАБЛО, ВОЗРОЖДЕНИЕ
+   Порт из 2D-версии: 7 ботов с именами и классами, фраги
+   до 50, возрождение через 4.5 с, обновление арены раз в
+   минуту, бинокль с 12 зарядами снабжения (ЛКМ — патроны,
+   ПКМ — аптечка). Боты дерутся и между собой — вполсилы.
+   ============================================================ */
+
+const DM = {
+  refresh: 60,
+  supply: 12,
+  bots: 7,
+  killTarget: 50,
+  respawn: 4.5,
+  playerRespawn: 2.6,
+  botFriendly: 0.5,
+  spread: 3.2,        /* разброс выстрела бота, в единицах карты */
+  dmg: 0.42,          /* бот бьёт больнее кампании — но не ваншот */
+  lethal: false
+};
+
+const DM_NAMES = ['Гай', 'Рэд', 'Сова', 'Костя', 'Вдова', 'Дизель', 'Пират',
+  'Молчун', 'Барс', 'Кобра', 'Тихий', 'Гром', 'Слепой', 'Пёс', 'Штырь'];
+const DM_CLASSES = ['looter', 'shooter', 'trooper', 'smg', 'elite', 'brute'];
+
+const DMGAME = {
+  on: false,
+  arena: null,
+  score: { you: 0, losses: 0 },
+  roster: [],
+  deadT: 0,
+  killedBy: null,
+  refreshT: DM.refresh,
+  result: null,
+  supply: DM.supply,
+  t: 0,
+  pads: []
+};
+
+function dmRanged(kind) {
+  const c = MISSION_DATA.enemy[kind] || {};
+  return !c.reach || c.reach === 0;
+}
+
+/* ---------------- ростер ---------------- */
+function dmResetRoster() {
+  DMGAME.roster = [];
+  const pool = DM_NAMES.slice();
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = (Math.random() * (i + 1)) | 0;
+    const t = pool[i]; pool[i] = pool[j]; pool[j] = t;
+  }
+  for (let i = 0; i < DM.bots; i++) {
+    DMGAME.roster.push({
+      name: pool[i % pool.length],
+      kind: DM_CLASSES[i % DM_CLASSES.length],
+      kills: 0, deaths: 0, alive: false, e: null, respawnT: 0
+    });
+  }
+}
+
+/* точка боя подальше от игрока и от других ботов */
+function dmSpawnPoint(avoid) {
+  const def = LEVEL.def || {};
+  const pool = [];
+  (def.spawns || []).forEach(s => pool.push({ x: s.x, y: s.y }));
+  (DMGAME.arena && DMGAME.arena.spawns || []).forEach(s => pool.push({ x: s.x, y: s.y }));
+  if (!pool.length) pool.push({ x: 200, y: 200 }, { x: 800, y: 200 }, { x: 500, y: 340 }, { x: 200, y: 560 }, { x: 800, y: 560 });
+  let best = null, bestScore = -1;
+  for (let i = 0; i < 8; i++) {
+    const s = pick(pool);
+    const x = s.x + rand(-16, 16), y = s.y + rand(-16, 16);
+    if (solidAt(x, y, 18)) continue;
+    let d = Math.hypot(x - PLAYER.x, y - PLAYER.y);
+    ENEMIES.forEach(e => { if (!e.dead && e !== avoid) d = Math.min(d, Math.hypot(x - e.x, y - e.y) * .7); });
+    if (d > bestScore) { bestScore = d; best = { x: x, y: y }; }
+  }
+  return best || freeSpot(pool[0].x, pool[0].y, 18);
+}
+
+/* ---------------- боты ---------------- */
+function dmSpawnBot(b) {
+  const cfg = MISSION_DATA.enemy[b.kind] || MISSION_DATA.enemy.looter;
+  const d = DIFF.cur();
+  const at = dmSpawnPoint();
+  const mesh = enemyMesh(b.kind);
+  mesh.position.set(wx(at.x), 0, wz(at.y));
+  WORLD.add(mesh);
+  const e = {
+    kind: b.kind, x: at.x, y: at.y, r: cfg.r * .9,
+    hp: cfg.hp * d.hp, maxhp: cfg.hp * d.hp,
+    speed: cfg.speed * Math.max(.9, d.speed), dmg: cfg.dmg * d.dmgDealt * DM.dmg,
+    reach: cfg.reach, cd: cfg.cd, burst: cfg.burst || 0,
+    fireT: rand(.6, 1.8), walk: rand(0, 6), yaw: rand(0, 6.28), dead: false, deadT: 0,
+    mesh: mesh, hitT: 0, strafe: Math.random() < .5 ? 1 : -1, strafeT: rand(1, 3),
+    alert: 1, stuck: 0, isBot: true, roster: b, target: null, name: b.name
+  };
+  b.e = e;
+  b.alive = true;
+  b.respawnT = 0;
+  ENEMIES.push(e);
+  spawnSpark(wx(at.x), 60, wz(at.y), 0x8a7a66, 6, 90);
+  return e;
+}
+
+function dmSpawnAll() {
+  dmResetRoster();
+  DMGAME.roster.forEach(dmSpawnBot);
+}
+
+/* ближайшая живая цель: игрок, бот или (на карте мастерской) техника */
+function dmPickTarget(e) {
+  let best = null, bestD = 1e9;
+  if (!PLAYER.dead && DMGAME.deadT <= 0) {
+    const d = Math.hypot(PLAYER.x - e.x, PLAYER.y - e.y);
+    best = { x: PLAYER.x, y: PLAYER.y, d: d, player: true };
+    bestD = d;
+  }
+  for (const o of ENEMIES) {
+    if (o === e || o.dead) continue;
+    const d = Math.hypot(o.x - e.x, o.y - e.y);
+    if (d < bestD) { bestD = d; best = { x: o.x, y: o.y, d: d, foe: o }; }
+  }
+  for (const t of TARGETS) {
+    if (t.dead) continue;
+    const d = Math.hypot(t.x - e.x, t.y - e.y);
+    if (d < bestD * .8) { bestD = d; best = { x: t.x, y: t.y, d: d, target: t }; }
+  }
+  return best || { x: e.x + 100, y: e.y, d: 100, player: false };
+}
+
+function dmBotShoot(e, tgt) {
+  const dx = tgt.x - e.x, dy = tgt.y - e.y;
+  const d = Math.hypot(dx, dy) || 1;
+  const dirX = dx / d, dirY = dy / d;
+  const spread = DM.spread * (1 + d / 900);
+  const yaw = Math.atan2(dirY, dirX) + rand(-spread, spread) / 60;
+  const ax = Math.cos(yaw), ay = Math.sin(yaw);
+  const wd = wallDist(e.x, e.y, ax, ay, d + 40);
+  const mz = { x: wx(e.x), y: 118, z: wz(e.y) };
+  let hitX = e.x + ax * Math.min(wd, d + 20), hitY = e.y + ay * Math.min(wd, d + 20);
+  let landed = false;
+  /* игрок */
+  if (tgt.player) {
+    const ex = PLAYER.x - e.x, ey = PLAYER.y - e.y;
+    const proj = ex * ax + ey * ay;
+    const perp = Math.abs(ex * ay - ey * ax);
+    if (proj > 0 && proj < wd && perp < PR + 7) {
+      PLAYER.lastHitBy = e;
+      hurtPlayer(e.dmg);
+      landed = true;
+      hitX = PLAYER.x; hitY = PLAYER.y;
+    }
+  } else if (tgt.foe) {
+    const o = tgt.foe;
+    const ex = o.x - e.x, ey = o.y - e.y;
+    const proj = ex * ax + ey * ay;
+    const perp = Math.abs(ex * ay - ey * ax);
+    if (proj > 0 && proj < wd && perp < o.r + 7) {
+      dmDamageBot(o, e.dmg, e, ax, ay);
+      landed = true;
+      hitX = o.x; hitY = o.y;
+    }
+  } else if (tgt.target) {
+    const t = tgt.target;
+    const ex = t.x - e.x, ey = t.y - e.y;
+    const proj = ex * ax + ey * ay;
+    const perp = Math.abs(ex * ay - ey * ax);
+    if (proj > 0 && proj < wd && perp < t.r) { damageTarget(t, e.dmg * 2.4); landed = true; hitX = t.x; hitY = t.y; }
+  }
+  addTracer(mz.x, mz.y, mz.z, wx(hitX), landed ? rand(90, 160) : 120, wz(hitY),
+    e.kind === 'elite' ? 0x8ae8ff : 0xff8a4a);
+  if (landed) spawnBlood(wx(hitX), rand(100, 150), wz(hitY), yaw);
+  else spawnSpark(wx(hitX), rand(40, 140), wz(hitY), 0xffc070, 3, 90);
+  sfx.foeShot(e.kind === 'elite' ? 0x8ae8ff : 0);
+  e.muzzleT = .07;
+}
+
+function dmBotMelee(e, tgt) {
+  if (tgt.player) {
+    PLAYER.lastHitBy = e;
+    hurtPlayer(e.dmg);
+    spawnBlood(wx(PLAYER.x + rand(-6, 6)), rand(100, 160), wz(PLAYER.y + rand(-6, 6)), 0);
+  } else if (tgt.foe) {
+    dmDamageBot(tgt.foe, e.dmg, e, Math.atan2(tgt.y - e.y, tgt.x - e.x), 0);
+  }
+  sfx.swing();
+}
+
+function updateDmBots(dt) {
+  for (let i = ENEMIES.length - 1; i >= 0; i--) {
+    const e = ENEMIES[i];
+    if (!e.isBot) continue;
+    if (e.dead) {
+      e.deadT += dt;
+      const m = e.mesh;
+      m.rotation.x = lerp(m.rotation.x, -1.35, dt * 6);
+      m.position.y = Math.max(-40, m.position.y - dt * 120);
+      m.userData.eye.material.opacity = Math.max(0, 1 - e.deadT * 2);
+      if (e.deadT > 1.9) { WORLD.remove(m); ENEMIES.splice(i, 1); }
+      continue;
+    }
+    e.hitT = Math.max(0, e.hitT - dt);
+    e.muzzleT = Math.max(0, (e.muzzleT || 0) - dt);
+    const tgt = dmPickTarget(e);
+    const d = tgt.d;
+    const ranged = dmRanged(e.kind);
+    const canSee = d < 1000 && losClear(e.x, e.y, tgt.x, tgt.y);
+    const aim = Math.atan2(tgt.y - e.y, tgt.x - e.x);
+    e.yaw += angDiff(e.yaw, aim) * Math.min(1, dt * 7);
+
+    let mvx = 0, mvy = 0;
+    if (ranged) {
+      const ideal = e.kind === 'elite' ? 420 : (e.kind === 'smg' ? 300 : 340);
+      if (!canSee) { mvx = Math.cos(aim); mvy = Math.sin(aim); }
+      else if (d > ideal + 110) { mvx = Math.cos(aim); mvy = Math.sin(aim); }
+      else if (d < ideal - 110) { mvx = -Math.cos(aim); mvy = -Math.sin(aim); }
+      else {
+        e.strafeT -= dt;
+        if (e.strafeT <= 0) { e.strafe *= -1; e.strafeT = rand(1.2, 2.8); }
+        mvx = Math.cos(aim + Math.PI / 2) * e.strafe;
+        mvy = Math.sin(aim + Math.PI / 2) * e.strafe;
+      }
+      if (canSee && d < (e.kind === 'elite' ? 760 : 620)) {
+        e.fireT -= dt;
+        if (e.fireT <= 0) {
+          if (e.burst > 0) { e.burst--; e.fireT = .16; }
+          else { e.burst = (MISSION_DATA.enemy[e.kind].burst || 1) - 1; e.fireT = e.cd * rand(.85, 1.25); }
+          dmBotShoot(e, tgt);
+        }
+      }
+    } else {
+      if (d > (e.reach || 30) * .8) { mvx = Math.cos(aim); mvy = Math.sin(aim); }
+      else {
+        e.fireT -= dt;
+        if (e.fireT <= 0) { e.fireT = e.cd; if (canSee) dmBotMelee(e, tgt); }
+      }
+    }
+    /* не сбиваться в кучу */
+    for (const o of ENEMIES) {
+      if (o === e || o.dead) continue;
+      const ox = e.x - o.x, oy = e.y - o.y, od = Math.hypot(ox, oy) || 1;
+      if (od < e.r + o.r + 8) { mvx += ox / od * .9; mvy += oy / od * .9; }
+    }
+    if (e.stuck > 30) { mvx += -Math.sin(aim) * e.strafe * 1.3; mvy += Math.cos(aim) * e.strafe * 1.3; }
+    const len = Math.hypot(mvx, mvy);
+    if (len > .01) {
+      const sp = e.speed * (e.hitT > 0 ? .55 : 1);
+      moveEnemy(e, mvx / len * sp * dt / S, mvy / len * sp * dt / S);
+    }
+    e.stuck = Math.max(0, e.stuck - dt * 40);
+
+    /* анимация */
+    e.walk += dt * (len > .01 ? 8 : 2);
+    const m = e.mesh;
+    m.position.set(wx(e.x), Math.abs(Math.sin(e.walk)) * (ranged ? 1.6 : 2.6), wz(e.y));
+    m.rotation.y = -e.yaw + Math.PI / 2;
+    m.userData.legL.rotation.x = Math.sin(e.walk) * .55;
+    m.userData.legR.rotation.x = -Math.sin(e.walk) * .55;
+    m.userData.eye.material.opacity = e.hitT > 0 ? 0 : .9;
+    m.userData.bodyM.emissive.setHex(e.hitT > 0 ? 0x882222 : 0x000000);
+  }
+}
+
+/* урон боту; e — источник (бот или null = игрок) */
+function dmDamageBot(o, dmg, e, dirX, dirY) {
+  if (!o || o.dead) return;
+  if (e && e.roster) dmg *= DM.botFriendly;
+  o.hp -= dmg;
+  o.hitT = .12;
+  if (!e) { STATS.hits++; STATS.dmg += dmg; }
+  if (dirX !== undefined) spawnBlood(wx(o.x), rand(90, 150), wz(o.y), Math.atan2(dirY || 0, dirX || 0));
+  if (o.hp > 0) { sfx.hit(); return; }
+  o.dead = true;
+  o.deadT = 0;
+  o.mesh.userData.legL.rotation.x = 1.2;
+  o.mesh.userData.legR.rotation.x = -1.2;
+  sfx.foeDown();
+  const b = o.roster;
+  if (b) {
+    b.deaths++;
+    b.alive = false;
+    b.respawnT = DM.respawn;
+  }
+  if (e && e.roster) {
+    e.roster.kills++;
+    toast(e.roster.name + ' снял ' + (b ? b.name : '?') + '.', 1100);
+  } else {
+    DMGAME.score.you++;
+    STATS.kills++;
+    toast('Ты снял ' + (b ? b.name : '?') + '.', 1100);
+    dropFor(o);
+  }
+  dmCheckFrags();
+  syncDmObjectives();
+}
+
+function dmCheckFrags() {
+  if (!DMGAME.on || GAME.state !== 'play' || GAME.completed) return;
+  if (DMGAME.score.you >= DM.killTarget) { dmFinish(true); return; }
+  let lead = 0;
+  DMGAME.roster.forEach(b => { if (b.kills > lead) lead = b.kills; });
+  if (lead >= DM.killTarget) dmFinish(false);
+}
+
+function dmFinish(win) {
+  if (GAME.completed) return;
+  DMGAME.result = {
+    win: win, you: DMGAME.score.you, losses: DMGAME.score.losses,
+    bots: DMGAME.roster.map(b => ({ name: b.name, kills: b.kills, deaths: b.deaths }))
+  };
+  GAME.completed = true;
+  if (document.exitPointerLock) document.exitPointerLock();
+  showDmEnd(win);
+}
+
+/* ---------------- смерть и возвращение игрока ---------------- */
+function dmPlayerDown() {
+  if (!DMGAME.on) return;
+  DMGAME.score.losses++;
+  DMGAME.deadT = DM.playerRespawn;
+  PLAYER.dead = false;
+  PLAYER.hp = 0;
+  PLAYER.invuln = DM.playerRespawn + 1.6;
+  const killer = PLAYER.lastHitBy;
+  if (killer && killer.roster) killer.roster.kills++;
+  DMGAME.killedBy = killer && killer.roster ? killer.roster.name : null;
+  els.hurt.style.opacity = .9;
+  setTimeout(() => { els.hurt.style.opacity = 0; }, 400);
+  sfx.hurt();
+  toast(DMGAME.killedBy ? DMGAME.killedBy + ' снял тебя. Возвращаешься в бой.' : 'Тебя сняли. Возвращаешься в бой.', 2200);
+  dmCheckFrags();
+  syncDmObjectives();
+}
+
+function dmRespawnPlayer() {
+  const at = dmSpawnPoint();
+  PLAYER.x = at.x;
+  PLAYER.y = at.y;
+  PLAYER.hp = PLAYER.maxhp;
+  PLAYER.invuln = 2.4;
+  PLAYER.reloading = 0;
+  PLAYER.lastHitBy = null;
+  DMGAME.deadT = 0;
+  DMGAME.killedBy = null;
+  const st = PLAYER.weapons[PLAYER.weapon];
+  if (st && st.mag === 0 && st.reserve > 0) startReload();
+  toast('В бой.', 1200);
+  updateHud();
+}
+
+/* ---------------- обновление арены раз в минуту ---------------- */
+function dmRefreshArena() {
+  DMGAME.refreshT = DM.refresh;
+  DMGAME.supply = DM.supply;
+  /* патроны и аптечки — заново */
+  PICKUPS.slice().forEach(p => { if (p.mesh) WORLD.remove(p.mesh); });
+  PICKUPS.length = 0;
+  dmPlaceLoot();
+  /* все боты — в бой */
+  DMGAME.roster.forEach(b => {
+    if (b.alive) return;
+    dmSpawnBot(b);
+  });
+  toast('Карта обновлена: патроны, аптечки и бойцы — заново. В бинокле снова ' + DM.supply + ' зарядов.', 3000);
+  sfx.wave();
+  syncDmObjectives();
+}
+
+const DM_LOOT = ['ammocrate', 'medkit', 'cell', 'smgmag', 'medkit', 'shells',
+  'ammo', 'ammocrate', 'whiskey', 'ammo', 'bottle', 'medkit'];
+
+function dmLootSpots() {
+  const lv = LEVEL.dm || {};
+  const pts = [];
+  (lv.ammoSpots || []).forEach(p => pts.push(p));
+  ((LEVEL.def && LEVEL.def.spawns) || []).forEach(p => pts.push(p));
+  if (!pts.length) pts.push({ x: 200, y: 200 }, { x: 800, y: 200 }, { x: 500, y: 340 }, { x: 200, y: 560 }, { x: 800, y: 560 });
+  return pts;
+}
+function dmPlaceLoot() {
+  const pts = dmLootSpots();
+  DM_LOOT.forEach((type, i) => {
+    const raw = pts[i % pts.length];
+    const off = ((i % 3) - 1) * 14;
+    const fp = freeSpot(clamp(raw.x + off, 40, MAPW - 40), clamp(raw.y + off, 40, MAPH - 40), 16);
+    addPickup(type, fp.x, fp.y, type === 'cell' ? 40 : (type === 'smgmag' ? 24 : (type === 'ammo' ? 18 : (type === 'shells' ? 10 : 0))));
+  });
+}
+
+/* ---------------- бинокль: сброс снабжения ---------------- */
+function dmSupplyCharges() {
+  return DMGAME.on ? DMGAME.supply : (PLAYER.binocs ? Infinity : 0);
+}
+function dropSupply(kind) {
+  if (GAME.state !== 'play') return false;
+  if (!PLAYER.binocs && !DMGAME.on) return false;
+  if (DMGAME.on && DMGAME.supply <= 0) {
+    toast('Заряды снабжения кончились — жди обновления карты.', 1800);
+    return true;
+  }
+  /* точка — куда смотрит игрок, 200–520 см вперёд */
+  const dir = new THREE.Vector3(0, 0, -1).applyQuaternion(camera.quaternion);
+  const dist = 300;
+  const tx = clamp(PLAYER.x + dir.x * dist / S, 40, MAPW - 40);
+  const ty = clamp(PLAYER.y + dir.z * dist / S, 40, MAPH - 40);
+  const at = freeSpot(tx, ty, 18);
+  addPickup(kind === 'medkit' ? 'medkit' : 'ammocrate', at.x, at.y, kind === 'medkit' ? 45 : 20);
+  if (DMGAME.on) DMGAME.supply--;
+  toast(kind === 'medkit' ? 'Сброс: аптечка пошла вниз.' : 'Сброс: боеприпасы пошли вниз.', 1500);
+  updateHud();
+  return true;
+}
+
+/* ---------------- таблица и цели ---------------- */
+function syncDmObjectives() {
+  if (!DMGAME.on) return;
+  const rows = [{
+    id: 'you',
+    text: 'ИГРОК 1 · ' + DMGAME.score.you + ' фрагов · ' + DMGAME.score.losses + ' смертей',
+    done: false, active: true
+  }];
+  DMGAME.roster.slice().sort((a, b) => b.kills - a.kills || a.deaths - b.deaths).forEach(b => {
+    rows.push({
+      id: 'bot_' + b.name,
+      text: b.name + ' · ' + b.kills + (b.alive ? '' : ' · вне боя'),
+      done: false, active: false
+    });
+  });
+  rows.push({
+    id: 'goal',
+    text: 'МАТЧ ДО ' + DM.killTarget + ' ФРАГОВ',
+    done: false, active: false
+  });
+  GAME.objectives = rows;
+  updateObjectives();
+}
+
+function dmObjectives() {
+  return [{ id: 'you', text: 'ТЫ · 0 фрагов', done: false, active: true }];
+}
+
+/* ---------------- главный тик режима ---------------- */
+function updateDm(dt) {
+  if (!DMGAME.on) return;
+  DMGAME.t += dt;
+  if (DMGAME.deadT > 0) {
+    DMGAME.deadT -= dt;
+    if (DMGAME.deadT <= 0) dmRespawnPlayer();
+    else return;                       /* мёртв: боты живут, камера стоит */
+  }
+  updateDmBots(dt);
+  /* возвращение ботов */
+  DMGAME.roster.forEach(b => {
+    if (b.alive) return;
+    b.respawnT -= dt;
+    if (b.respawnT <= 0) dmSpawnBot(b);
+  });
+  /* переходы карты мастерской */
+  dmUpdatePads(dt);
+  DMGAME.refreshT -= dt;
+  if (DMGAME.refreshT <= 0) dmRefreshArena();
+  syncDmObjectives();
+}
+
+/* лестничные площадки: встал — перешёл (пары идут по порядку) */
+function dmUpdatePads(dt) {
+  const pads = DMGAME.pads;
+  if (!pads || !pads.length) return;
+  DMGAME.padCd = Math.max(0, (DMGAME.padCd || 0) - dt);
+  if (DMGAME.padCd > 0) return;
+  for (let i = 0; i < pads.length - 1; i += 2) {
+    const a = pads[i], b = pads[i + 1];
+    if (Math.hypot(PLAYER.x - a.x, PLAYER.y - a.y) < 20) { PLAYER.x = b.x; PLAYER.y = b.y; DMGAME.padCd = 1.2; sfx.pick(); return; }
+    if (Math.hypot(PLAYER.x - b.x, PLAYER.y - b.y) < 20) { PLAYER.x = a.x; PLAYER.y = a.y; DMGAME.padCd = 1.2; sfx.pick(); return; }
+  }
+}
+
+/* ---------------- запуск арены ---------------- */
+const DM_ARENAS = [
+  { id: 'dm_bar', src: 'bar', title: 'Бар «У Гая»', note: 'КАМПАНИЯ · 01' },
+  { id: 'dm_street', src: 'street', title: 'Улица · телестанция', note: 'КАМПАНИЯ · 02' },
+  { id: 'dm_school', src: 'school', title: 'Школа №4', note: 'КАМПАНИЯ · 03' },
+  { id: 'dm_village', src: 'village', title: 'Деревня у реки', note: 'КАМПАНИЯ · 04' },
+  { id: 'dm_factory', src: 'factory', title: 'Завод №7', note: 'КАМПАНИЯ · 05' },
+  { id: 'dm_farm', src: 'farm', title: 'Ферма', note: 'КАМПАНИЯ · 06' },
+  { id: 'dm_roof', src: 'roof', title: 'Крыша', note: 'КАМПАНИЯ · 07' },
+  { id: 'dm_fort', src: 'fort', title: 'Форт', note: 'КАМПАНИЯ · 08' },
+  { id: 'dm_res', src: 'res', title: 'Резиденция', note: 'КАМПАНИЯ · 09' },
+  { id: 'arena_fort', custom: 'fort', title: 'Форт · дуэль', note: 'DEATHMATCH' },
+  { id: 'arena_bridge', custom: 'bridge', title: 'Разбитый мост', note: 'DEATHMATCH' }
+];
+
+/* арены, собранные в мастерской: живут в DM_ARENAS после загрузки */
+const DM_LEVELS = {};
+
+function dmBuildFromData(id, srcId, title, tag) {
+  const def = MISSION_DATA.missions[srcId];
+  if (!def) return null;
+  const th = THEMES[srcId] || THEMES.bar;
+  return {
+    id: id, src: srcId, title: title, tag: tag || 'DEATHMATCH',
+    floor: th.floor, ceil: th.ceil, borderH: th.borderH, wall: th.wall,
+    bg: th.bg, fog: th.fog, fogD: th.fogD, hemi: th.hemi, amb: th.amb, ambI: th.ambI,
+    moonI: th.moonI, lamps: th.lamps,
+    props: (def.props || []).map(p => ({ type: p.type, x: p.x, y: p.y, w: p.w, h: p.h, dir: p.dir, tone: p.tone, burnt: p.burnt, h3: p.h3 })),
+    spawns: (def.spawns || []).map(s => ({ x: s.x, y: s.y })),
+    ammoSpots: (def.pickups || []).map(p => ({ x: p.x, y: p.y })),
+    start: { x: def.start.x, y: def.start.y },
+    pads: []
+  };
+}
+
+/* «Форт · дуэль»: форт без ямы + дополнительные укрытия */
+function dmFortArena() {
+  const a = dmBuildFromData('arena_fort', 'fort', 'Форт · дуэль', 'DEATHMATCH');
+  if (!a) return null;
+  a.props = a.props.filter(p => p.type !== 'pit').concat([
+    { type: 'sandbag', x: 300, y: 130, w: 90, h: 26 },
+    { type: 'sandbag', x: 556, y: 556, w: 96, h: 26 },
+    { type: 'crate', x: 452, y: 236, w: 42, h: 42 },
+    { type: 'crate', x: 812, y: 404, w: 42, h: 42 },
+    { type: 'barrier', x: 216, y: 330, w: 22, h: 74 }
+  ]);
+  a.spawns = [
+    { x: 200, y: 140 }, { x: 500, y: 120 }, { x: 820, y: 150 },
+    { x: 180, y: 540 }, { x: 500, y: 580 }, { x: 840, y: 540 },
+    { x: 320, y: 340 }, { x: 760, y: 320 }
+  ];
+  a.ammoSpots = [{ x: 260, y: 300 }, { x: 620, y: 200 }, { x: 700, y: 470 }, { x: 400, y: 470 }];
+  a.start = { x: 470, y: 300 };
+  return a;
+}
+
+/* «Разбитый мост»: река, мост, завал */
+function dmBridgeArena() {
+  const span = { x: 296, y: 214, w: 148, h: 288 };
+  const a = {
+    id: 'arena_bridge', src: 'street', title: 'Разбитый мост', tag: 'DEATHMATCH',
+    floor: THEMES.street.floor, ceil: 0, borderH: 120, wall: ['concrete', 0x46443e],
+    bg: THEMES.street.bg, fog: THEMES.street.fog, fogD: THEMES.street.fogD,
+    hemi: THEMES.street.hemi, amb: THEMES.street.amb, ambI: THEMES.street.ambI,
+    moonI: THEMES.street.moonI, lamps: [[0xffc078, 1.5, 900, 250, 470, 206], [0xffc078, 1.5, 900, 700, 470, 496], [0x9ad0ff, 1.2, 700, 900, 400, 470], [0xffc078, 1.3, 800, 470, 460, 120]],
+    props: [
+      { type: 'water', x: 30, y: 288, w: 266, h: 118 },
+      { type: 'water', x: 444, y: 288, w: 318, h: 118 },
+      { type: 'water', x: 884, y: 288, w: 86, h: 118 },
+      { type: 'rubble', x: 762, y: 288, w: 122, h: 118 },
+      { type: 'car', x: 306, y: 232, w: 62, h: 34, tone: '#5a4a44', dir: 'h', burnt: true },
+      { type: 'car', x: 376, y: 452, w: 60, h: 32, tone: '#3f4a52', dir: 'h' },
+      { type: 'car', x: 640, y: 150, w: 132, h: 56, tone: '#6a3f36', dir: 'h' },
+      { type: 'car', x: 150, y: 470, w: 62, h: 140, tone: '#45524a', dir: 'v', burnt: true },
+      { type: 'crate', x: 470, y: 214, w: 40, h: 40 },
+      { type: 'crate', x: 246, y: 452, w: 40, h: 40 },
+      { type: 'sandbag', x: 620, y: 470, w: 108, h: 28 },
+      { type: 'sandbag', x: 180, y: 190, w: 100, h: 28 },
+      { type: 'crate', x: 806, y: 196, w: 44, h: 44 },
+      { type: 'crate', x: 902, y: 470, w: 44, h: 44 },
+      { type: 'barrier', x: 120, y: 300, w: 22, h: 74 }
+    ],
+    spawns: [
+      { x: 150, y: 130 }, { x: 452, y: 110 }, { x: 800, y: 150 },
+      { x: 170, y: 560 }, { x: 470, y: 596 }, { x: 820, y: 540 },
+      { x: 400, y: 262 }, { x: 820, y: 340 }
+    ],
+    ammoSpots: [{ x: 370, y: 480 }, { x: 240, y: 300 }, { x: 620, y: 470 }, { x: 900, y: 300 }],
+    start: { x: 370, y: 120 },
+    pads: []
+  };
+  return a;
+}
+
+function dmLevelFor(id) {
+  if (DM_LEVELS[id]) return DM_LEVELS[id];
+  const def = DM_ARENAS.find(a => a.id === id);
+  if (!def) return null;
+  let lv = null;
+  if (def.custom === 'fort') lv = dmFortArena();
+  else if (def.custom === 'bridge') lv = dmBridgeArena();
+  else if (def.wk) lv = def.wk;
+  else lv = dmBuildFromData(id, def.src, def.title, def.note === 'DEATHMATCH' ? 'DEATHMATCH' : 'АРЕНА');
+  if (lv) DM_LEVELS[id] = lv;
+  return lv;
+}
+
+/* сборка геометрии арены: тема, пол, стены, объекты */
+function buildDmLevel(lv) {
+  clearWorld();
+  LEVEL.id = lv.id;
+  LEVEL.def = { props: lv.props, spawns: lv.spawns, start: lv.start, exit: { x: -50, y: -50, w: 1, h: 1 } };
+  LEVEL.dm = lv;
+  LEVEL.theme = { bg: lv.bg, fog: lv.fog, fogD: lv.fogD, hemi: lv.hemi, amb: lv.amb, ambI: lv.ambI, moonI: lv.moonI, ceil: lv.ceil, borderH: lv.borderH, wall: lv.wall, floor: lv.floor };
+
+  scene.background = new THREE.Color(lv.bg);
+  scene.fog = new THREE.FogExp2(lv.fog, lv.fogD);
+  LIGHTS.hemi.color.setHex(lv.hemi[0]);
+  LIGHTS.hemi.groundColor.setHex(lv.hemi[1]);
+  LIGHTS.hemi.intensity = lv.hemi[2];
+  LIGHTS.amb.color.setHex(lv.amb);
+  LIGHTS.amb.intensity = lv.ambI;
+  LIGHTS.moon.intensity = lv.moonI;
+  LIGHTS.moon.castShadow = lv.moonI > .2;
+
+  const floorMat = mat(lv.floor[0], lv.floor[1], .96, 0, 10, 8);
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(MAPW * S, MAPH * S), floorMat);
+  floor.rotation.x = -Math.PI / 2;
+  floor.receiveShadow = true;
+  WORLD.add(floor);
+
+  if (lv.ceil) {
+    const ceil = new THREE.Mesh(new THREE.PlaneGeometry(MAPW * S, MAPH * S), mat('concrete', 0x35322c, .98, 0, 8, 6));
+    ceil.rotation.x = Math.PI / 2;
+    ceil.position.y = lv.ceil;
+    WORLD.add(ceil);
+    for (let i = 0; i < 4; i++) WORLD.add(box(MAPW * S, 26, 40, mat('metal', 0x2a2a26, .9, .3), 0, lv.ceil - 13, wz(120 + i * 150)));
+  }
+
+  const WALLT = MISSION_DATA.wall, bH = lv.borderH;
+  const borderMat = mat(lv.wall[0], lv.wall[1], .95, 0, 4, 2);
+  [
+    { x: 0, y: 0, w: MAPW, h: WALLT },
+    { x: 0, y: MAPH - WALLT, w: MAPW, h: WALLT },
+    { x: 0, y: 0, w: WALLT, h: MAPH },
+    { x: MAPW - WALLT, y: 0, w: WALLT, h: MAPH }
+  ].forEach(r => {
+    WORLD.add(box(r.w * S, bH, r.h * S, borderMat, wx(r.x + r.w / 2), bH / 2, wz(r.y + r.h / 2)));
+    LEVEL.solids.push(r);
+  });
+
+  (lv.props || []).forEach(p => {
+    let g;
+    if (lv.wk) g = wkBuildProp(p);
+    else {
+      const fn = PROP_BUILDERS[p.type] || propDefault;
+      g = fn(p);
+    }
+    g.position.set(wx(p.x + p.w / 2), 0, wz(p.y + p.h / 2));
+    WORLD.add(g);
+    LEVEL.solids.push({ x: p.x, y: p.y, w: p.w, h: p.h });
+    LEVEL.props.push({ p: p, mesh: g });
+  });
+
+  /* декор мастерской: текстуры на полу, проходить можно */
+  (lv.decals || []).forEach(d => {
+    const m = new THREE.Mesh(
+      new THREE.PlaneGeometry(d.w * S, d.h * S),
+      new THREE.MeshStandardMaterial({ map: wkDecalTex(d.type), transparent: true, roughness: .95, depthWrite: false })
+    );
+    m.rotation.x = -Math.PI / 2;
+    m.rotation.z = (d.rot || 0) * Math.PI / 2;
+    m.position.set(wx(d.x + d.w / 2), 1.4, wz(d.y + d.h / 2));
+    m.receiveShadow = true;
+    WORLD.add(m);
+  });
+
+  /* техника мастерской: танк и миномёт */
+  (lv.objects || []).forEach(o => {
+    const t = addTarget(o.kind === 'tank' ? 'tank' : 'mortar', o.x, o.y, o.kind === 'tank' ? 420 : 260, { label: o.kind });
+    if (o.kind === 'tank') { t.solid = { x: o.x - 46, y: o.y - 34, w: 92, h: 68 }; LEVEL.solids.push(t.solid); }
+  });
+
+  (lv.lamps || []).forEach(l => addPoint(l[0], l[1] * 3.2, l[2] * 2.4, wx(l[3]), l[4], wz(l[5])));
+
+  /* площадки-переходы */
+  (lv.pads || []).forEach((p, i) => {
+    const z = new THREE.Mesh(new THREE.PlaneGeometry(44, 44),
+      new THREE.MeshBasicMaterial({ color: i % 2 ? 0x5ae0ff : 0x8a6aff, transparent: true, opacity: .28, depthWrite: false }));
+    z.rotation.x = -Math.PI / 2;
+    z.position.set(wx(p.x), 4, wz(p.y));
+    WORLD.add(z);
+  });
+}
+
+/* ---------------- экран выбора арен ---------------- */
+function renderDeathmatch() {
+  const grid = $('dmGrid');
+  if (!grid) return;
+  const all = DM_ARENAS;
+  grid.innerHTML = all.map(a =>
+    '<button class="mission-card' + (a.note === 'DEATHMATCH' ? ' dm-arena' : (a.wk ? ' wk-arena' : '')) + '" data-dm="' + a.id + '">' +
+    '<span class="m-num">' + a.note + '</span>' +
+    '<span class="m-name">' + a.title + '</span>' +
+    '<span class="m-state">' + (a.note === 'DEATHMATCH' ? 'АРЕНА · БОТЫ И ИГРОКИ' : (a.wk ? 'МАСТЕРСКАЯ · БОТЫ И ИГРОКИ' : 'АРЕНА ИЗ КАМПАНИИ')) + '</span>' +
+    '</button>').join('');
+  [...grid.querySelectorAll('[data-dm]')].forEach(btn => {
+    btn.addEventListener('click', () => enterDm(btn.dataset.dm));
+  });
+  const lead = $('dmLead');
+  if (lead) lead.textContent = 'Против тебя ' + DM.bots + ' бойцов-ботов, матч — до ' +
+    DM.killTarget + ' фрагов. Каждую минуту карта обновляется, а в бинокле ровно ' + DM.supply +
+    ' зарядов снабжения. Боты дерутся и между собой.';
+  renderDmCustom();
+}
+
+function renderDmCustom() {
+  const grid = $('dmCustomGrid');
+  if (!grid) return;
+  const mine = SHOP.maps;
+  grid.innerHTML = mine.slice(0, 9).map(m =>
+    '<button class="mission-card wk-arena" type="button" data-wk="' + m.id + '">' +
+    '<span class="m-num">МАСТЕРСКАЯ · ' + wkTheme(m.theme).label + '</span>' +
+    '<span class="m-name">' + wkEsc(m.title) + '</span>' +
+    '<span class="m-state">' + (m.author ? wkEsc(m.author) + ' · ' : '') + (m.plays ? 'игр: ' + m.plays : 'своя карта') +
+    '</span></button>').join('');
+  [...grid.querySelectorAll('[data-wk]')].forEach(btn => {
+    btn.addEventListener('click', () => { const m = shopFind(btn.dataset.wk); if (m) wkPlay(m); });
+  });
+  const hint = $('dmCustomHint');
+  if (hint) hint.textContent = mine.length
+    ? 'Карт мастерской: ' + mine.length + '. Нажми — и сразу бой; «Все карты» открывает мастерскую.'
+    : 'Своих карт пока нет: «Редактор карт» собирает арену за пару минут, а «Все карты» показывают чужое.';
+}
+
+function openDeathmatch() {
+  if (GAME.state !== 'menu') return;
+  const el = els.deathmatch || $('deathmatch');
+  if (!el) return;
+  renderDeathmatch();
+  showScreen('deathmatch');
+  sfx.click();
+}
+function closeDeathmatch() {
+  const el = els.deathmatch || $('deathmatch');
+  if (!el || el.classList.contains('hidden')) return;
+  showScreen('menu');
+}
+
+/* ---------------- вход в матч ---------------- */
+function enterDm(id) {
+  const lv = dmLevelFor(id);
+  if (!lv) { toast('Арена не собралась.', 2200); return; }
+  GAME.state = 'play';
+  GAME.mission = id;
+  GAME.completed = false;
+  GAME.over = false;
+  STATS.kills = 0; STATS.shots = 0; STATS.hits = 0; STATS.dmg = 0; STATS.time = 0; STATS.stagesDone = 0;
+  ENEMIES.length = 0;
+  TARGETS.length = 0;
+  INTERACT.length = 0;
+  PRISONERS.length = 0;
+  HELI.length = 0;
+  clearPickups();
+  PARTS.forEach(p => WORLD.remove(p.o)); PARTS.length = 0;
+  FIRES.forEach(f => { WORLD.remove(f.o); scene.remove(f.light); }); FIRES.length = 0;
+  MOLOTOVS.length = 0;
+
+  resetPlayer(id, true);
+  buildDmLevel(lv);
+  PLAYER.x = lv.start.x;
+  PLAYER.y = lv.start.y;
+  PLAYER.yaw = 0;
+  syncCamera();
+
+  DMGAME.on = true;
+  DMGAME.arena = lv;
+  DMGAME.score = { you: 0, losses: 0 };
+  DMGAME.deadT = 0;
+  DMGAME.killedBy = null;
+  DMGAME.refreshT = DM.refresh;
+  DMGAME.result = null;
+  DMGAME.supply = DM.supply;
+  DMGAME.pads = (lv.pads || []).slice();
+  GAME.objectives = dmObjectives();
+  dmSpawnAll();
+  dmPlaceLoot();
+  syncDmObjectives();
+  updateHud();
+  updateWaveHud();
+  hideScreens();
+  els.lockNote.classList.toggle('hidden', MOUSE.locked);
+  requestLock();
+  initRain(id === 'arena_bridge' ? 'street' : (lv.src || 'street'));
+  toast('Deathmatch · ' + lv.title + '. Боты и игроки. В бинокле ' + DM.supply + ' зарядов, карта обновляется каждую минуту.', 4200);
+  sfx.wave();
+}
+
+/* ---------------- финал матча ---------------- */
+function showDmEnd(win) {
+  GAME.state = 'end';
+  const r = DMGAME.result || { you: DMGAME.score.you, bots: [] };
+  els.end.className = 'screen ' + (win ? 'win' : 'lose');
+  hideScreens();
+  els.end.classList.remove('hidden');
+  els.hud.classList.add('hidden');
+  els.endKicker.textContent = 'DEATHMATCH · ' + ((LEVEL.dm && LEVEL.dm.title) || 'АРЕНА').toUpperCase();
+  els.endTitle.textContent = win ? 'Арена твоя' : 'Арена не твоя';
+  els.endText.textContent = win
+    ? 'Ты добрал ' + DM.killTarget + '-й фраг первым. Дым расходится над бетоном, бойцы расходятся по укрытиям.'
+    : 'Кто-то из бойцов добрал ' + DM.killTarget + '-й фраг раньше тебя. Арена остаётся за ним.';
+  let html = '<li><span>Фраги</span><b>' + r.you + '</b></li>' +
+    '<li><span>Смерти</span><b>' + DMGAME.score.losses + '</b></li>' +
+    '<li><span>Выстрелов</span><b>' + STATS.shots + '</b></li>' +
+    '<li><span>Точность</span><b>' + (STATS.shots ? Math.round(STATS.hits / STATS.shots * 100) : 0) + '%</b></li>';
+  (r.bots || []).slice().sort((a, b) => b.kills - a.kills).slice(0, 5).forEach(b => {
+    html += '<li><span>' + b.name + '</span><b>' + b.kills + '</b></li>';
+  });
+  els.endStats.innerHTML = html;
+  els.nextBtn.classList.add('hidden');
+  const again = $('againBtn');
+  if (again) again.textContent = 'Ещё матч';
+  if (win) sfx.win(); else sfx.hurt();
+}
+
+/* выйти из режима (при возврате в меню/миссию) */
+function dmStop() {
+  if (!DMGAME.on) { DMGAME.pads = []; return; }
+  DMGAME.on = false;
+  DMGAME.arena = null;
+  DMGAME.deadT = 0;
+  DMGAME.pads = [];
+  /* ботов убираем из мира, чтобы они не висели в сцене меню */
+  for (let i = ENEMIES.length - 1; i >= 0; i--) {
+    const e = ENEMIES[i];
+    if (!e.isBot) continue;
+    if (e.mesh) WORLD.remove(e.mesh);
+    ENEMIES.splice(i, 1);
+  }
+}
+
+/* ============================================================
+   МАСТЕРСКАЯ И РЕДАКТОР КАРТ ДЛЯ DEATHMATCH (3D)
+   -----------------------------------------------------------
+   Порт из 2D-версии. У GitHub-версии нет сервера, поэтому
+   мастерская устроена честно и без бэкенда:
+     · свои карты собираются в редакторе (план сверху) и лежат
+       в localStorage;
+     · карту можно передать ссылкой/кодом или файлом .json;
+     · общая мастерская — папка workshop/ в репозитории игры:
+       workshop/maps/*.json + собранный workshop/index.json,
+       который игра подтягивает по https (Pages или raw).
+   Карта из мастерской играется как обычная арена Deathmatch.
+   ============================================================ */
+
+const SHOP_KEY = 'lastorder3d.workshop.v1';
+const SHOP_FEED = {
+  pages: 'https://egorbondarev.github.io/last-order/workshop/',
+  raw: 'https://raw.githubusercontent.com/egorbondarev/last-order/master/workshop/',
+  repo: 'egorbondarev/last-order',
+  branch: 'master'
+};
+const SHOP_TABS = [
+  { id: 'mine', label: 'МОИ КАРТЫ' },
+  { id: 'feed', label: 'МАСТЕРСКАЯ · GITHUB' },
+  { id: 'official', label: 'ОФИЦИАЛЬНЫЕ АРЕНЫ' }
+];
+const WK_LIMIT = { spawns: 16, ammo: 14, props: 90, objects: 8, pads: 8 };
+const WK_RING = [
+  { x: 170, y: 150 }, { x: 500, y: 120 }, { x: 830, y: 150 },
+  { x: 160, y: 530 }, { x: 500, y: 560 }, { x: 840, y: 530 },
+  { x: 220, y: 340 }, { x: 780, y: 340 }, { x: 500, y: 320 },
+  { x: 320, y: 500 }, { x: 700, y: 190 }, { x: 120, y: 120 },
+  { x: 880, y: 640 }, { x: 120, y: 640 }, { x: 880, y: 120 }
+];
+
+/* ---------------- темы пола ---------------- */
+const WK_THEMES = {
+  asphalt: { label: 'АСФАЛЬТ', tex: 'asphalt', col: 0x4a4c4e, bg: 0x070a10, fog: 0x0a1018, fogD: 0.00030, hemi: [0x9ab2d4, 0x2a3038, .85], amb: 0x3a4450, ambI: .85, moonI: 1.15, lamp: 0xffc078, base: '#26261f', g0: 40, g1: 60 },
+  concrete: { label: 'БЕТОН', tex: 'concrete', col: 0x4a4a48, bg: 0x08080a, fog: 0x0a0a0c, fogD: 0.00034, hemi: [0x7a8494, 0x3a2c1e, .62], amb: 0x383430, ambI: .9, moonI: .65, lamp: 0xff9a40, base: '#2c2c2c', g0: 52, g1: 76 },
+  dirt: { label: 'ЗЕМЛЯ', tex: 'dirt', col: 0x4a3c2c, bg: 0x06080c, fog: 0x080a10, fogD: 0.00028, hemi: [0x9ab6dc, 0x3a3222, .98], amb: 0x3c444c, ambI: .92, moonI: 1.3, lamp: 0xffc078, base: '#2a2219', g0: 44, g1: 68 },
+  grass: { label: 'ТРАВА', tex: 'grass', col: 0x3a4a30, bg: 0x06080e, fog: 0x080c14, fogD: 0.00026, hemi: [0x9ab6dc, 0x323a2c, 1.0], amb: 0x3a4652, ambI: .95, moonI: 1.35, lamp: 0xffc078, base: '#1f291d', g0: 36, g1: 60 },
+  sand: { label: 'ПЕСОК', tex: 'sand', col: 0x6b5d42, bg: 0x080a0e, fog: 0x0a0c12, fogD: 0.00028, hemi: [0x9ab6dc, 0x3a3424, 1.0], amb: 0x3c444c, ambI: .95, moonI: 1.3, lamp: 0xffe0a0, base: '#332c1f', g0: 58, g1: 84 }
+};
+const WK_THEME_ORDER = ['asphalt', 'concrete', 'dirt', 'grass', 'sand'];
+
+/* ---------------- инструменты редактора ---------------- */
+const WK_TOOLS = [
+  { id: 'start', label: 'СТАРТ', kind: 'start' },
+  { id: 'spawn', label: 'ТОЧКА БОЯ', kind: 'spawn' },
+  { id: 'ammo', label: 'СКЛАД', kind: 'ammo' },
+  { id: 'pad', label: 'ПЕРЕХОД', kind: 'pad' },
+  { id: 'tank', label: 'ТАНК', kind: 'object', obj: 'tank', w: 92, h: 68 },
+  { id: 'mortar', label: 'МИНОМЁТ', kind: 'object', obj: 'mortar', w: 46, h: 46 },
+  { id: 'stair', label: 'ЛЕСТНИЦА', kind: 'stair', w: 132, h: 94 },
+  { id: 'crate', label: 'ЯЩИК', kind: 'prop', w: 42, h: 42 },
+  { id: 'sandbag', label: 'МЕШКИ', kind: 'prop', w: 96, h: 28 },
+  { id: 'block', label: 'БЕТОН', kind: 'prop', w: 46, h: 46 },
+  { id: 'barrier', label: 'БАРЬЕР', kind: 'prop', w: 24, h: 86 },
+  { id: 'car', label: 'МАШИНА', kind: 'prop', w: 104, h: 48 },
+  { id: 'wall', label: 'ПЛИТА', kind: 'prop', w: 130, h: 26 },
+  { id: 'rubble', label: 'ОБЛОМКИ', kind: 'prop', w: 110, h: 76 },
+  { id: 'tex_boards', label: 'ДОСКИ', kind: 'tex', w: 130, h: 62 },
+  { id: 'tex_grass', label: 'ТРАВА', kind: 'tex', w: 150, h: 100 },
+  { id: 'tex_puddle', label: 'ЛУЖА', kind: 'tex', w: 120, h: 78 },
+  { id: 'tex_tiles', label: 'ПЛИТКА', kind: 'tex', w: 150, h: 100 },
+  { id: 'tex_stain', label: 'ПЯТНО', kind: 'tex', w: 96, h: 68 },
+  { id: 'erase', label: 'СТЕРЕТЬ', kind: 'erase' }
+];
+const WK_TOOL_GROUPS = [
+  { label: 'ТОЧКИ', ids: ['start', 'spawn', 'ammo', 'pad'] },
+  { label: 'ТЕХНИКА И ЛЕСТНИЦА', ids: ['tank', 'mortar', 'stair'] },
+  { label: 'УКРЫТИЯ', ids: ['crate', 'sandbag', 'block', 'barrier', 'car', 'wall', 'rubble'] },
+  { label: 'ТЕКСТУРЫ', ids: ['tex_boards', 'tex_grass', 'tex_puddle', 'tex_tiles', 'tex_stain'] },
+  { label: '', ids: ['erase'] }
+];
+
+function wkTool(id) {
+  for (let i = 0; i < WK_TOOLS.length; i++) if (WK_TOOLS[i].id === id) return WK_TOOLS[i];
+  return WK_TOOLS[7];
+}
+function wkShapeTool(type) {
+  const t = wkTool(type);
+  return (t.kind === 'prop' || t.kind === 'tex' || t.kind === 'stair') ? t : null;
+}
+function wkTheme(id) { return WK_THEMES[id] || WK_THEMES.asphalt; }
+function wkEsc(s) {
+  return String(s === undefined || s === null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+/* ---------------- код карты, слаги, даты ---------------- */
+function wkTranslit(s) {
+  const map = {
+    'а': 'a', 'б': 'b', 'в': 'v', 'г': 'g', 'д': 'd', 'е': 'e', 'ё': 'e', 'ж': 'zh', 'з': 'z',
+    'и': 'i', 'й': 'y', 'к': 'k', 'л': 'l', 'м': 'm', 'н': 'n', 'о': 'o', 'п': 'p', 'р': 'r',
+    'с': 's', 'т': 't', 'у': 'u', 'ф': 'f', 'х': 'h', 'ц': 'c', 'ч': 'ch', 'ш': 'sh', 'щ': 'sch',
+    'ъ': '', 'ы': 'y', 'ь': '', 'э': 'e', 'ю': 'yu', 'я': 'ya'
+  };
+  let out = '';
+  const src = String(s || '').toLowerCase();
+  for (let i = 0; i < src.length; i++) {
+    const ch = src[i];
+    if (map[ch] !== undefined) out += map[ch];
+    else if (/[a-z0-9]/.test(ch)) out += ch;
+    else out += '-';
+  }
+  out = out.replace(/-+/g, '-').replace(/^-+|-+$/g, '');
+  return out.slice(0, 28) || 'arena';
+}
+function wkNewId(slug) { return (slug || 'arena') + '-' + Math.random().toString(36).slice(2, 6); }
+function wkToday() {
+  const d = new Date();
+  const p = n => (n < 10 ? '0' + n : '' + n);
+  return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+}
+function wkB64Enc(text) {
+  const bytes = new TextEncoder().encode(text);
+  let bin = '';
+  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+function wkB64Dec(code) {
+  let s = String(code || '').trim().replace(/\s+/g, '').replace(/-/g, '+').replace(/_/g, '/');
+  while (s.length % 4) s += '=';
+  const bin = atob(s);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
+}
+function shopMapFile(map) {
+  const m = wkNormalize(map);
+  return {
+    v: 1, kind: 'dm-map', id: m.id, slug: m.slug, title: m.title, author: m.author,
+    theme: m.theme, created: m.created, start: m.start, spawns: m.spawns,
+    ammoSpots: m.ammoSpots, props: m.props, objects: m.objects, pads: m.pads
+  };
+}
+function wkMapCode(map) {
+  const m = shopMapFile(map);
+  return wkB64Enc(JSON.stringify(m));
+}
+function wkShareLink(map) {
+  return 'https://egorbondarev.github.io/last-order-3d/#map=' + wkMapCode(map);
+}
+
+/* ---------------- формат карты ---------------- */
+function wkNewMap(author) {
+  const map = {
+    v: 1, kind: 'dm-map', id: '', slug: '', title: 'Новая арена', author: author || '',
+    theme: 'asphalt', created: wkToday(), plays: 0, source: 'editor',
+    start: { x: 500, y: 340 }, spawns: [], ammoSpots: [], props: [], objects: [], pads: []
+  };
+  return wkFixIdentity(map);
+}
+function wkFixIdentity(m) {
+  if (!m.slug) m.slug = wkTranslit(m.title);
+  if (!m.id) m.id = wkNewId(m.slug);
+  if (!m.created) m.created = wkToday();
+  if (!WK_THEMES[m.theme]) m.theme = 'asphalt';
+  if (!Array.isArray(m.objects)) m.objects = [];
+  if (!Array.isArray(m.pads)) m.pads = [];
+  if (!Array.isArray(m.props)) m.props = [];
+  if (!Array.isArray(m.spawns)) m.spawns = [];
+  if (!Array.isArray(m.ammoSpots)) m.ammoSpots = [];
+  if (!m.start) m.start = { x: 500, y: 340 };
+  return m;
+}
+function wkValidMap(m) {
+  return !!(m && typeof m === 'object' && m.title && (m.props || m.spawns || m.start || m.objects));
+}
+function wkObjectSize(kind) { return kind === 'tank' ? { w: 92, h: 68 } : { w: 46, h: 46 }; }
+function wkObjectRect(o) {
+  const s = wkObjectSize(o.kind);
+  return { x: Math.round(o.x - s.w / 2), y: Math.round(o.y - s.h / 2), w: s.w, h: s.h };
+}
+function wkNormalize(m) {
+  const src = m || {};
+  const start = src.start || {};
+  const props = Array.isArray(src.props) ? src.props : [];
+  const spawns = Array.isArray(src.spawns) ? src.spawns : [];
+  const ammo = Array.isArray(src.ammoSpots) ? src.ammoSpots : [];
+  const objs = Array.isArray(src.objects) ? src.objects : [];
+  const pads = Array.isArray(src.pads) ? src.pads : [];
+  const out = {
+    v: 1, kind: 'dm-map',
+    id: String(src.id || ''), slug: String(src.slug || ''),
+    title: String(src.title || 'Арена').slice(0, 40),
+    author: String(src.author || '').slice(0, 24),
+    theme: String(src.theme || 'asphalt'),
+    created: String(src.created || wkToday()),
+    plays: Math.max(0, src.plays | 0),
+    source: String(src.source || 'import'),
+    start: { x: Math.round(+start.x || MAPW * .5), y: Math.round(+start.y || MAPH * .5) },
+    spawns: spawns.slice(0, WK_LIMIT.spawns).map(p => ({ x: Math.round(+p.x || 0), y: Math.round(+p.y || 0) })),
+    ammoSpots: ammo.slice(0, WK_LIMIT.ammo).map(p => ({ x: Math.round(+p.x || 0), y: Math.round(+p.y || 0) })),
+    props: props.slice(0, WK_LIMIT.props).map(p => {
+      const tool = wkShapeTool(p && p.type);
+      const kind = tool ? tool.kind : 'prop';
+      const solid = (p && p.solid !== undefined) ? !!p.solid : (kind !== 'tex');
+      return {
+        type: tool ? tool.id : 'crate',
+        x: Math.round(+(p && p.x) || 0), y: Math.round(+(p && p.y) || 0),
+        w: Math.max(18, Math.min(MAPW - 60, Math.round(+(p && p.w) || 42))),
+        h: Math.max(18, Math.min(MAPH - 60, Math.round(+(p && p.h) || 42))),
+        rot: (((+(p && p.rot) || 0) % 4) + 4) % 4,
+        solid: solid
+      };
+    }),
+    objects: objs.slice(0, WK_LIMIT.objects).map(o => {
+      const kind = (o && o.kind === 'tank') ? 'tank' : 'mortar';
+      const s = wkObjectSize(kind);
+      return {
+        kind: kind,
+        x: Math.round(clamp(+(o && o.x) || MAPW * .5, 30 + s.w / 2, MAPW - 30 - s.w / 2)),
+        y: Math.round(clamp(+(o && o.y) || MAPH * .5, 30 + s.h / 2, MAPH - 30 - s.h / 2)),
+        rot: (((+(o && o.rot) || 0) % 4) + 4) % 4
+      };
+    }),
+    pads: pads.slice(0, WK_LIMIT.pads).map(p => ({
+      x: Math.round(clamp(+(p && p.x) || MAPW * .5, 44, MAPW - 44)),
+      y: Math.round(clamp(+(p && p.y) || MAPH * .5, 44, MAPH - 44))
+    }))
+  };
+  if (!out.title) out.title = 'Арена';
+  return wkFixIdentity(out);
+}
+
+/* ---------------- геометрия ---------------- */
+function wkCircleRect(x, y, r, s) {
+  const nx = Math.max(s.x, Math.min(x, s.x + s.w));
+  const ny = Math.max(s.y, Math.min(y, s.y + s.h));
+  const dx = x - nx, dy = y - ny;
+  return dx * dx + dy * dy < r * r;
+}
+function wkHits(map, x, y, r) {
+  const sol = wkSolidRects(map);
+  for (let i = 0; i < sol.length; i++) if (wkCircleRect(x, y, r, sol[i])) return true;
+  if (x < 30 + r || x > MAPW - 30 - r || y < 30 + r || y > MAPH - 30 - r) return true;
+  return false;
+}
+function wkSolidRects(map) {
+  const out = [];
+  for (let i = 0; i < map.props.length; i++) if (map.props[i].solid !== false) out.push(map.props[i]);
+  for (let i = 0; i < map.objects.length; i++) out.push(wkObjectRect(map.objects[i]));
+  return out;
+}
+function wkFreeSpot(map, x, y, r) {
+  if (!wkHits(map, x, y, r)) return { x: x, y: y };
+  for (let ring = 1; ring <= 18; ring++) {
+    const step = ring * 14;
+    for (let a = 0; a < 16; a++) {
+      const ang = (a / 16) * Math.PI * 2;
+      const nx = x + Math.cos(ang) * step;
+      const ny = y + Math.sin(ang) * step;
+      if (nx < 30 + r || nx > MAPW - 30 - r || ny < 30 + r || ny > MAPH - 30 - r) continue;
+      if (!wkHits(map, nx, ny, r)) return { x: nx, y: ny };
+    }
+  }
+  return { x: MAPW * .5, y: MAPH * .5 };
+}
+
+/* проверка и автопочинка карты: играть должно быть можно всегда */
+function wkValidate(map) {
+  const notes = [];
+  const m = wkNormalize(map);
+  m.props.forEach(p => {
+    p.w = Math.max(18, Math.min(p.w, MAPW - 60));
+    p.h = Math.max(18, Math.min(p.h, MAPH - 60));
+    p.x = clamp(p.x, 30, MAPW - 30 - p.w);
+    p.y = clamp(p.y, 30, MAPH - 30 - p.h);
+  });
+  if (!m.props.length) {
+    [{ x: 430, y: 250 }, { x: 530, y: 250 }, { x: 430, y: 390 }, { x: 530, y: 390 }].forEach(sp => {
+      m.props.push({ type: 'crate', x: sp.x, y: sp.y, w: 42, h: 42, solid: true, rot: 0 });
+    });
+    notes.push('укрытий не было — поставил четыре ящика в центре');
+  }
+  const st = wkFreeSpot(m, m.start.x, m.start.y, 17);
+  if (Math.hypot(st.x - m.start.x, st.y - m.start.y) > 2) {
+    m.start = { x: Math.round(st.x), y: Math.round(st.y) };
+    notes.push('старт вышел из укрытия — сдвинул в свободное место');
+  }
+  m.objects.forEach(o => {
+    const s = wkObjectSize(o.kind);
+    o.x = Math.round(clamp(o.x, 30 + s.w / 2, MAPW - 30 - s.w / 2));
+    o.y = Math.round(clamp(o.y, 30 + s.h / 2, MAPH - 30 - s.h / 2));
+  });
+  if (m.pads.length % 2) {
+    const last = m.pads[m.pads.length - 1];
+    const f = wkFreeSpot(m, last.x + 30, last.y - 170, 15);
+    m.pads.push({ x: Math.round(f.x), y: Math.round(f.y) });
+    notes.push('у площадки перехода не было пары — поставил вторую');
+  }
+  const needSpawn = Math.max(0, 4 - m.spawns.length);
+  if (needSpawn) {
+    let added = 0;
+    for (let i = 0; i < WK_RING.length && added < needSpawn; i++) {
+      const f = wkFreeSpot(m, WK_RING[i].x, WK_RING[i].y, 15);
+      if (m.spawns.some(q => Math.hypot(q.x - f.x, q.y - f.y) < 46)) continue;
+      m.spawns.push({ x: Math.round(f.x), y: Math.round(f.y) });
+      added++;
+    }
+    if (added) notes.push('точек боя было мало — добавил ' + added);
+  }
+  const needAmmo = Math.max(0, 6 - m.ammoSpots.length);
+  if (needAmmo) {
+    let added = 0;
+    for (let i = 0; i < WK_RING.length && added < needAmmo; i++) {
+      const f = wkFreeSpot(m, WK_RING[i].x + 30, WK_RING[i].y + 30, 16);
+      if (m.ammoSpots.some(q => Math.hypot(q.x - f.x, q.y - f.y) < 46)) continue;
+      m.ammoSpots.push({ x: Math.round(f.x), y: Math.round(f.y) });
+      added++;
+    }
+    if (added) notes.push('складов под снабжение добавил: ' + added);
+  }
+  m.spawns = m.spawns.map(p => { const f = wkFreeSpot(m, p.x, p.y, 15); return { x: Math.round(f.x), y: Math.round(f.y) }; });
+  m.ammoSpots = m.ammoSpots.map(p => { const f = wkFreeSpot(m, p.x, p.y, 16); return { x: Math.round(f.x), y: Math.round(f.y) }; });
+  return { map: m, notes: notes };
+}
+
+/* ---------------- хранилище мастерской ---------------- */
+const SHOP = { maps: [], author: '', feed: { state: 'idle', maps: [], error: '', at: 0 }, tab: 'mine', shareId: null };
+
+function shopLoad() {
+  try {
+    const raw = localStorage.getItem(SHOP_KEY);
+    if (!raw) return;
+    const d = JSON.parse(raw);
+    if (!d) return;
+    if (typeof d.author === 'string') SHOP.author = d.author.slice(0, 24);
+    const list = Array.isArray(d.maps) ? d.maps : [];
+    SHOP.maps = list.filter(wkValidMap).map(wkNormalize);
+  } catch (e) { SHOP.maps = []; }
+}
+function shopSave() {
+  try { localStorage.setItem(SHOP_KEY, JSON.stringify({ v: 1, author: SHOP.author, maps: SHOP.maps })); } catch (e) { }
+}
+function shopAuthor() { return SHOP.author; }
+function shopSaveAuthor(name) {
+  const n = String(name || '').trim().slice(0, 24);
+  if (!n || n === SHOP.author) return;
+  SHOP.author = n;
+  shopSave();
+}
+function shopFind(id) {
+  for (let i = 0; i < SHOP.maps.length; i++) if (SHOP.maps[i].id === id) return SHOP.maps[i];
+  return null;
+}
+function shopUpsert(map) {
+  const m = wkNormalize(map);
+  const i = SHOP.maps.findIndex(x => x.id === m.id);
+  if (i >= 0) SHOP.maps[i] = m; else SHOP.maps.unshift(m);
+  shopSave();
+  return m;
+}
+function shopRemove(id) {
+  const i = SHOP.maps.findIndex(x => x.id === id);
+  if (i < 0) return;
+  SHOP.maps.splice(i, 1);
+  shopSave();
+  if (SHOP.shareId === id) SHOP.shareId = null;
+}
+
+/* ---------------- карта в мастерскую (GitHub) ---------------- */
+function shopFetchJson(url) {
+  return fetch(url, { cache: 'no-store' }).then(r => {
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return r.json();
+  });
+}
+function shopRefreshFeed(force) {
+  if (SHOP.feed.state === 'loading') return;
+  if (!force && SHOP.feed.state === 'ready' && Date.now() - SHOP.feed.at < 600000) return;
+  if (typeof fetch !== 'function') { SHOP.feed.state = 'error'; SHOP.feed.error = 'нет сети'; return; }
+  SHOP.feed.state = 'loading';
+  SHOP.feed.error = '';
+  renderWorkshop();
+  const bust = '?t=' + Date.now();
+  const urls = [SHOP_FEED.pages + 'index.json' + bust, SHOP_FEED.raw + 'index.json' + bust];
+  (async () => {
+    let data = null, err = '';
+    for (let i = 0; i < urls.length && !data; i++) {
+      try { data = await shopFetchJson(urls[i]); } catch (e) { err = String((e && e.message) || e); }
+    }
+    if (data) {
+      const list = Array.isArray(data) ? data : (Array.isArray(data.maps) ? data.maps : []);
+      SHOP.feed.maps = list.filter(wkValidMap).map(wkNormalize);
+      SHOP.feed.state = 'ready';
+      SHOP.feed.at = Date.now();
+      SHOP.feed.maps.forEach(m => { m.source = 'github'; });
+    } else {
+      SHOP.feed.state = 'error';
+      SHOP.feed.error = err || 'нет ответа';
+      SHOP.feed.maps = [];
+    }
+    renderWorkshop();
+    if (GAME.state === 'menu' && els.deathmatch && !els.deathmatch.classList.contains('hidden')) renderDmCustom();
+  })();
+}
+function shopInstall(entry) {
+  const m = wkNormalize(entry);
+  m.source = m.source || 'github';
+  return shopUpsert(m);
+}
+function shopPublishUrl(map) {
+  const m = wkNormalize(map);
+  const json = JSON.stringify(shopMapFile(m), null, 2);
+  const file = m.slug + '.json';
+  const base = 'https://github.com/' + SHOP_FEED.repo + '/new/' + SHOP_FEED.branch + '/workshop/maps';
+  if (json.length > 5200) return null;
+  return base + '?filename=' + encodeURIComponent(file) + '&value=' + encodeURIComponent(json);
+}
+function shopDownloadFile(map) {
+  const m = wkNormalize(map);
+  const text = JSON.stringify(shopMapFile(m), null, 2);
+  try {
+    const blob = new Blob([text], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = m.slug + '.json';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    return true;
+  } catch (e) { toast('Не вышло скачать файл — скопируй код карты.', 2800); return false; }
+}
+function shopCopy(text, okText) {
+  const done = () => toast(okText || 'Скопировано.', 2200);
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, () => shopClipFallback(text, done));
+      return;
+    }
+  } catch (e) { }
+  shopClipFallback(text, done);
+}
+function shopClipFallback(text, done) {
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.left = '-2000px';
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    done();
+  } catch (e) { toast('Скопируй код вручную из поля.', 2600); }
+}
+
+/* ссылка вида #map=<код> — так картой делятся без репозитория */
+function shopReadLocation() {
+  const m = /[#&?]map=([A-Za-z0-9_\-]+)/.exec(String(location.hash || '')) ||
+    /[?&]map=([A-Za-z0-9_\-]+)/.exec(String(location.search || ''));
+  if (!m) return null;
+  try {
+    const map = wkNormalize(JSON.parse(wkB64Dec(m[1])));
+    map.source = 'link';
+    const had = !!shopFind(map.id);
+    shopUpsert(map);
+    try { history.replaceState(null, '', location.pathname + location.search.replace(/[?&]map=[A-Za-z0-9_\-]+/, '')); } catch (e) { }
+    return { map: map, fresh: !had };
+  } catch (e) {
+    toast('Ссылка на карту повреждена.', 2600);
+    return null;
+  }
+}
+function shopImportText(text) {
+  const raw = String(text || '').trim();
+  if (!raw) { toast('Пусто: вставь код карты или ссылку.', 2400); return null; }
+  let code = raw;
+  const m = /[#&?]map=([A-Za-z0-9_\-]+)/.exec(raw);
+  if (m) code = m[1];
+  else if (raw[0] === '{') {
+    try {
+      const map = wkNormalize(JSON.parse(raw));
+      map.source = 'import';
+      return shopUpsert(map);
+    } catch (e) { toast('Это не карта: JSON не читается.', 2600); return null; }
+  }
+  try {
+    const map = wkNormalize(JSON.parse(wkB64Dec(code)));
+    map.source = 'import';
+    return shopUpsert(map);
+  } catch (e) {
+    toast('Код не читается — проверь, что скопирован целиком.', 3000);
+    return null;
+  }
+}
+
+/* ---------------- экран мастерской ---------------- */
+function shopEntries() {
+  if (SHOP.tab === 'mine') return SHOP.maps.map(m => ({ m: m, kind: 'mine' }));
+  if (SHOP.tab === 'feed') return SHOP.feed.maps.map(m => ({ m: m, kind: 'feed' }));
+  return DM_ARENAS.filter(a => !a.wk).map(a => ({ m: { id: a.id, title: a.title, note: a.note, theme: '' }, kind: 'official' }));
+}
+function shopCardHtml(entry) {
+  const m = entry.m;
+  const acts = [];
+  if (entry.kind === 'mine') acts.push(['edit', 'ИЗМЕНИТЬ'], ['share', 'ПОДЕЛИТЬСЯ'], ['del', 'УДАЛИТЬ']);
+  else if (entry.kind === 'feed') acts.push(['play', shopFind(m.id) ? 'ИГРАТЬ' : 'СКАЧАТЬ И ИГРАТЬ'], ['get', 'В МОИ КАРТЫ']);
+  else acts.push(['remix', 'В РЕДАКТОР']);
+  const num = entry.kind === 'official' ? m.note
+    : (entry.kind === 'feed' ? 'СООБЩЕСТВО · ' + wkTheme(m.theme).label
+      : 'МОЯ КАРТА · ' + wkTheme(m.theme).label);
+  const meta = [];
+  if (m.author) meta.push(wkEsc(m.author));
+  if (entry.kind !== 'official') {
+    meta.push(m.created || '');
+    if (m.plays) meta.push('игр: ' + m.plays);
+    if (shopFind(m.id) && entry.kind === 'feed') meta.push('установлена');
+  } else meta.push('кампания и арены игры');
+  return '<div class="mission-card shop-card" data-shop="' + wkEsc(m.id) + '" data-kind="' + entry.kind + '" role="button" tabindex="0">' +
+    '<span class="m-num">' + wkEsc(num) + '</span>' +
+    '<span class="m-name">' + wkEsc(m.title) + '</span>' +
+    '<span class="m-state">' + meta.join(' · ') + '</span>' +
+    '<span class="shop-acts">' + acts.map(a =>
+      '<button class="shop-act" type="button" data-act="' + a[0] + '">' + a[1] + '</button>').join('') +
+    '</span></div>';
+}
+function renderWorkshop() {
+  if (!els.workshop) return;
+  if (els.shopTabs) {
+    els.shopTabs.innerHTML = SHOP_TABS.map(t =>
+      '<button class="shop-tab' + (SHOP.tab === t.id ? ' on' : '') + '" type="button" data-tab="' + t.id + '">' +
+      t.label + '</button>').join('');
+  }
+  const entries = shopEntries();
+  let html = entries.map(shopCardHtml).join('');
+  if (!entries.length) {
+    if (SHOP.tab === 'mine') {
+      html = '<p class="shop-empty">Пока пусто. «Создать карту» открывает редактор: расставь укрытия, точки боя ' +
+        'и склады — карта сразу появится здесь и в списке арен Deathmatch.</p>';
+    } else if (SHOP.tab === 'feed') {
+      if (SHOP.feed.state === 'loading') html = '<p class="shop-empty">Спрашиваю GitHub…</p>';
+      else if (SHOP.feed.state === 'error') {
+        html = '<p class="shop-empty">Мастерская GitHub сейчас недоступна (' + wkEsc(SHOP.feed.error || 'нет сети') +
+          '). Свои карты и код работают без сети.</p>';
+      } else html = '<p class="shop-empty">В общей мастерской пока ни одной карты. Первую можно отправить прямо из редактора.</p>';
+    }
+  }
+  els.shopGrid.innerHTML = html;
+  if (els.shopLead) {
+    els.shopLead.textContent = SHOP.tab === 'mine'
+      ? 'Карты, собранные здесь, лежат в браузере и играются как арены Deathmatch: боты, 12 зарядов снабжения, обновление каждую минуту.'
+      : (SHOP.tab === 'feed'
+        ? 'Общая мастерская — это папка workshop/ в репозитории игры. Карты сообщества подтягиваются по сети, а скачанные играются офлайн.'
+        : 'Любую арену можно взять за основу: укрытия и точки перенесутся в редактор.');
+  }
+  if (els.shopHint) {
+    const ownCount = SHOP.maps.length;
+    const feedCount = SHOP.feed.state === 'ready' ? SHOP.feed.maps.length : 0;
+    const feedText = SHOP.feed.state === 'ready' ? String(feedCount)
+      : (SHOP.feed.state === 'loading' ? 'спрашиваю…' : (SHOP.feed.state === 'error' ? 'нет связи' : 'не спрашивал'));
+    els.shopHint.textContent = 'Своих карт: ' + ownCount + ' · в мастерской GitHub: ' + feedText +
+      (SHOP.shareId ? ' · карта открыта в «Поделиться»' : '');
+  }
+  if (els.shopHowBtn) els.shopHowBtn.classList.toggle('hidden', SHOP.tab === 'mine');
+  shopRenderShare();
+  shopRenderImport();
+  [...els.shopGrid.querySelectorAll('.shop-card')].forEach(card => {
+    card.addEventListener('click', ev => {
+      const actBtn = ev.target.closest('.shop-act');
+      const entry = { m: shopFind(card.dataset.shop) || SHOP.feed.maps.find(x => x.id === card.dataset.shop) || DM_ARENAS.find(x => x.id === card.dataset.shop), kind: card.dataset.kind };
+      if (!entry.m) return;
+      if (actBtn) { shopEntryActions(entry, actBtn.dataset.act); return; }
+      shopPlayEntry(entry);
+    });
+  });
+}
+function shopRenderShare() {
+  if (!els.shopShare) return;
+  const m = SHOP.shareId ? shopFind(SHOP.shareId) : null;
+  if (!m) { els.shopShare.classList.add('hidden'); return; }
+  els.shopShare.classList.remove('hidden');
+  if (els.shopShareTitle) els.shopShareTitle.textContent = 'ПОДЕЛИТЬСЯ · ' + m.title;
+  if (els.shopCode) els.shopCode.value = wkShareLink(m);
+  if (els.shopShareHint) {
+    const big = shopPublishUrl(m) === null;
+    els.shopShareHint.textContent = 'Ссылка открывает карту сразу, без репозитория. «Скачать .json» — файл для папки ' +
+      'workshop/maps/ в репозитории: оттуда карту видят все.' +
+      (big ? ' Карта большая, поэтому в GitHub её надёжнее положить файлом.' : '');
+  }
+}
+function shopRenderImport() {
+  if (!els.shopImportBox) return;
+  if (els.shopImportHint) {
+    els.shopImportHint.textContent = 'Код карты — из «Поделиться», файл — из папки workshop/maps/. ' +
+      'Карта появится в «Моих картах» и её можно будет играть.';
+  }
+}
+function openWorkshop(tab) {
+  if (!els.workshop || GAME.state !== 'menu') return;
+  if (tab) SHOP.tab = tab;
+  renderWorkshop();
+  showScreen('workshop');
+  shopRefreshFeed(false);
+  sfx.click();
+}
+function closeWorkshop() {
+  if (!els.workshop || els.workshop.classList.contains('hidden')) return;
+  SHOP.shareId = null;
+  if (els.shopShare) els.shopShare.classList.add('hidden');
+  if (els.shopImportBox) els.shopImportBox.classList.add('hidden');
+  showScreen('menu');
+}
+function shopSelectTab(id) {
+  SHOP.tab = id;
+  SHOP.shareId = null;
+  renderWorkshop();
+  if (id === 'feed') shopRefreshFeed(false);
+  sfx.click();
+}
+async function shopPlayEntry(entry) {
+  if (!entry || !entry.m) return;
+  if (entry.kind === 'mine') { wkPlay(entry.m); return; }
+  if (entry.kind === 'official') { enterDm(entry.m.id); return; }
+  const m = entry.m;
+  let map = shopFind(m.id);
+  if (!map && m.file) {
+    const urls = [SHOP_FEED.pages + 'maps/' + m.file, SHOP_FEED.raw + 'maps/' + m.file];
+    for (let i = 0; i < urls.length && !map; i++) {
+      try { map = wkNormalize(await shopFetchJson(urls[i] + '?t=' + Date.now())); } catch (e) { }
+    }
+  }
+  if (!map) map = m;
+  map.source = map.source || 'github';
+  const saved = shopUpsert(map);
+  wkPlay(saved);
+}
+function shopEntryActions(entry, act) {
+  const m = entry.m;
+  if (act === 'edit') { editorOpen(shopFind(m.id) || m); return; }
+  if (act === 'share') { SHOP.shareId = m.id; renderWorkshop(); return; }
+  if (act === 'del') {
+    if (!window.confirm('Удалить карту «' + m.title + '»?')) return;
+    shopRemove(m.id);
+    wkUnregister('wk_' + m.id);
+    renderWorkshop();
+    renderDmCustom();
+    toast('Карта удалена.', 2000);
+    return;
+  }
+  if (act === 'get') {
+    const saved = shopInstall(m);
+    renderWorkshop();
+    renderDmCustom();
+    toast('«' + saved.title + '» в моих картах.', 2400);
+    return;
+  }
+  if (act === 'remix') { wkRemix(m.id); return; }
+  shopPlayEntry(entry);
+}
+function wkUnregister(id) {
+  delete DM_LEVELS[id];
+  const i = DM_ARENAS.findIndex(a => a.id === id);
+  if (i >= 0) DM_ARENAS.splice(i, 1);
+}
+
+/* ---------------- карта → арена Deathmatch ---------------- */
+function wkDecalTex(type) {
+  const size = 256;
+  const c = document.createElement('canvas');
+  c.width = c.height = size;
+  const g = c.getContext('2d');
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  if (type === 'tex_boards') {
+    g.fillStyle = 'rgba(24,20,15,.55)'; g.fillRect(0, 0, size, size);
+    for (let y = 0; y < size; y += 34) {
+      g.fillStyle = 'rgb(' + (78 + Math.random() * 20 | 0) + ',' + (64 + Math.random() * 16 | 0) + ',' + (44 + Math.random() * 12 | 0) + ')';
+      g.fillRect(2, y + 2, size - 4, 30);
+      g.fillStyle = 'rgba(255,240,210,.07)'; g.fillRect(2, y + 2, size - 4, 3);
+    }
+  } else if (type === 'tex_grass') {
+    g.fillStyle = 'rgba(36,54,32,.8)';
+    g.beginPath(); g.ellipse(size / 2, size / 2, size / 2, size / 2, 0, 0, 6.28); g.fill();
+    for (let i = 0; i < 160; i++) {
+      const x = rnd(8, size - 8), y = rnd(8, size - 8);
+      g.strokeStyle = 'rgba(' + (70 + rnd(0, 60) | 0) + ',' + (120 + rnd(0, 70) | 0) + ',' + (60 + rnd(0, 40) | 0) + ',.8)';
+      g.beginPath(); g.moveTo(x, y); g.lineTo(x + rnd(-3, 3), y - rnd(5, 13)); g.stroke();
+    }
+  } else if (type === 'tex_puddle') {
+    const gr = g.createRadialGradient(size / 2, size / 2, 6, size / 2, size / 2, size / 2);
+    gr.addColorStop(0, 'rgba(38,62,72,.95)');
+    gr.addColorStop(.8, 'rgba(18,30,38,.9)');
+    gr.addColorStop(1, 'rgba(12,20,26,0)');
+    g.fillStyle = gr; g.fillRect(0, 0, size, size);
+    g.strokeStyle = 'rgba(180,225,240,.18)';
+    for (let i = 1; i < 4; i++) { g.beginPath(); g.ellipse(size / 2, size / 2, 20 + i * 26, 16 + i * 22, 0, 0, 6.28); g.stroke(); }
+  } else if (type === 'tex_tiles') {
+    g.fillStyle = 'rgba(58,58,54,.9)'; g.fillRect(0, 0, size, size);
+    for (let y = 0; y < size; y += 42) for (let x = 0; x < size; x += 42) {
+      const v = 66 + Math.random() * 26 | 0;
+      g.fillStyle = 'rgb(' + (v + 4) + ',' + v + ',' + (v - 4) + ')';
+      g.fillRect(x + 1, y + 1, 40, 40);
+    }
+  } else {
+    g.fillStyle = 'rgba(0,0,0,0)'; g.fillRect(0, 0, size, size);
+    for (let i = 0; i < 6; i++) {
+      const x = rnd(40, size - 40), y = rnd(40, size - 40), r = rnd(26, 70);
+      const gr = g.createRadialGradient(x, y, 1, x, y, r);
+      const tone = Math.random() < .5 ? '58,18,14' : '32,26,22';
+      gr.addColorStop(0, 'rgba(' + tone + ',.75)');
+      gr.addColorStop(1, 'rgba(' + tone + ',0)');
+      g.fillStyle = gr;
+      g.beginPath(); g.ellipse(x, y, r, r * .7, rnd(0, 3), 0, 6.28); g.fill();
+    }
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.encoding = THREE.sRGBEncoding;
+  return t;
+}
+
+/* 3D-постройки для укрытий мастерской */
+const WK_PROP3D = {
+  crate: 'crate', sandbag: 'sandbag', block: 'block', barrier: 'barrier',
+  car: 'car', wall: 'wall', rubble: 'rubble', stair: 'stair'
+};
+
+function wkBuildProp(p) {
+  if (p.type === 'stair') {
+    const g = new THREE.Group();
+    const w = p.w * S, d = p.h * S;
+    const steps = 6;
+    const along = (p.rot % 2) === 0;
+    for (let i = 0; i < steps; i++) {
+      const h = 26 + i * 26;
+      if (along) g.add(box(w, h, d / steps, mat('concrete', 0x5a564c, .95), 0, h / 2, -d / 2 + (i + .5) * (d / steps)));
+      else g.add(box(w / steps, h, d, mat('concrete', 0x5a564c, .95), -w / 2 + (i + .5) * (w / steps), h / 2, 0));
+    }
+    return g;
+  }
+  if (p.type === 'block') {
+    const g = new THREE.Group();
+    g.add(box(p.w * S, 120, p.h * S, mat('concrete', 0x6a6459, .95), 0, 60, 0));
+    return g;
+  }
+  if (p.type === 'car') {
+    return propCar({ w: p.w, h: p.h, dir: p.w >= p.h ? 'h' : 'v', tone: pick(['#5a4a44', '#3f4a52', '#45524a', '#6a3f36']), burnt: Math.random() < .3 });
+  }
+  if (p.type === 'wall') {
+    return propWall({ w: p.w, h: p.h, h3: 300 });
+  }
+  if (p.type === 'rubble') return propRubble({ w: p.w, h: p.h });
+  const fn = PROP_BUILDERS[WK_PROP3D[p.type] || 'crate'];
+  return fn({ w: p.w, h: p.h });
+}
+
+function wkMakeLevel(map) {
+  const mp = wkNormalize(map);
+  const id = 'wk_' + mp.id;
+  const th = wkTheme(mp.theme);
+  const lv = {
+    id: id, src: null, title: mp.title, tag: 'МАСТЕРСКАЯ', wk: mp,
+    floor: [th.tex, th.col], ceil: 0, borderH: 620, wall: ['concrete', 0x5a5a54],
+    bg: th.bg, fog: th.fog, fogD: th.fogD, hemi: th.hemi, amb: th.amb, ambI: th.ambI, moonI: th.moonI,
+    lamps: [
+      [th.lamp, 1.5, 900, 250, 400, 180], [th.lamp, 1.5, 900, 750, 400, 180],
+      [th.lamp, 1.4, 900, 250, 400, 500], [th.lamp, 1.4, 900, 750, 400, 500],
+      [0x9ad0ff, .9, 800, 500, 380, 340]
+    ],
+    props: mp.props.filter(p => p.solid !== false).map(p => ({
+      type: p.type, x: p.x, y: p.y, w: p.w, h: p.h, rot: p.rot, wk: true
+    })),
+    spawns: mp.spawns.map(p => ({ x: p.x, y: p.y })),
+    start: { x: mp.start.x, y: mp.start.y },
+    ammoSpots: mp.ammoSpots.map(p => ({ x: p.x, y: p.y })),
+    pads: mp.pads.map(p => ({ x: p.x, y: p.y })),
+    decals: mp.props.filter(p => p.solid === false).map(p => ({ type: p.type, x: p.x, y: p.y, w: p.w, h: p.h, rot: p.rot })),
+    objects: mp.objects.slice(),
+    fallback: wkFreeSpot(mp, MAPW * .5, MAPH * .5, 16)
+  };
+  const tanks = mp.objects.filter(o => o.kind === 'tank').length;
+  const mortars = mp.objects.filter(o => o.kind === 'mortar').length;
+  const tech = [];
+  if (tanks) tech.push('танк' + (tanks > 1 ? 'и (' + tanks + ')' : ''));
+  if (mortars) tech.push('миномёт' + (mortars > 1 ? 'ы (' + mortars + ')' : ''));
+  lv.intro = 'Мастерская · ' + mp.title + (mp.author ? ' · автор: ' + mp.author : '') + '. ' +
+    (tech.length ? 'На карте ' + tech.join(' и ') + ' — они бьют по бойцам, их можно разбить огнём. ' : '') +
+    (mp.pads.length ? 'Есть переход: встал на площадку — перешёл. ' : '') +
+    'Каждую минуту карта обновляется.';
+  return lv;
+}
+function wkRegister(map) {
+  const lv = wkMakeLevel(map);
+  DM_LEVELS[lv.id] = lv;
+  let entry = DM_ARENAS.find(a => a.id === lv.id);
+  const row = { id: lv.id, wk: map, title: map.title, note: 'МАСТЕРСКАЯ' };
+  if (entry) Object.assign(entry, row);
+  else DM_ARENAS.push(row);
+  return lv;
+}
+function wkPlay(map) {
+  const mp = wkNormalize(map);
+  const stored = shopFind(mp.id);
+  if (stored) { stored.plays = (stored.plays || 0) + 1; shopSave(); }
+  wkRegister(mp);
+  enterDm('wk_' + mp.id);
+  return true;
+}
+/* основа из официальной арены: геометрия и точки переносятся, оформление — своё */
+function wkRemix(arenaId) {
+  const src = dmLevelFor(arenaId);
+  if (!src || !src.props) { toast('Арена не найдена.', 2000); return false; }
+  const map = wkNewMap(shopAuthor());
+  map.title = (src.title || 'Арена') + ' · своя';
+  map.slug = wkTranslit(map.title);
+  map.id = wkNewId(map.slug);
+  map.source = 'remix';
+  map.props = src.props.slice(0, WK_LIMIT.props).map(p => ({
+    type: wkShapeTool(p.type) ? p.type : 'block',
+    x: p.x, y: p.y, w: Math.max(18, p.w), h: Math.max(18, p.h), rot: 0, solid: true
+  }));
+  map.spawns = (src.spawns || []).slice(0, WK_LIMIT.spawns).map(p => ({ x: p.x, y: p.y }));
+  map.ammoSpots = (src.ammoSpots || []).slice(0, WK_LIMIT.ammo).map(p => ({ x: p.x, y: p.y }));
+  map.start = { x: src.start.x, y: src.start.y };
+  editorOpen(map);
+  toast('Основа взята с арены: укрытия и точки. Оформление своё — пол и декор.', 3400);
+  return true;
+}
+
+/* техника карты мастерской бьёт по бойцам */
+function dmUpdateTargets(dt) {
+  if (!TARGETS.length) return;
+  for (const t of TARGETS) {
+    if (t.dead) continue;
+    if (t.kind !== 'tank' && t.kind !== 'mortar') continue;
+    t.fireT -= dt;
+    if (t.fireT > 0) continue;
+    t.fireT = t.kind === 'tank' ? 4.2 : 3.4;
+    const foes = ENEMIES.filter(e => !e.dead && e.isBot && Math.hypot(e.x - t.x, e.y - t.y) < 700);
+    if (t.kind === 'tank') {
+      const tgt = foes.length ? pick(foes) : null;
+      const tx = tgt ? tgt.x : PLAYER.x, ty = tgt ? tgt.y : PLAYER.y;
+      addTracer(wx(t.x), 120, wz(t.y), wx(tx), 120, wz(ty), 0xff6a20);
+      spawnFire(tx + rand(-20, 20), ty + rand(-20, 20), 60, 1);
+      if (tgt) dmDamageBot(tgt, 26, null, 0, 0);
+      sfx.boom(.5);
+    } else {
+      const tx = (foes.length ? pick(foes) : PLAYER);
+      const px = tx.x + rand(-60, 60), py = tx.y + rand(-60, 60);
+      spawnFire(px, py, 70, 1.1);
+      if (Math.hypot(px - tx.x, py - tx.y) < 60) {
+        if (tx === PLAYER) hurtPlayer(9);
+        else dmDamageBot(tx, 20, null, 0, 0);
+      }
+      sfx.boom(.4);
+    }
+  }
+}
+
+/* ===========================================================
+   РЕДАКТОР КАРТ (план сверху)
+   =========================================================== */
+const ED = { map: null, tool: 'crate', sel: null, drag: null, undo: [], open: false, cw: 1000, ch: 680 };
+
+function editorOpen(map) {
+  if (GAME.state !== 'menu') return;
+  ED.map = wkNormalize(map || wkNewMap(shopAuthor()));
+  ED.tool = 'crate';
+  ED.sel = null;
+  ED.drag = null;
+  ED.undo = [];
+  ED.open = true;
+  showScreen(null);
+  const el = $('editor');
+  if (el) el.classList.remove('hidden');
+  if ($('edTitle')) $('edTitle').value = ED.map.title;
+  if ($('edAuthor')) $('edAuthor').value = ED.map.author || shopAuthor();
+  if ($('edTheme')) $('edTheme').value = ED.map.theme;
+  renderEditorPalette();
+  editorResize();
+  editorDraw();
+  editorHint('Клик — поставить. Потянуть — сдвинуть. Правая кнопка — стереть.');
+  sfx.click();
+}
+function editorClose(toShop) {
+  ED.open = false;
+  const el = $('editor');
+  if (el) el.classList.add('hidden');
+  if (toShop) openWorkshop('mine'); else showScreen('menu');
+}
+
+function renderEditorPalette() {
+  const pal = $('edPalette');
+  if (!pal) return;
+  pal.innerHTML = WK_TOOL_GROUPS.map(gr =>
+    (gr.label ? '<span class="ed-group">' + gr.label + '</span>' : '') +
+    gr.ids.map(id => {
+      const t = wkTool(id);
+      return '<button class="ed-tool' + (ED.tool === id ? ' on' : '') + '" type="button" data-tool="' + id + '">' + t.label + '</button>';
+    }).join('')).join('');
+  [...pal.querySelectorAll('[data-tool]')].forEach(b => {
+    b.addEventListener('click', () => { ED.tool = b.dataset.tool; renderEditorPalette(); editorHint(editorToolHint()); });
+  });
+}
+function editorToolHint() {
+  const t = wkTool(ED.tool);
+  if (t.kind === 'start') return 'Старт: отсюда начинается матч. Один на карту.';
+  if (t.kind === 'spawn') return 'Точка боя: здесь появляются боты и возрождаешься ты. Нужно минимум четыре.';
+  if (t.kind === 'ammo') return 'Склад: на этих точках каждую минуту появляются патроны и аптечки.';
+  if (t.kind === 'pad') return 'Переход: площадки связываются попарно — встал и перешёл.';
+  if (t.kind === 'object') return 'Техника: стреляет по бойцам, разбивается огнём. Возвращается при обновлении карты.';
+  if (t.kind === 'tex') return 'Текстура: только вид, пройти можно.';
+  if (t.kind === 'stair') return 'Лестница: ступени, мешают пройти напрямую.';
+  if (t.kind === 'erase') return 'Стереть: клик по объекту убирает его.';
+  return 'Укрытие: мешает пройти и держит пули.';
+}
+function editorHint(text) {
+  const h = $('edHint');
+  if (h) h.textContent = text;
+}
+function editorDirty(on) {
+  const d = $('edDirty');
+  if (!d) return;
+  d.textContent = on ? 'НЕ СОХРАНЕНО' : 'СОХРАНЕНО';
+  d.classList.toggle('dirty', !!on);
+}
+function editorPushUndo() {
+  ED.undo.push(JSON.stringify(ED.map));
+  if (ED.undo.length > 40) ED.undo.shift();
+}
+
+function editorResize() {
+  const cv = $('edCanvas');
+  if (!cv) return;
+  const box = cv.parentElement.getBoundingClientRect();
+  const k = Math.min(box.width / MAPW, box.height / MAPH);
+  cv.style.width = Math.round(MAPW * k) + 'px';
+  cv.style.height = Math.round(MAPH * k) + 'px';
+  ED.cw = MAPW; ED.ch = MAPH;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  cv.width = MAPW * dpr;
+  cv.height = MAPH * dpr;
+  const g = cv.getContext('2d');
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+function editorPos(ev) {
+  const cv = $('edCanvas');
+  const r = cv.getBoundingClientRect();
+  return {
+    x: clamp((ev.clientX - r.left) / r.width * MAPW, 0, MAPW),
+    y: clamp((ev.clientY - r.top) / r.height * MAPH, 0, MAPH)
+  };
+}
+function editorHit(x, y) {
+  const m = ED.map;
+  for (let i = m.props.length - 1; i >= 0; i--) {
+    const p = m.props[i];
+    if (x >= p.x && x <= p.x + p.w && y >= p.y && y <= p.y + p.h) return { kind: 'prop', i: i };
+  }
+  for (let i = m.objects.length - 1; i >= 0; i--) {
+    const r = wkObjectRect(m.objects[i]);
+    if (x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h) return { kind: 'object', i: i };
+  }
+  for (let i = m.spawns.length - 1; i >= 0; i--) if (Math.hypot(m.spawns[i].x - x, m.spawns[i].y - y) < 16) return { kind: 'spawn', i: i };
+  for (let i = m.ammoSpots.length - 1; i >= 0; i--) if (Math.hypot(m.ammoSpots[i].x - x, m.ammoSpots[i].y - y) < 16) return { kind: 'ammo', i: i };
+  for (let i = m.pads.length - 1; i >= 0; i--) if (Math.hypot(m.pads[i].x - x, m.pads[i].y - y) < 18) return { kind: 'pad', i: i };
+  if (Math.hypot(m.start.x - x, m.start.y - y) < 18) return { kind: 'start', i: 0 };
+  return null;
+}
+function editorPlace(x, y) {
+  const m = ED.map;
+  const t = wkTool(ED.tool);
+  if (t.kind === 'start') { m.start = { x: Math.round(x), y: Math.round(y) }; }
+  else if (t.kind === 'spawn') { if (m.spawns.length < WK_LIMIT.spawns) m.spawns.push({ x: Math.round(x), y: Math.round(y) }); }
+  else if (t.kind === 'ammo') { if (m.ammoSpots.length < WK_LIMIT.ammo) m.ammoSpots.push({ x: Math.round(x), y: Math.round(y) }); }
+  else if (t.kind === 'pad') { if (m.pads.length < WK_LIMIT.pads) m.pads.push({ x: Math.round(x), y: Math.round(y) }); }
+  else if (t.kind === 'object') {
+    if (m.objects.length < WK_LIMIT.objects) {
+      const s = wkObjectSize(t.obj);
+      m.objects.push({ kind: t.obj, x: Math.round(clamp(x, 30 + s.w / 2, MAPW - 30 - s.w / 2)), y: Math.round(clamp(y, 30 + s.h / 2, MAPH - 30 - s.h / 2)), rot: 0 });
+    }
+  } else if (t.kind === 'prop' || t.kind === 'tex' || t.kind === 'stair') {
+    if (m.props.length < WK_LIMIT.props) {
+      m.props.push({
+        type: t.id,
+        x: Math.round(clamp(x - t.w / 2, 30, MAPW - 30 - t.w)),
+        y: Math.round(clamp(y - t.h / 2, 30, MAPH - 30 - t.h)),
+        w: t.w, h: t.h, rot: 0, solid: t.kind !== 'tex'
+      });
+    }
+  }
+  editorDirty(true);
+}
+function editorErase(hit) {
+  const m = ED.map;
+  if (!hit) return;
+  if (hit.kind === 'prop') m.props.splice(hit.i, 1);
+  else if (hit.kind === 'object') m.objects.splice(hit.i, 1);
+  else if (hit.kind === 'spawn') m.spawns.splice(hit.i, 1);
+  else if (hit.kind === 'ammo') m.ammoSpots.splice(hit.i, 1);
+  else if (hit.kind === 'pad') m.pads.splice(hit.i, 1);
+  editorDirty(true);
+}
+
+/* ---------------- рисование плана ---------------- */
+function editorDraw() {
+  const cv = $('edCanvas');
+  if (!cv) return;
+  const g = cv.getContext('2d');
+  const m = ED.map;
+  const th = wkTheme(m.theme);
+  g.save();
+  g.setTransform(Math.min(window.devicePixelRatio || 1, 2), 0, 0, Math.min(window.devicePixelRatio || 1, 2), 0, 0);
+  g.clearRect(0, 0, MAPW, MAPH);
+
+  /* пол */
+  g.fillStyle = th.base; g.fillRect(0, 0, MAPW, MAPH);
+  for (let i = 0; i < 900; i++) {
+    const v = th.g0 + Math.random() * (th.g1 - th.g0);
+    g.fillStyle = 'rgba(' + ((v + 12) | 0) + ',' + ((v + 7) | 0) + ',' + ((v - 6) | 0) + ',.28)';
+    g.fillRect(Math.random() * MAPW, Math.random() * MAPH, 2, 2);
+  }
+  g.strokeStyle = 'rgba(255,255,255,.06)'; g.lineWidth = 1;
+  for (let x = 100; x < MAPW; x += 100) { g.beginPath(); g.moveTo(x + .5, 0); g.lineTo(x + .5, MAPH); g.stroke(); }
+  for (let y = 100; y < MAPH; y += 100) { g.beginPath(); g.moveTo(0, y + .5); g.lineTo(MAPW, y + .5); g.stroke(); }
+
+  /* стены периметра */
+  g.fillStyle = '#2b2a27';
+  g.fillRect(0, 0, MAPW, 30); g.fillRect(0, MAPH - 30, MAPW, 30);
+  g.fillRect(0, 0, 30, MAPH); g.fillRect(MAPW - 30, 0, 30, MAPH);
+
+  /* текстуры-декали */
+  m.props.filter(p => p.solid === false).forEach(p => {
+    g.fillStyle = p.type === 'tex_grass' ? 'rgba(58,92,52,.6)'
+      : p.type === 'tex_puddle' ? 'rgba(28,48,58,.7)'
+        : p.type === 'tex_tiles' ? 'rgba(96,96,90,.55)'
+          : p.type === 'tex_boards' ? 'rgba(96,74,44,.65)'
+            : 'rgba(60,20,16,.5)';
+    g.fillRect(p.x, p.y, p.w, p.h);
+    g.strokeStyle = 'rgba(255,255,255,.08)'; g.strokeRect(p.x + .5, p.y + .5, p.w - 1, p.h - 1);
+  });
+
+  /* укрытия */
+  m.props.filter(p => p.solid !== false).forEach(p => {
+    g.fillStyle = p.type === 'sandbag' ? '#6a5a3e'
+      : p.type === 'car' ? '#4b4a4f'
+        : p.type === 'wall' ? '#4d5358'
+          : p.type === 'stair' ? '#43413a'
+            : p.type === 'rubble' ? '#57534a'
+              : '#4a4a46';
+    g.fillRect(p.x, p.y, p.w, p.h);
+    g.fillStyle = 'rgba(255,255,255,.09)';
+    g.fillRect(p.x + 2, p.y + 2, p.w - 4, 3);
+    g.strokeStyle = 'rgba(12,12,12,.65)'; g.lineWidth = 1.5;
+    g.strokeRect(p.x + .5, p.y + .5, p.w - 1, p.h - 1);
+    if (p.type === 'stair') {
+      g.strokeStyle = 'rgba(220,210,190,.35)';
+      for (let i = 1; i < 5; i++) {
+        g.beginPath();
+        g.moveTo(p.x + 3, p.y + p.h * i / 5); g.lineTo(p.x + p.w - 3, p.y + p.h * i / 5);
+        g.stroke();
+      }
+    }
+  });
+
+  /* техника */
+  m.objects.forEach(o => {
+    const r = wkObjectRect(o);
+    g.fillStyle = o.kind === 'tank' ? '#3e4636' : '#3a3e34';
+    g.fillRect(r.x, r.y, r.w, r.h);
+    g.strokeStyle = 'rgba(255,140,90,.5)'; g.lineWidth = 2;
+    g.strokeRect(r.x + 1, r.y + 1, r.w - 2, r.h - 2);
+    g.fillStyle = 'rgba(230,180,120,.8)';
+    g.font = 'bold 10px Consolas, monospace';
+    g.textAlign = 'center';
+    g.fillText(o.kind === 'tank' ? 'ТАНК' : 'МИН', r.x + r.w / 2, r.y + r.h / 2 + 3);
+    g.textAlign = 'left';
+  });
+
+  /* склады */
+  m.ammoSpots.forEach(p => {
+    g.fillStyle = 'rgba(217,162,74,.85)';
+    g.beginPath(); g.moveTo(p.x, p.y - 9); g.lineTo(p.x + 9, p.y); g.lineTo(p.x, p.y + 9); g.lineTo(p.x - 9, p.y); g.closePath(); g.fill();
+  });
+
+  /* точки боя */
+  m.spawns.forEach(p => {
+    g.strokeStyle = 'rgba(150,205,255,.8)'; g.lineWidth = 2;
+    g.beginPath(); g.arc(p.x, p.y, 10, 0, 6.28); g.stroke();
+    g.fillStyle = 'rgba(150,205,255,.25)'; g.fill();
+  });
+
+  /* переходы */
+  m.pads.forEach((p, i) => {
+    g.fillStyle = i % 2 ? 'rgba(90,224,255,.5)' : 'rgba(138,106,255,.5)';
+    g.fillRect(p.x - 16, p.y - 16, 32, 32);
+    g.strokeStyle = 'rgba(255,255,255,.5)'; g.lineWidth = 1.5;
+    g.strokeRect(p.x - 16, p.y - 16, 32, 32);
+  });
+
+  /* старт */
+  g.fillStyle = 'rgba(54,214,122,.8)';
+  g.beginPath(); g.arc(m.start.x, m.start.y, 13, 0, 6.28); g.fill();
+  g.fillStyle = '#0a1a10';
+  g.font = 'bold 11px Consolas, monospace'; g.textAlign = 'center';
+  g.fillText('S', m.start.x, m.start.y + 4);
+  g.textAlign = 'left';
+  g.restore();
+}
+
+/* ---------------- ввод редактора ---------------- */
+function bindEditor() {
+  const cv = $('edCanvas');
+  if (!cv) return;
+  cv.addEventListener('mousedown', ev => {
+    if (!ED.open) return;
+    const p = editorPos(ev);
+    const hit = editorHit(p.x, p.y);
+    if (ev.button === 2) { editorPushUndo(); editorErase(hit); editorDraw(); return; }
+    if (ED.tool === 'erase') { editorPushUndo(); editorErase(hit); editorDraw(); return; }
+    editorPushUndo();
+    if (hit) {
+      /* тянем существующее, а не плодим новое */
+      ED.drag = { hit: hit, dx: p.x, dy: p.y };
+      const m = ED.map;
+      if (hit.kind === 'prop') ED.drag.orig = { x: m.props[hit.i].x, y: m.props[hit.i].y };
+      if (hit.kind === 'spawn') ED.drag.orig = { x: m.spawns[hit.i].x, y: m.spawns[hit.i].y };
+      if (hit.kind === 'ammo') ED.drag.orig = { x: m.ammoSpots[hit.i].x, y: m.ammoSpots[hit.i].y };
+      if (hit.kind === 'pad') ED.drag.orig = { x: m.pads[hit.i].x, y: m.pads[hit.i].y };
+      if (hit.kind === 'object') ED.drag.orig = { x: m.objects[hit.i].x, y: m.objects[hit.i].y };
+      if (hit.kind === 'start') ED.drag.orig = { x: m.start.x, y: m.start.y };
+      ED.sel = hit;
+      editorDirty(true);
+      return;
+    }
+    editorPlace(p.x, p.y);
+    editorDraw();
+  });
+  cv.addEventListener('mousemove', ev => {
+    if (!ED.open || !ED.drag) return;
+    const p = editorPos(ev);
+    const m = ED.map, h = ED.drag.hit;
+    const nx = ED.drag.orig.x + (p.x - ED.drag.dx);
+    const ny = ED.drag.orig.y + (p.y - ED.drag.dy);
+    if (h.kind === 'prop') {
+      const pr = m.props[h.i];
+      pr.x = Math.round(clamp(nx, 30, MAPW - 30 - pr.w));
+      pr.y = Math.round(clamp(ny, 30, MAPH - 30 - pr.h));
+    } else if (h.kind === 'spawn') { m.spawns[h.i] = { x: Math.round(nx), y: Math.round(ny) }; }
+    else if (h.kind === 'ammo') { m.ammoSpots[h.i] = { x: Math.round(nx), y: Math.round(ny) }; }
+    else if (h.kind === 'pad') { m.pads[h.i] = { x: Math.round(nx), y: Math.round(ny) }; }
+    else if (h.kind === 'object') {
+      const s = wkObjectSize(m.objects[h.i].kind);
+      m.objects[h.i].x = Math.round(clamp(nx, 30 + s.w / 2, MAPW - 30 - s.w / 2));
+      m.objects[h.i].y = Math.round(clamp(ny, 30 + s.h / 2, MAPH - 30 - s.h / 2));
+    } else if (h.kind === 'start') { m.start = { x: Math.round(nx), y: Math.round(ny) }; }
+    editorDraw();
+  });
+  window.addEventListener('mouseup', () => { ED.drag = null; });
+  cv.addEventListener('contextmenu', ev => ev.preventDefault());
+  cv.addEventListener('dblclick', ev => {
+    /* двойной клик по укрытию — поворот на 90° */
+    const p = editorPos(ev);
+    const hit = editorHit(p.x, p.y);
+    if (hit && (hit.kind === 'prop' || hit.kind === 'object')) {
+      editorPushUndo();
+      if (hit.kind === 'prop') ED.map.props[hit.i].rot = (ED.map.props[hit.i].rot + 1) % 4;
+      else ED.map.objects[hit.i].rot = (ED.map.objects[hit.i].rot + 1) % 4;
+      editorDirty(true);
+      editorDraw();
+    }
+  });
+  window.addEventListener('resize', () => { if (ED.open) { editorResize(); editorDraw(); } });
+
+  if ($('edTitle')) $('edTitle').addEventListener('input', () => {
+    ED.map.title = $('edTitle').value.slice(0, 40) || 'Арена';
+    ED.map.slug = wkTranslit(ED.map.title);
+    editorDirty(true);
+  });
+  if ($('edAuthor')) $('edAuthor').addEventListener('input', () => {
+    ED.map.author = $('edAuthor').value.slice(0, 24);
+    shopSaveAuthor(ED.map.author);
+    editorDirty(true);
+  });
+  if ($('edTheme')) $('edTheme').addEventListener('change', () => {
+    ED.map.theme = $('edTheme').value;
+    editorDirty(true);
+    editorDraw();
+  });
+  if ($('edTestBtn')) $('edTestBtn').addEventListener('click', () => {
+    const res = wkValidate(ED.map);
+    ED.map = res.map;
+    editorDraw();
+    if (res.notes.length) toast('Автопочинка: ' + res.notes.join('; '), 3600);
+    wkPlay(ED.map);
+  });
+  if ($('edSaveBtn')) $('edSaveBtn').addEventListener('click', () => {
+    const res = wkValidate(ED.map);
+    ED.map = res.map;
+    shopUpsert(ED.map);
+    editorDirty(false);
+    editorDraw();
+    toast('Карта сохранена: ' + ED.map.title + '.', 2200);
+    if (res.notes.length) toast('Автопочинка: ' + res.notes.join('; '), 3600);
+  });
+  if ($('edUndoBtn')) $('edUndoBtn').addEventListener('click', () => {
+    const prev = ED.undo.pop();
+    if (!prev) { toast('Отменять нечего.', 1600); return; }
+    try { ED.map = wkNormalize(JSON.parse(prev)); } catch (e) { }
+    editorDraw();
+    editorDirty(true);
+  });
+  if ($('edClearBtn')) $('edClearBtn').addEventListener('click', () => {
+    if (!window.confirm('Очистить карту? Укрытия и точки исчезнут.')) return;
+    editorPushUndo();
+    ED.map.props = [];
+    ED.map.objects = [];
+    ED.map.spawns = [];
+    ED.map.ammoSpots = [];
+    ED.map.pads = [];
+    editorDirty(true);
+    editorDraw();
+  });
+  if ($('edBackBtn')) $('edBackBtn').addEventListener('click', () => editorClose(true));
+}
+
+/* ---------------- привязка экранов ---------------- */
+function bindWorkshopUi() {
+  const on = (id, fn) => { const el = $(id); if (el) el.addEventListener('click', fn); };
+  on('dmBtn', openDeathmatch);
+  on('dmBackBtn', closeDeathmatch);
+  on('dmShopBtn', () => openWorkshop('mine'));
+  on('dmEditBtn', () => editorOpen(wkNewMap(shopAuthor())));
+  on('shopBtn', () => openWorkshop('mine'));
+  on('shopBackBtn', closeWorkshop);
+  on('shopNewBtn', () => editorOpen(wkNewMap(shopAuthor())));
+  on('shopRefreshBtn', () => { shopRefreshFeed(true); toast('Обновляю мастерскую…', 1600); });
+  on('shopImportBtn', () => {
+    if (!els.shopImportBox) return;
+    els.shopImportBox.classList.remove('hidden');
+    shopRenderImport();
+  });
+  on('shopImportCloseBtn', () => { if (els.shopImportBox) els.shopImportBox.classList.add('hidden'); });
+  on('shopImportDoBtn', () => {
+    const map = shopImportText(els.shopImportCode ? els.shopImportCode.value : '');
+    if (!map) return;
+    if (els.shopImportCode) els.shopImportCode.value = '';
+    if (els.shopImportBox) els.shopImportBox.classList.add('hidden');
+    SHOP.tab = 'mine';
+    renderWorkshop();
+    renderDmCustom();
+    toast('Карта «' + map.title + '» добавлена.', 2400);
+  });
+  on('shopImportFileBtn', () => { if (els.shopImportFile) els.shopImportFile.click(); });
+  if (els.shopImportFile) els.shopImportFile.addEventListener('change', () => {
+    const f = els.shopImportFile.files && els.shopImportFile.files[0];
+    if (!f) return;
+    const r = new FileReader();
+    r.onload = () => {
+      const map = shopImportText(String(r.result || ''));
+      if (!map) return;
+      SHOP.tab = 'mine';
+      renderWorkshop();
+      renderDmCustom();
+      if (els.shopImportBox) els.shopImportBox.classList.add('hidden');
+      toast('Карта «' + map.title + '» добавлена из файла.', 2600);
+    };
+    r.readAsText(f);
+  });
+  on('shopShareCloseBtn', () => { SHOP.shareId = null; renderWorkshop(); });
+  on('shopLinkBtn', () => {
+    const m = SHOP.shareId ? shopFind(SHOP.shareId) : null;
+    if (m) shopCopy(wkShareLink(m), 'Ссылка на карту скопирована.');
+  });
+  on('shopFileBtn', () => {
+    const m = SHOP.shareId ? shopFind(SHOP.shareId) : null;
+    if (m) shopDownloadFile(m);
+  });
+  on('shopGhBtn', () => {
+    const m = SHOP.shareId ? shopFind(SHOP.shareId) : null;
+    if (!m) return;
+    const url = shopPublishUrl(m);
+    if (url) { window.open(url, '_blank'); toast('GitHub откроет новый файл карты — жми «Commit changes».', 3400); }
+    else { shopDownloadFile(m); toast('Карта большая: скачал .json — положи его в workshop/maps/ репозитория.', 4200); }
+  });
+  on('shopHowBtn', () => {
+    toast('Публикация: скачай .json и положи в workshop/maps/ репозитория, затем запусти workshop/build_index.py — карта появится у всех.', 5200);
+  });
+  if (els.shopTabs) {
+    els.shopTabs.addEventListener('click', ev => {
+      const b = ev.target.closest('[data-tab]');
+      if (b) shopSelectTab(b.dataset.tab);
+    });
+  }
+  bindEditor();
+}
+
+/* ---------------- запуск: boot после всех модулей ---------------- */
 window.addEventListener('DOMContentLoaded', boot);
 if (document.readyState === 'complete' || document.readyState === 'interactive') boot();
 
