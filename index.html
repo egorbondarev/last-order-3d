@@ -2486,6 +2486,7 @@ function moveEnemy(e, dx, dy) {
 
 function damageEnemy(e, dmg, fromX, fromY, source) {
   if (e.dead) return;
+  if (e.isBot) { dmDamageBot(e, dmg, null); return; }   /* боты арены считаются отдельно */
   e.hp -= dmg;
   e.hitT = .12;
   if (source === 'player') { STATS.hits++; STATS.dmg += dmg; }
@@ -4869,6 +4870,7 @@ const WK_TOOLS = [
   { id: 'car', label: 'МАШИНА', kind: 'prop', w: 104, h: 48 },
   { id: 'wall', label: 'ПЛИТА', kind: 'prop', w: 130, h: 26 },
   { id: 'rubble', label: 'ОБЛОМКИ', kind: 'prop', w: 110, h: 76 },
+  { id: 'water', label: 'ВОДА', kind: 'prop', w: 150, h: 96 },
   { id: 'tex_boards', label: 'ДОСКИ', kind: 'tex', w: 130, h: 62 },
   { id: 'tex_grass', label: 'ТРАВА', kind: 'tex', w: 150, h: 100 },
   { id: 'tex_puddle', label: 'ЛУЖА', kind: 'tex', w: 120, h: 78 },
@@ -4879,7 +4881,7 @@ const WK_TOOLS = [
 const WK_TOOL_GROUPS = [
   { label: 'ТОЧКИ', ids: ['start', 'spawn', 'ammo', 'pad'] },
   { label: 'ТЕХНИКА И ЛЕСТНИЦА', ids: ['tank', 'mortar', 'stair'] },
-  { label: 'УКРЫТИЯ', ids: ['crate', 'sandbag', 'block', 'barrier', 'car', 'wall', 'rubble'] },
+  { label: 'УКРЫТИЯ', ids: ['crate', 'sandbag', 'block', 'barrier', 'car', 'wall', 'rubble', 'water'] },
   { label: 'ТЕКСТУРЫ', ids: ['tex_boards', 'tex_grass', 'tex_puddle', 'tex_tiles', 'tex_stain'] },
   { label: '', ids: ['erase'] }
 ];
@@ -5527,7 +5529,7 @@ function wkDecalTex(type) {
 /* 3D-постройки для укрытий мастерской */
 const WK_PROP3D = {
   crate: 'crate', sandbag: 'sandbag', block: 'block', barrier: 'barrier',
-  car: 'car', wall: 'wall', rubble: 'rubble', stair: 'stair'
+  car: 'car', wall: 'wall', rubble: 'rubble', stair: 'stair', water: 'water'
 };
 
 function wkBuildProp(p) {
@@ -5554,6 +5556,7 @@ function wkBuildProp(p) {
   if (p.type === 'wall') {
     return propWall({ w: p.w, h: p.h, h3: 300 });
   }
+  if (p.type === 'water') return propWater({ w: p.w, h: p.h });
   if (p.type === 'rubble') return propRubble({ w: p.w, h: p.h });
   const fn = PROP_BUILDERS[WK_PROP3D[p.type] || 'crate'];
   return fn({ w: p.w, h: p.h });
@@ -5852,7 +5855,8 @@ function editorDraw() {
         : p.type === 'wall' ? '#4d5358'
           : p.type === 'stair' ? '#43413a'
             : p.type === 'rubble' ? '#57534a'
-              : '#4a4a46';
+              : p.type === 'water' ? '#1b2c34'
+                : '#4a4a46';
     g.fillRect(p.x, p.y, p.w, p.h);
     g.fillStyle = 'rgba(255,255,255,.09)';
     g.fillRect(p.x + 2, p.y + 2, p.w - 4, 3);
