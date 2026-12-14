@@ -217,26 +217,36 @@ kbd{font-family:var(--mono); font-size:.92em; padding:.12em .5em; border:1px sol
 /* редактор карт: план сверху */
 #editor{position:absolute; inset:0; z-index:7; display:grid; grid-template-rows:auto 1fr auto;
   background:radial-gradient(ellipse at 50% 40%, rgba(10,11,14,.97), rgba(4,5,6,.99)); font-family:var(--mono)}
-.ed-bar{display:flex; align-items:center; gap:1.2cqw; flex-wrap:wrap; padding:.9cqw 1.4cqw;
+.ed-bar{display:flex; align-items:center; gap:.7cqw; flex-wrap:wrap; padding:.5cqw 1cqw;
   background:rgba(8,9,11,.9); border-bottom:1px solid var(--line)}
-.ed-bottom{border-bottom:none; border-top:1px solid var(--line); display:grid; gap:.6cqw}
-.ed-title{font-size:max(9px,.95cqw); letter-spacing:.28em; color:var(--rust)}
-.ed-fields{display:flex; gap:.9cqw; flex-wrap:wrap; align-items:flex-end}
-.ed-fields label{display:grid; gap:.3cqw; font-size:max(8px,.78cqw); letter-spacing:.16em; color:var(--dim)}
-.ed-fields input,.ed-fields select{font-family:var(--mono); font-size:max(10px,1cqw); color:var(--ink);
-  background:rgba(4,5,6,.85); border:1px solid var(--line); padding:.45cqw .7cqw; min-width:11cqw}
-.ed-dirty{font-size:max(8px,.8cqw); letter-spacing:.2em; color:var(--dim)}
+.ed-bottom{border-bottom:none; border-top:1px solid var(--line); display:grid; gap:.35cqw; padding:.5cqw 1cqw}
+.ed-title{font-size:max(9px,.9cqw); letter-spacing:.24em; color:var(--rust)}
+.ed-fields{display:flex; gap:.6cqw; flex-wrap:wrap; align-items:flex-end}
+.ed-fields label{display:grid; gap:.2cqw; font-size:max(7px,.7cqw); letter-spacing:.14em; color:var(--dim)}
+.ed-fields input,.ed-fields select{font-family:var(--mono); font-size:max(9px,.9cqw); color:var(--ink);
+  background:rgba(4,5,6,.85); border:1px solid var(--line); padding:.3cqw .5cqw; min-width:8cqw}
+.ed-dirty{font-size:max(8px,.75cqw); letter-spacing:.18em; color:var(--dim)}
 .ed-dirty.dirty{color:var(--amber)}
-.ed-actions{display:flex; gap:.5cqw; flex-wrap:wrap; margin-left:auto}
-.ed-actions .btn{padding:.7cqw 1.1cqw; font-size:max(9px,.9cqw); letter-spacing:.16em}
-.ed-canvas-wrap{position:relative; display:grid; place-items:center; overflow:hidden; padding:1cqw}
+.ed-actions{display:flex; gap:.4cqw; flex-wrap:wrap; margin-left:auto}
+.ed-actions .btn{padding:.5cqw .8cqw; font-size:max(8px,.82cqw); letter-spacing:.14em}
+.ed-canvas-wrap{position:relative; display:grid; place-items:center; overflow:hidden; padding:.6cqw}
 #edCanvas{display:block; background:#15161a; border:1px solid var(--line); cursor:crosshair; box-shadow:0 0 3cqw rgba(0,0,0,.6)}
-.ed-palette{display:flex; gap:.4cqw; flex-wrap:wrap; align-items:center}
-.ed-group{font-size:max(8px,.78cqw); letter-spacing:.2em; color:rgba(155,147,132,.7); margin:.3cqw .5cqw .3cqw 0}
-.ed-tool{font-family:var(--mono); font-size:max(8px,.82cqw); letter-spacing:.14em; padding:.5cqw .8cqw;
+.ed-palette{display:flex; gap:.3cqw; flex-wrap:wrap; align-items:center}
+.ed-group{font-size:max(7px,.72cqw); letter-spacing:.18em; color:rgba(155,147,132,.7); margin:.2cqw .4cqw .2cqw 0}
+.ed-tool{font-family:var(--mono); font-size:max(8px,.76cqw); letter-spacing:.12em; padding:.35cqw .55cqw;
   border:1px solid var(--line); background:rgba(8,9,11,.6); color:var(--dim); cursor:pointer}
 .ed-tool.on{border-color:var(--amber); color:var(--amber); background:rgba(217,162,74,.12)}
-#edHint{font-size:max(9px,.9cqw); letter-spacing:.08em; color:var(--dim); margin:0; line-height:1.6}
+.ed-mode{display:inline-flex; align-items:center; gap:.3cqw; padding-left:.6cqw; margin-left:.3cqw; border-left:1px solid var(--line)}
+.ed-mode-btn{font-family:var(--mono); font-size:max(8px,.8cqw); letter-spacing:.08em; padding:.35cqw .55cqw;
+  border:1px solid var(--line); background:rgba(8,9,11,.6); color:var(--ink); cursor:pointer; min-width:2.6cqw}
+.ed-mode-btn:hover{border-color:var(--amber); color:var(--amber)}
+.ed-rot{font-size:max(8px,.82cqw); letter-spacing:.06em; color:var(--amber); min-width:4cqw; text-align:center}
+.ed-note{font-size:max(7px,.74cqw); letter-spacing:.05em; color:rgba(155,147,132,.85)}
+#edHint b{color:var(--ink)}
+#edCanvas{cursor:crosshair}
+#edCanvas.grab{cursor:grab}
+#edCanvas.panning{cursor:grabbing}
+#edHint{font-size:max(8px,.82cqw); letter-spacing:.06em; color:var(--dim); margin:0; line-height:1.5}
 
 </style>
 </head>
@@ -3980,7 +3990,9 @@ function boot() {
     killAll: () => { ENEMIES.forEach(e => { if (!e.dead) damageEnemy(e, 9999, PLAYER.x, PLAYER.y, 'player'); }); },
     winNow: () => { DIRECTOR.done = true; unlockExit(); },
     complete: () => missionComplete(),
-    DMGAME: DMGAME, DM: DM, SHOP: SHOP, DM_ARENAS: DM_ARENAS,
+    DMGAME: DMGAME, DM: DM, SHOP: SHOP, DM_ARENAS: DM_ARENAS, ED: ED,
+    edViewToWorld: (px, py) => editorViewToWorld(px, py),
+    edZoom: () => ED.zoom, edCam: () => ED.cam, edRot: () => ED.rot,
     enterDm: (id) => enterDm(id), dmStart: () => enterDm('dm_bar'),
     editorOpen: (m) => editorOpen(m), wkPlay: (m) => wkPlay(m),
     dmBots: () => ENEMIES.filter(e => e.isBot).map(e => ({ n: e.name, k: e.roster ? e.roster.kills : 0, hp: e.hp })),
@@ -4645,10 +4657,16 @@ function buildDmLevel(lv) {
     WORLD.add(m);
   });
 
-  /* техника мастерской: танк и миномёт */
+  /* техника мастерской: танк и миномёт (ствол смотрит по развороту) */
   (lv.objects || []).forEach(o => {
     const t = addTarget(o.kind === 'tank' ? 'tank' : 'mortar', o.x, o.y, o.kind === 'tank' ? 420 : 260, { label: o.kind });
-    if (o.kind === 'tank') { t.solid = { x: o.x - 46, y: o.y - 34, w: 92, h: 68 }; LEVEL.solids.push(t.solid); }
+    if (t.mesh) t.mesh.rotation.y = -((o.rot | 0) * Math.PI / 2);
+    const r = { x: o.x - 46, y: o.y - 34, w: 92, h: 68 };
+    if (o.kind === 'tank') {
+      const odd = ((o.rot | 0) % 2) === 1;
+      t.solid = odd ? { x: o.x - 34, y: o.y - 46, w: 68, h: 92 } : r;
+      LEVEL.solids.push(t.solid);
+    }
   });
 
   (lv.lamps || []).forEach(l => addPoint(l[0], l[1] * 3.2, l[2] * 2.4, wx(l[3]), l[4], wz(l[5])));
@@ -4984,7 +5002,10 @@ function wkValidMap(m) {
 function wkObjectSize(kind) { return kind === 'tank' ? { w: 92, h: 68 } : { w: 46, h: 46 }; }
 function wkObjectRect(o) {
   const s = wkObjectSize(o.kind);
-  return { x: Math.round(o.x - s.w / 2), y: Math.round(o.y - s.h / 2), w: s.w, h: s.h };
+  /* при развороте на 90° стороны меняются местами, как у укрытий */
+  const odd = ((o.rot | 0) % 2) === 1;
+  const w = odd ? s.h : s.w, h = odd ? s.w : s.h;
+  return { x: Math.round(o.x - w / 2), y: Math.round(o.y - h / 2), w: w, h: h };
 }
 function wkNormalize(m) {
   const src = m || {};
@@ -5537,11 +5558,12 @@ function wkBuildProp(p) {
     const g = new THREE.Group();
     const w = p.w * S, d = p.h * S;
     const steps = 6;
-    const along = (p.rot % 2) === 0;
+    /* ступени поднимаются вдоль длинной стороны — поворот задаётся габаритом */
+    const along = w >= d;
     for (let i = 0; i < steps; i++) {
       const h = 26 + i * 26;
-      if (along) g.add(box(w, h, d / steps, mat('concrete', 0x5a564c, .95), 0, h / 2, -d / 2 + (i + .5) * (d / steps)));
-      else g.add(box(w / steps, h, d, mat('concrete', 0x5a564c, .95), -w / 2 + (i + .5) * (w / steps), h / 2, 0));
+      if (along) g.add(box(w / steps, h, d, mat('concrete', 0x5a564c, .95), -w / 2 + (i + .5) * (w / steps), h / 2, 0));
+      else g.add(box(w, h, d / steps, mat('concrete', 0x5a564c, .95), 0, h / 2, -d / 2 + (i + .5) * (d / steps)));
     }
     return g;
   }
@@ -5667,8 +5689,102 @@ function dmUpdateTargets(dt) {
 
 /* ===========================================================
    РЕДАКТОР КАРТ (план сверху)
+   -----------------------------------------------------------
+   Камера как в 2D: колесо мыши приближает к курсору, карта
+   не уезжает за свои края, средняя кнопка возвращает 100 %.
+   Поворот: Ч (X) — вправо, Я (Z) — влево; крутится то, что под
+   курсором, а если под курсором пусто — сама кисть.
    =========================================================== */
-const ED = { map: null, tool: 'crate', sel: null, drag: null, undo: [], open: false, cw: 1000, ch: 680 };
+const ED = {
+  map: null, tool: 'crate', sel: null, drag: null, undo: [], open: false,
+  zoom: 1, cam: { x: MAPW / 2, y: MAPH / 2 }, rot: 0,
+  mx: MAPW / 2, my: MAPH / 2, space: false, pan: null,
+  view: { w: 1, h: 1, s0: 1 }, dpr: 1
+};
+
+/* ---------------- камера редактора ---------------- */
+function editorScale() { return ED.view.s0 * (ED.zoom || 1); }
+function editorZoomLabel() { return Math.round((ED.zoom || 1) * 100) + '%'; }
+function editorViewToWorld(px, py) {
+  const sc = editorScale();
+  return {
+    x: ED.cam.x + (px - ED.view.w / 2) / sc,
+    y: ED.cam.y + (py - ED.view.h / 2) / sc
+  };
+}
+function editorClampCam() {
+  const sc = editorScale();
+  const vw = ED.view.w / sc, vh = ED.view.h / sc;
+  ED.cam.x = (vw >= MAPW) ? MAPW / 2 : clamp(ED.cam.x, vw / 2, MAPW - vw / 2);
+  ED.cam.y = (vh >= MAPH) ? MAPH / 2 : clamp(ED.cam.y, vh / 2, MAPH - vh / 2);
+}
+function editorSetZoom(z, px, py) {
+  if (!ED.open) return;
+  const ax = (px === undefined) ? ED.view.w / 2 : px;
+  const ay = (py === undefined) ? ED.view.h / 2 : py;
+  const before = editorViewToWorld(ax, ay);
+  ED.zoom = clamp(z, 0.5, 3);
+  const sc = editorScale();
+  ED.cam.x = before.x - (ax - ED.view.w / 2) / sc;
+  ED.cam.y = before.y - (ay - ED.view.h / 2) / sc;
+  editorClampCam();
+  editorZoomLabelSync();
+}
+function editorZoomBy(k, px, py) { editorSetZoom((ED.zoom || 1) * k, px, py); }
+function editorZoomReset() {
+  if (!ED.open) return;
+  ED.zoom = 1;
+  ED.cam = { x: MAPW / 2, y: MAPH / 2 };
+  editorZoomLabelSync();
+  editorHint(editorToolHint());
+}
+function editorZoomLabelSync() {
+  const z = $('edZoom');
+  if (z) z.textContent = editorZoomLabel();
+  const r = $('edRot');
+  if (r) r.textContent = ((ED.rot | 0) * 90) + '°';
+}
+/* поворот: то, что под курсором, иначе — кисть */
+function editorRotate(dir) {
+  if (!ED.open) return;
+  const step = (dir > 0) ? 1 : 3;
+  const m = ED.map;
+  const hit = editorHit(ED.mx, ED.my);
+  if (hit && hit.kind === 'prop') {
+    const p = m.props[hit.i];
+    const before = (p.rot | 0) & 3;
+    const after = (before + step) & 3;
+    editorPushUndo();
+    p.rot = after;
+    if ((before % 2) !== (after % 2)) {
+      /* 90°: стороны меняются местами вокруг центра */
+      const cx = p.x + p.w / 2, cy = p.y + p.h / 2;
+      const w = p.h, h = p.w;
+      p.w = w; p.h = h;
+      p.x = Math.round(clamp(cx - w / 2, 30, MAPW - 30 - w));
+      p.y = Math.round(clamp(cy - h / 2, 30, MAPH - 30 - h));
+    }
+    editorDirty(true);
+    editorDraw();
+    editorHint(editorToolHint());
+    toast('Разворот: ' + wkTool(p.type).label + ' · ' + p.w + '×' + p.h + ' · ' + (p.rot * 90) + '°', 1600);
+    return;
+  }
+  if (hit && hit.kind === 'object') {
+    const o = m.objects[hit.i];
+    editorPushUndo();
+    o.rot = (((o.rot | 0) + step) & 3);
+    editorDirty(true);
+    editorDraw();
+    editorHint(editorToolHint());
+    toast('Разворот: ' + (o.kind === 'tank' ? 'танк' : 'миномёт') + ' — ' + (o.rot * 90) + '° (ствол туда).', 1600);
+    return;
+  }
+  ED.rot = ((ED.rot | 0) + step) & 3;
+  renderEditorPalette();
+  editorHint(editorToolHint());
+  toast('Кисть повёрнута: ' + (ED.rot * 90) + '°. Ч — вправо, Я — влево.', 2000);
+}
 
 function editorOpen(map) {
   if (GAME.state !== 'menu') return;
@@ -5678,6 +5794,11 @@ function editorOpen(map) {
   ED.drag = null;
   ED.undo = [];
   ED.open = true;
+  ED.zoom = 1;
+  ED.rot = 0;
+  ED.cam = { x: MAPW / 2, y: MAPH / 2 };
+  ED.mx = ED.map.start.x;
+  ED.my = ED.map.start.y;
   showScreen(null);
   const el = $('editor');
   if (el) el.classList.remove('hidden');
@@ -5687,7 +5808,7 @@ function editorOpen(map) {
   renderEditorPalette();
   editorResize();
   editorDraw();
-  editorHint('Клик — поставить. Потянуть — сдвинуть. Правая кнопка — стереть.');
+  editorHint(editorToolHint());
   sfx.click();
 }
 function editorClose(toShop) {
@@ -5700,14 +5821,39 @@ function editorClose(toShop) {
 function renderEditorPalette() {
   const pal = $('edPalette');
   if (!pal) return;
-  pal.innerHTML = WK_TOOL_GROUPS.map(gr =>
+  const tools = WK_TOOL_GROUPS.map(gr =>
     (gr.label ? '<span class="ed-group">' + gr.label + '</span>' : '') +
     gr.ids.map(id => {
       const t = wkTool(id);
       return '<button class="ed-tool' + (ED.tool === id ? ' on' : '') + '" type="button" data-tool="' + id + '">' + t.label + '</button>';
     }).join('')).join('');
+  const mode =
+    '<span class="ed-group ed-mode">' +
+    '<button class="ed-mode-btn" type="button" data-rot="-1" title="развернуть влево — клавиша Я (Z)">↺ Я</button>' +
+    '<span class="ed-rot" id="edRot">' + ((ED.rot | 0) * 90) + '°</span>' +
+    '<button class="ed-mode-btn" type="button" data-rot="1" title="развернуть вправо — клавиша Ч (X)">↻ Ч</button>' +
+    '</span>' +
+    '<span class="ed-group ed-mode">' +
+    '<button class="ed-mode-btn" type="button" data-zoom="-1" title="отдалить — колесо от себя">−</button>' +
+    '<span class="ed-rot" id="edZoom">' + editorZoomLabel() + '</span>' +
+    '<button class="ed-mode-btn" type="button" data-zoom="1" title="приблизить — колесо на себя">+</button>' +
+    '<button class="ed-mode-btn" type="button" data-zoom="0" title="вернуть 100 % — средняя кнопка">100%</button>' +
+    '</span>';
+  pal.innerHTML = tools + mode;
   [...pal.querySelectorAll('[data-tool]')].forEach(b => {
     b.addEventListener('click', () => { ED.tool = b.dataset.tool; renderEditorPalette(); editorHint(editorToolHint()); });
+  });
+  [...pal.querySelectorAll('[data-rot]')].forEach(b => {
+    b.addEventListener('click', () => editorRotate(+b.dataset.rot));
+  });
+  [...pal.querySelectorAll('[data-zoom]')].forEach(b => {
+    b.addEventListener('click', () => {
+      const k = +b.dataset.zoom;
+      if (k === 0) { editorZoomReset(); toast('Масштаб 100%.', 1400); return; }
+      editorZoomBy(k > 0 ? 1.25 : 1 / 1.25);
+      editorDraw();
+      editorHint(editorToolHint());
+    });
   });
 }
 function editorToolHint() {
@@ -5724,7 +5870,12 @@ function editorToolHint() {
 }
 function editorHint(text) {
   const h = $('edHint');
-  if (h) h.textContent = text;
+  if (!h) return;
+  h.innerHTML = 'МАСШТАБ <b>' + editorZoomLabel() + '</b> · КИСТЬ <b>' + ((ED.rot | 0) * 90) + '°</b> · ' +
+    (text || '') +
+    '<br /><span class="ed-note">колесо — приблизить к курсору · ПРОБЕЛ + перетаскивание — сдвинуть вид · ' +
+    'средняя кнопка — 100 % · Ч/Я — развернуть то, что под курсором</span>';
+  editorZoomLabelSync();
 }
 function editorDirty(on) {
   const d = $('edDirty');
@@ -5741,23 +5892,25 @@ function editorResize() {
   const cv = $('edCanvas');
   if (!cv) return;
   const box = cv.parentElement.getBoundingClientRect();
-  const k = Math.min(box.width / MAPW, box.height / MAPH);
-  cv.style.width = Math.round(MAPW * k) + 'px';
-  cv.style.height = Math.round(MAPH * k) + 'px';
-  ED.cw = MAPW; ED.ch = MAPH;
+  const w = Math.max(160, Math.floor(box.width));
+  const h = Math.max(160, Math.floor(box.height));
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  cv.width = MAPW * dpr;
-  cv.height = MAPH * dpr;
-  const g = cv.getContext('2d');
-  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  cv.style.width = w + 'px';
+  cv.style.height = h + 'px';
+  cv.width = Math.round(w * dpr);
+  cv.height = Math.round(h * dpr);
+  ED.view = { w: w, h: h, s0: Math.min(w / MAPW, h / MAPH), dpr: dpr };
+  if (!ED.zoom) ED.zoom = 1;
+  if (!ED.cam) ED.cam = { x: MAPW / 2, y: MAPH / 2 };
+  editorClampCam();
 }
 function editorPos(ev) {
   const cv = $('edCanvas');
   const r = cv.getBoundingClientRect();
-  return {
-    x: clamp((ev.clientX - r.left) / r.width * MAPW, 0, MAPW),
-    y: clamp((ev.clientY - r.top) / r.height * MAPH, 0, MAPH)
-  };
+  const px = (ev.clientX - r.left) * (ED.view.w / r.width);
+  const py = (ev.clientY - r.top) * (ED.view.h / r.height);
+  const w = editorViewToWorld(px, py);
+  return { x: clamp(w.x, 0, MAPW), y: clamp(w.y, 0, MAPH) };
 }
 function editorHit(x, y) {
   const m = ED.map;
@@ -5778,6 +5931,8 @@ function editorHit(x, y) {
 function editorPlace(x, y) {
   const m = ED.map;
   const t = wkTool(ED.tool);
+  const rot = ED.rot | 0;
+  const odd = (rot % 2) === 1;
   if (t.kind === 'start') { m.start = { x: Math.round(x), y: Math.round(y) }; }
   else if (t.kind === 'spawn') { if (m.spawns.length < WK_LIMIT.spawns) m.spawns.push({ x: Math.round(x), y: Math.round(y) }); }
   else if (t.kind === 'ammo') { if (m.ammoSpots.length < WK_LIMIT.ammo) m.ammoSpots.push({ x: Math.round(x), y: Math.round(y) }); }
@@ -5785,15 +5940,23 @@ function editorPlace(x, y) {
   else if (t.kind === 'object') {
     if (m.objects.length < WK_LIMIT.objects) {
       const s = wkObjectSize(t.obj);
-      m.objects.push({ kind: t.obj, x: Math.round(clamp(x, 30 + s.w / 2, MAPW - 30 - s.w / 2)), y: Math.round(clamp(y, 30 + s.h / 2, MAPH - 30 - s.h / 2)), rot: 0 });
+      const w = odd ? s.h : s.w, h = odd ? s.w : s.h;
+      m.objects.push({
+        kind: t.obj,
+        x: Math.round(clamp(x, 30 + w / 2, MAPW - 30 - w / 2)),
+        y: Math.round(clamp(y, 30 + h / 2, MAPH - 30 - h / 2)),
+        rot: rot
+      });
     }
   } else if (t.kind === 'prop' || t.kind === 'tex' || t.kind === 'stair') {
     if (m.props.length < WK_LIMIT.props) {
+      /* кисть повёрнута: стороны меняются местами, как в 2D */
+      const w = odd ? t.h : t.w, h = odd ? t.w : t.h;
       m.props.push({
         type: t.id,
-        x: Math.round(clamp(x - t.w / 2, 30, MAPW - 30 - t.w)),
-        y: Math.round(clamp(y - t.h / 2, 30, MAPH - 30 - t.h)),
-        w: t.w, h: t.h, rot: 0, solid: t.kind !== 'tex'
+        x: Math.round(clamp(x - w / 2, 30, MAPW - 30 - w)),
+        y: Math.round(clamp(y - h / 2, 30, MAPH - 30 - h)),
+        w: w, h: h, rot: rot, solid: t.kind !== 'tex'
       });
     }
   }
@@ -5813,24 +5976,35 @@ function editorErase(hit) {
 /* ---------------- рисование плана ---------------- */
 function editorDraw() {
   const cv = $('edCanvas');
-  if (!cv) return;
+  if (!cv || !ED.view) return;
   const g = cv.getContext('2d');
   const m = ED.map;
   const th = wkTheme(m.theme);
-  g.save();
-  g.setTransform(Math.min(window.devicePixelRatio || 1, 2), 0, 0, Math.min(window.devicePixelRatio || 1, 2), 0, 0);
-  g.clearRect(0, 0, MAPW, MAPH);
+  const v = ED.view;
+  const sc = editorScale();
+  const cam = ED.cam;
+  const zoom = ED.zoom || 1;
+
+  /* фон вокруг карты + сама карта через камеру: масштаб и центр */
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  g.fillStyle = '#07080a';
+  g.fillRect(0, 0, cv.width, cv.height);
+  g.setTransform(v.dpr * sc, 0, 0, v.dpr * sc,
+    v.dpr * (v.w / 2 - cam.x * sc), v.dpr * (v.h / 2 - cam.y * sc));
 
   /* пол */
   g.fillStyle = th.base; g.fillRect(0, 0, MAPW, MAPH);
-  for (let i = 0; i < 900; i++) {
-    const v = th.g0 + Math.random() * (th.g1 - th.g0);
-    g.fillStyle = 'rgba(' + ((v + 12) | 0) + ',' + ((v + 7) | 0) + ',' + ((v - 6) | 0) + ',.28)';
-    g.fillRect(Math.random() * MAPW, Math.random() * MAPH, 2, 2);
+  for (let i = 0; i < 1100; i++) {
+    /* стабильный «шум»: не мерцает при перерисовке */
+    const h1 = ((i * 9301 + 49297) % 233280) / 233280;
+    const h2 = ((i * 4177 + 12345) % 199017) / 199017;
+    const vv = th.g0 + h1 * (th.g1 - th.g0);
+    g.fillStyle = 'rgba(' + ((vv + 12) | 0) + ',' + ((vv + 7) | 0) + ',' + ((vv - 6) | 0) + ',.28)';
+    g.fillRect(h1 * MAPW, h2 * MAPH, 2, 2);
   }
-  g.strokeStyle = 'rgba(255,255,255,.06)'; g.lineWidth = 1;
-  for (let x = 100; x < MAPW; x += 100) { g.beginPath(); g.moveTo(x + .5, 0); g.lineTo(x + .5, MAPH); g.stroke(); }
-  for (let y = 100; y < MAPH; y += 100) { g.beginPath(); g.moveTo(0, y + .5); g.lineTo(MAPW, y + .5); g.stroke(); }
+  g.strokeStyle = 'rgba(255,255,255,.06)'; g.lineWidth = 1 / zoom;
+  for (let x = 100; x < MAPW; x += 100) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, MAPH); g.stroke(); }
+  for (let y = 100; y < MAPH; y += 100) { g.beginPath(); g.moveTo(0, y); g.lineTo(MAPW, y); g.stroke(); }
 
   /* стены периметра */
   g.fillStyle = '#2b2a27';
@@ -5845,7 +6019,8 @@ function editorDraw() {
           : p.type === 'tex_boards' ? 'rgba(96,74,44,.65)'
             : 'rgba(60,20,16,.5)';
     g.fillRect(p.x, p.y, p.w, p.h);
-    g.strokeStyle = 'rgba(255,255,255,.08)'; g.strokeRect(p.x + .5, p.y + .5, p.w - 1, p.h - 1);
+    g.strokeStyle = 'rgba(255,255,255,.08)'; g.lineWidth = 1 / zoom;
+    g.strokeRect(p.x, p.y, p.w, p.h);
   });
 
   /* укрытия */
@@ -5859,11 +6034,17 @@ function editorDraw() {
                 : '#4a4a46';
     g.fillRect(p.x, p.y, p.w, p.h);
     g.fillStyle = 'rgba(255,255,255,.09)';
-    g.fillRect(p.x + 2, p.y + 2, p.w - 4, 3);
-    g.strokeStyle = 'rgba(12,12,12,.65)'; g.lineWidth = 1.5;
-    g.strokeRect(p.x + .5, p.y + .5, p.w - 1, p.h - 1);
+    g.fillRect(p.x + 2, p.y + 2, p.w - 4, 3 / zoom + 1);
+    g.strokeStyle = 'rgba(12,12,12,.65)'; g.lineWidth = 1.5 / zoom;
+    g.strokeRect(p.x, p.y, p.w, p.h);
+    /* метка поворота: короткая черта вдоль «переда» */
+    if ((p.rot | 0) % 2 === 1) {
+      g.fillStyle = 'rgba(255,255,255,.22)';
+      g.fillRect(p.x + p.w / 2 - 1.5 / zoom, p.y + 3, 3 / zoom, Math.min(14, p.h - 6));
+    }
     if (p.type === 'stair') {
       g.strokeStyle = 'rgba(220,210,190,.35)';
+      g.lineWidth = 1 / zoom;
       for (let i = 1; i < 5; i++) {
         g.beginPath();
         g.moveTo(p.x + 3, p.y + p.h * i / 5); g.lineTo(p.x + p.w - 3, p.y + p.h * i / 5);
@@ -5877,12 +6058,21 @@ function editorDraw() {
     const r = wkObjectRect(o);
     g.fillStyle = o.kind === 'tank' ? '#3e4636' : '#3a3e34';
     g.fillRect(r.x, r.y, r.w, r.h);
-    g.strokeStyle = 'rgba(255,140,90,.5)'; g.lineWidth = 2;
-    g.strokeRect(r.x + 1, r.y + 1, r.w - 2, r.h - 2);
+    g.strokeStyle = 'rgba(255,140,90,.5)'; g.lineWidth = 2 / zoom;
+    g.strokeRect(r.x, r.y, r.w, r.h);
+    /* ствол: показывает разворот техники */
+    const cx = r.x + r.w / 2, cy = r.y + r.h / 2;
+    const dir = (o.rot | 0) * Math.PI / 2;
+    g.strokeStyle = 'rgba(240,190,130,.9)';
+    g.lineWidth = 3 / zoom;
+    g.beginPath();
+    g.moveTo(cx, cy);
+    g.lineTo(cx + Math.cos(dir) * (r.w / 2 + 10), cy + Math.sin(dir) * (r.h / 2 + 10));
+    g.stroke();
     g.fillStyle = 'rgba(230,180,120,.8)';
-    g.font = 'bold 10px Consolas, monospace';
+    g.font = 'bold ' + Math.round(10 / zoom) + 'px Consolas, monospace';
     g.textAlign = 'center';
-    g.fillText(o.kind === 'tank' ? 'ТАНК' : 'МИН', r.x + r.w / 2, r.y + r.h / 2 + 3);
+    g.fillText(o.kind === 'tank' ? 'ТАНК' : 'МИН', cx, cy + 3);
     g.textAlign = 'left';
   });
 
@@ -5894,7 +6084,7 @@ function editorDraw() {
 
   /* точки боя */
   m.spawns.forEach(p => {
-    g.strokeStyle = 'rgba(150,205,255,.8)'; g.lineWidth = 2;
+    g.strokeStyle = 'rgba(150,205,255,.8)'; g.lineWidth = 2 / zoom;
     g.beginPath(); g.arc(p.x, p.y, 10, 0, 6.28); g.stroke();
     g.fillStyle = 'rgba(150,205,255,.25)'; g.fill();
   });
@@ -5903,7 +6093,7 @@ function editorDraw() {
   m.pads.forEach((p, i) => {
     g.fillStyle = i % 2 ? 'rgba(90,224,255,.5)' : 'rgba(138,106,255,.5)';
     g.fillRect(p.x - 16, p.y - 16, 32, 32);
-    g.strokeStyle = 'rgba(255,255,255,.5)'; g.lineWidth = 1.5;
+    g.strokeStyle = 'rgba(255,255,255,.5)'; g.lineWidth = 1.5 / zoom;
     g.strokeRect(p.x - 16, p.y - 16, 32, 32);
   });
 
@@ -5911,22 +6101,54 @@ function editorDraw() {
   g.fillStyle = 'rgba(54,214,122,.8)';
   g.beginPath(); g.arc(m.start.x, m.start.y, 13, 0, 6.28); g.fill();
   g.fillStyle = '#0a1a10';
-  g.font = 'bold 11px Consolas, monospace'; g.textAlign = 'center';
+  g.font = 'bold ' + Math.round(11 / zoom) + 'px Consolas, monospace'; g.textAlign = 'center';
   g.fillText('S', m.start.x, m.start.y + 4);
   g.textAlign = 'left';
-  g.restore();
+
+  /* граница карты */
+  g.strokeStyle = 'rgba(217,162,74,.5)';
+  g.lineWidth = 2 / zoom;
+  g.strokeRect(0, 0, MAPW, MAPH);
+
+  /* подпись масштаба в углу экрана */
+  g.setTransform(v.dpr, 0, 0, v.dpr, 0, 0);
+  g.fillStyle = 'rgba(8,9,11,.8)';
+  g.fillRect(v.w - 132, 8, 124, 20);
+  g.strokeStyle = 'rgba(217,162,74,.45)';
+  g.lineWidth = 1;
+  g.strokeRect(v.w - 132, 8, 124, 20);
+  g.fillStyle = 'rgba(236,229,215,.9)';
+  g.font = 'bold 10px Consolas, monospace';
+  g.textAlign = 'right';
+  g.fillText('МАСШТАБ ' + editorZoomLabel(), v.w - 16, 22);
+  g.textAlign = 'left';
 }
 
 /* ---------------- ввод редактора ---------------- */
 function bindEditor() {
   const cv = $('edCanvas');
   if (!cv) return;
+  const canvasX = ev => {
+    const r = cv.getBoundingClientRect();
+    return { x: (ev.clientX - r.left) * (ED.view.w / r.width), y: (ev.clientY - r.top) * (ED.view.h / r.height) };
+  };
+
   cv.addEventListener('mousedown', ev => {
     if (!ED.open) return;
+    ev.preventDefault();
     const p = editorPos(ev);
+    ED.mx = p.x; ED.my = p.y;
+    /* средняя кнопка — вернуть масштаб к 100 %, как в 2D */
+    if (ev.button === 1) { editorZoomReset(); editorDraw(); toast('Масштаб 100%.', 1400); return; }
+    /* ПРОБЕЛ + перетаскивание — сдвинуть вид */
+    if (ED.space) {
+      ED.pan = { sx: ev.clientX, sy: ev.clientY, cx: ED.cam.x, cy: ED.cam.y };
+      cv.classList.add('panning');
+      return;
+    }
     const hit = editorHit(p.x, p.y);
-    if (ev.button === 2) { editorPushUndo(); editorErase(hit); editorDraw(); return; }
-    if (ED.tool === 'erase') { editorPushUndo(); editorErase(hit); editorDraw(); return; }
+    if (ev.button === 2) { editorPushUndo(); editorErase(hit); editorDraw(); editorHint(editorToolHint()); return; }
+    if (ED.tool === 'erase') { editorPushUndo(); editorErase(hit); editorDraw(); editorHint(editorToolHint()); return; }
     editorPushUndo();
     if (hit) {
       /* тянем существующее, а не плодим новое */
@@ -5944,10 +6166,22 @@ function bindEditor() {
     }
     editorPlace(p.x, p.y);
     editorDraw();
+    editorHint(editorToolHint());
   });
+
   cv.addEventListener('mousemove', ev => {
-    if (!ED.open || !ED.drag) return;
+    if (!ED.open) return;
+    if (ED.pan) {
+      const sc = editorScale();
+      ED.cam.x = ED.pan.cx - (ev.clientX - ED.pan.sx) / sc;
+      ED.cam.y = ED.pan.cy - (ev.clientY - ED.pan.sy) / sc;
+      editorClampCam();
+      editorDraw();
+      return;
+    }
     const p = editorPos(ev);
+    ED.mx = p.x; ED.my = p.y;
+    if (!ED.drag) return;
     const m = ED.map, h = ED.drag.hit;
     const nx = ED.drag.orig.x + (p.x - ED.drag.dx);
     const ny = ED.drag.orig.y + (p.y - ED.drag.dy);
@@ -5960,25 +6194,61 @@ function bindEditor() {
     else if (h.kind === 'pad') { m.pads[h.i] = { x: Math.round(nx), y: Math.round(ny) }; }
     else if (h.kind === 'object') {
       const s = wkObjectSize(m.objects[h.i].kind);
-      m.objects[h.i].x = Math.round(clamp(nx, 30 + s.w / 2, MAPW - 30 - s.w / 2));
-      m.objects[h.i].y = Math.round(clamp(ny, 30 + s.h / 2, MAPH - 30 - s.h / 2));
+      const odd = ((m.objects[h.i].rot | 0) % 2) === 1;
+      const w = odd ? s.h : s.w, hh = odd ? s.w : s.h;
+      m.objects[h.i].x = Math.round(clamp(nx, 30 + w / 2, MAPW - 30 - w / 2));
+      m.objects[h.i].y = Math.round(clamp(ny, 30 + hh / 2, MAPH - 30 - hh / 2));
     } else if (h.kind === 'start') { m.start = { x: Math.round(nx), y: Math.round(ny) }; }
     editorDraw();
   });
-  window.addEventListener('mouseup', () => { ED.drag = null; });
+
+  window.addEventListener('mouseup', () => {
+    if (ED.pan) { ED.pan = null; cv.classList.remove('panning'); }
+    ED.drag = null;
+  });
+
+  /* колесо мыши: приближение к курсору, как в 2D */
+  cv.addEventListener('wheel', ev => {
+    if (!ED.open) return;
+    ev.preventDefault();
+    const p = canvasX(ev);
+    const step = ev.deltaMode === 1 ? ev.deltaY * 0.12 : ev.deltaY * 0.0016;
+    editorZoomBy(Math.exp(-step), p.x, p.y);
+    editorDraw();
+    editorHint(editorToolHint());
+  }, { passive: false });
+
   cv.addEventListener('contextmenu', ev => ev.preventDefault());
   cv.addEventListener('dblclick', ev => {
-    /* двойной клик по укрытию — поворот на 90° */
+    /* двойной клик по объекту — поворот на 90° */
     const p = editorPos(ev);
+    ED.mx = p.x; ED.my = p.y;
     const hit = editorHit(p.x, p.y);
-    if (hit && (hit.kind === 'prop' || hit.kind === 'object')) {
-      editorPushUndo();
-      if (hit.kind === 'prop') ED.map.props[hit.i].rot = (ED.map.props[hit.i].rot + 1) % 4;
-      else ED.map.objects[hit.i].rot = (ED.map.objects[hit.i].rot + 1) % 4;
-      editorDirty(true);
-      editorDraw();
+    if (hit && (hit.kind === 'prop' || hit.kind === 'object')) editorRotate(1);
+  });
+
+  /* клавиши: поворот Ч/Я, масштаб +/−/0, ПРОБЕЛ — сдвиг вида */
+  window.addEventListener('keydown', ev => {
+    if (!ED.open) return;
+    const tag = ev.target && ev.target.tagName ? ev.target.tagName : '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    if (ev.code === 'Space') { ED.space = true; cv.classList.add('grab'); ev.preventDefault(); return; }
+    if (ev.code === 'KeyX') { editorRotate(1); return; }
+    if (ev.code === 'KeyZ') { editorRotate(-1); return; }
+    if (ev.code === 'KeyR') { editorRotate(ev.shiftKey ? -1 : 1); return; }
+    if (ev.code === 'Equal' || ev.code === 'NumpadAdd') { editorZoomBy(1.25); editorDraw(); editorHint(editorToolHint()); return; }
+    if (ev.code === 'Minus' || ev.code === 'NumpadSubtract') { editorZoomBy(1 / 1.25); editorDraw(); editorHint(editorToolHint()); return; }
+    if (ev.code === 'Digit0' || ev.code === 'Numpad0') { editorZoomReset(); editorDraw(); return; }
+    const d = /^Digit([1-9])$/.exec(ev.code);
+    if (d) {
+      const t = WK_TOOLS[+d[1] - 1];
+      if (t) { ED.tool = t.id; renderEditorPalette(); editorHint(editorToolHint()); }
     }
   });
+  window.addEventListener('keyup', ev => {
+    if (ev.code === 'Space') { ED.space = false; cv.classList.remove('grab'); }
+  });
+  window.addEventListener('blur', () => { ED.space = false; ED.pan = null; cv.classList.remove('grab', 'panning'); });
   window.addEventListener('resize', () => { if (ED.open) { editorResize(); editorDraw(); } });
 
   if ($('edTitle')) $('edTitle').addEventListener('input', () => {
@@ -6001,6 +6271,9 @@ function bindEditor() {
     ED.map = res.map;
     editorDraw();
     if (res.notes.length) toast('Автопочинка: ' + res.notes.join('; '), 3600);
+    ED.open = false;
+    ED.space = false;
+    ED.pan = null;
     wkPlay(ED.map);
   });
   if ($('edSaveBtn')) $('edSaveBtn').addEventListener('click', () => {
