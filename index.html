@@ -280,6 +280,7 @@ kbd{font-family:var(--mono); font-size:.92em; padding:.12em .5em; border:1px sol
           <span data-w="plasma"><kbd>2</kbd>ПЛАЗМА</span>
           <span data-w="shotgun"><kbd>3</kbd>ДРОБОВИК</span>
           <span data-w="smg"><kbd>4</kbd>ПП</span>
+          <span data-w="knife"><kbd>5</kbd>НОЖ</span>
         </div>
         <div class="gear">
           <div class="gear-item">
@@ -307,21 +308,21 @@ kbd{font-family:var(--mono); font-size:.92em; padding:.12em .5em; border:1px sol
   <!-- ================= МЕНЮ ================= -->
   <div id="menu" class="screen">
     <div class="card menu-card">
-      <p class="kicker">WORLD OF WARS · ДЕВЯТЬ МИССИЙ · 3D</p>
+      <p class="kicker">WORLD OF WARS · ДЕСЯТЬ МИССИЙ · 3D</p>
       <h1>Последний<br /><em>заказ</em></h1>
       <p class="lead">
         Марк, бармен. Вчера здесь играли джаз и наливали до утра.<br />
         Сегодня в городе война: бар разгромлен, а на улице ждёт плазменный бластер.
       </p>
       <p class="body">
-        Девять заказов одной ночью: бар, улица, школа, деревня, завод, ферма, крыша, форт и резиденция президента.
+        Десять заказов одной ночью: бар, улица, школа, деревня, завод, ферма, крыша, форт, резиденция президента и мэрия, где засел вражеский командир.
         Полноценный вид от первого лица: прицел, отдача, гильзы, кровь на стенах.
       </p>
       <ul class="keys">
         <li><kbd>W A S D</kbd><span>движение</span></li>
         <li><kbd>ЛКМ</kbd><span>выстрел</span></li>
         <li><kbd>ПКМ</kbd><span>молотов</span></li>
-        <li><kbd>1 — 4</kbd><span>оружие</span></li>
+        <li><kbd>1 — 5</kbd><span>оружие и нож</span></li>
         <li><kbd>R</kbd><span>перезарядка</span></li>
         <li><kbd>E</kbd><span>взять / действие</span></li>
         <li><kbd>SHIFT</kbd><span>бег</span></li>
@@ -353,7 +354,7 @@ kbd{font-family:var(--mono); font-size:.92em; padding:.12em .5em; border:1px sol
   <div id="select" class="screen hidden">
     <div class="card select-card">
       <p class="kicker">КАМПАНИЯ · ВЫБОР МИССИИ</p>
-      <h2>Девять заказов</h2>
+      <h2>Десять заказов</h2>
       <p class="lead" id="selectLead">Открыта первая миссия. Следующая — после прохождения предыдущей.</p>
       <div id="missionGrid" class="mission-grid"></div>
       <p id="selectHint" class="select-hint">Выбери миссию.</p>
@@ -544,7 +545,7 @@ kbd{font-family:var(--mono); font-size:.92em; padding:.12em .5em; border:1px sol
 </script>
 <script>
 /* АВТОГЕНЕРАЦИЯ из 2D-версии (tools/extract.js). Не править руками. */
-const MISSION_DATA = {"order":["bar","street","school","village","factory","farm","roof","fort","res"],"wall":30,"weapons":{"pistol":{"name":"ПИСТОЛЕТ","short":"ПИСТОЛЕТ","magSize":8,"dmg":40,"cd":0.17,"speed":940,"spread":0.03,"reload":1.15,"tracer":"rgba(255,220,150,.85)","bolt":false,"pierce":0},"plasma":{"name":"ПЛАЗМЕННЫЙ БЛАСТЕР","short":"ПЛАЗМА","magSize":20,"dmg":66,"cd":0.16,"speed":760,"spread":0.02,"reload":1.35,"tracer":"rgba(150,245,255,.92)","bolt":true,"pierce":1},"shotgun":{"name":"ДРОБОВИК","short":"ДРОБОВИК","magSize":6,"dmg":15,"cd":0.86,"speed":860,"spread":0.19,"reload":1.9,"tracer":"rgba(255,214,150,.8)","bolt":false,"pierce":1,"pellets":9,"life":0.34},"smg":{"name":"ПП «ГРОЗА»","short":"ПП «ГРОЗА»","magSize":32,"dmg":70,"cd":0.09,"speed":980,"spread":0.055,"reload":1.75,"tracer":"rgba(255,205,130,.85)","bolt":false,"pierce":2,"smg":true}},"enemy":{"looter":{"hp":40,"speed":104,"r":13,"dmg":9,"reach":30,"cd":0.95,"col":"#9a6244"},"shooter":{"hp":70,"speed":66,"r":13,"dmg":8,"reach":0,"cd":1.9,"col":"#6d7d8a"},"trooper":{"hp":64,"speed":94,"r":13,"dmg":7,"reach":0,"cd":1.5,"col":"#4f5f52","burst":3},"brute":{"hp":115,"speed":60,"r":17,"dmg":18,"reach":34,"cd":1.3,"col":"#8c7856"},"elite":{"hp":150,"speed":56,"r":17,"dmg":15,"reach":0,"cd":1.55,"col":"#4a6a74","plasma":true},"smg":{"hp":70,"speed":100,"r":13,"dmg":9,"reach":0,"cd":1.7,"col":"#5c4a5e","burst":3,"smg":true},"at":{"hp":92,"speed":68,"r":14,"dmg":11,"reach":0,"cd":2.4,"col":"#6b5c3f"}},"missions":{"bar":{"props":[{"type":"counter","x":110,"y":478,"w":450,"h":56},{"type":"shelf","x":110,"y":392,"w":450,"h":22},{"type":"table","x":650,"y":132,"w":108,"h":74},{"type":"table","x":726,"y":330,"w":92,"h":96},{"type":"rubble","x":196,"y":152,"w":136,"h":84},{"type":"rubble","x":58,"y":536,"w":128,"h":86},{"type":"pillar","x":604,"y":556,"w":46,"h":46},{"type":"crate","x":856,"y":452,"w":64,"h":64}],"spawns":[{"x":62,"y":316},{"x":300,"y":58},{"x":730,"y":58}],"stages":[{"label":"Волна 1 · мародёры","list":["looter","looter","looter"]},{"label":"Волна 2 · их больше","list":["looter","shooter","looter","looter"]},{"label":"Волна 3 · последний заказ","list":["shooter","looter","brute","shooter","looter"]}],"pickups":[{"type":"pistol","x":232,"y":598,"taken":false,"t":0},{"type":"bottle","x":300,"y":446,"taken":false,"t":0},{"type":"bottle","x":806,"y":182,"taken":false,"t":0},{"type":"bottle","x":352,"y":120,"taken":false,"t":0},{"type":"whiskey","x":470,"y":300,"taken":false,"t":0},{"type":"whiskey","x":900,"y":600,"taken":false,"t":0}],"start":{"x":400,"y":600},"exit":{"x":900,"y":552,"w":70,"h":96}},"street":{"props":[{"type":"building","x":0,"y":0,"w":890,"h":170},{"type":"building","x":0,"y":540,"w":890,"h":140},{"type":"tvwall","x":890,"y":0,"w":110,"h":330},{"type":"tvwall","x":890,"y":460,"w":110,"h":220},{"type":"car","x":206,"y":248,"w":158,"h":66,"tone":"#6a3f36","dir":"h"},{"type":"car","x":300,"y":418,"w":150,"h":64,"tone":"#3c3f45","dir":"h","burnt":true},{"type":"car","x":636,"y":236,"w":64,"h":146,"tone":"#45524a","dir":"v"},{"type":"sandbag","x":470,"y":344,"w":132,"h":40},{"type":"sandbag","x":796,"y":300,"w":38,"h":150},{"type":"barrier","x":556,"y":196,"w":118,"h":30},{"type":"dumpster","x":96,"y":180,"w":98,"h":54},{"type":"barrel","x":388,"y":292,"w":36,"h":36},{"type":"lamp","x":250,"y":202,"w":14,"h":14},{"type":"lamp","x":700,"y":492,"w":14,"h":14}],"spawns":[{"x":872,"y":268},{"x":872,"y":414},{"x":700,"y":200},{"x":430,"y":189},{"x":60,"y":300},{"x":420,"y":505},{"x":760,"y":518}],"stages":[{"trigger":300,"label":"Патруль. Они слышали выстрелы в баре.","list":["looter","looter","shooter","looter"]},{"trigger":540,"label":"Второй заслон. Пригнись.","list":["shooter","trooper","looter","looter","trooper"]},{"trigger":700,"label":"Последний рубеж у телестанции.","list":["elite","brute","trooper","shooter","looter","looter"]}],"pickups":[{"type":"plasma","x":152,"y":452,"taken":false,"t":0},{"type":"cell","x":250,"y":524,"taken":false,"t":0,"amount":40},{"type":"cell","x":508,"y":236,"taken":false,"t":0,"amount":40},{"type":"cell","x":862,"y":470,"taken":false,"t":0,"amount":40},{"type":"bottle","x":828,"y":518,"taken":false,"t":0},{"type":"whiskey","x":418,"y":330,"taken":false,"t":0},{"type":"whiskey","x":760,"y":250,"taken":false,"t":0},{"type":"ammo","x":120,"y":300,"taken":false,"t":0,"amount":16}],"start":{"x":80,"y":440},"exit":{"x":906,"y":338,"w":64,"h":112},"doorSolid":{"x":890,"y":320,"w":110,"h":150}},"school":{"props":[{"type":"wall","x":30,"y":288,"w":120,"h":14},{"type":"wall","x":196,"y":288,"w":184,"h":14},{"type":"wall","x":428,"y":288,"w":182,"h":14},{"type":"wall","x":30,"y":380,"w":98,"h":14},{"type":"wall","x":176,"y":380,"w":284,"h":14},{"type":"wall","x":508,"y":380,"w":102,"h":14},{"type":"wall","x":300,"y":30,"w":14,"h":258},{"type":"wall","x":440,"y":394,"w":14,"h":256},{"type":"wall","x":596,"y":30,"w":14,"h":258},{"type":"wall","x":596,"y":394,"w":14,"h":256},{"type":"cage","x":56,"y":66,"w":160,"h":8},{"type":"cage","x":56,"y":188,"w":160,"h":8},{"type":"cage","x":56,"y":66,"w":8,"h":130},{"type":"cage","x":208,"y":66,"w":8,"h":30},{"type":"cage","x":208,"y":176,"w":8,"h":20},{"type":"bench","x":240,"y":212,"w":52,"h":22},{"type":"mat","x":224,"y":36,"w":62,"h":28},{"type":"mat","x":36,"y":212,"w":62,"h":26},{"type":"desk","x":336,"y":86,"w":74,"h":38},{"type":"desk","x":462,"y":86,"w":74,"h":38},{"type":"desk","x":336,"y":168,"w":74,"h":38},{"type":"locker","x":556,"y":56,"w":30,"h":70},{"type":"locker","x":246,"y":302,"w":34,"h":22},{"type":"locker","x":456,"y":358,"w":34,"h":22},{"type":"table","x":150,"y":450,"w":102,"h":52},{"type":"table","x":300,"y":450,"w":102,"h":52},{"type":"table","x":150,"y":562,"w":102,"h":52},{"type":"table","x":300,"y":562,"w":102,"h":52},{"type":"counter","x":34,"y":394,"w":92,"h":26},{"type":"crate","x":468,"y":578,"w":54,"h":54},{"type":"locker","x":546,"y":410,"w":34,"h":66},{"type":"locker","x":546,"y":496,"w":34,"h":66},{"type":"truck","x":646,"y":64,"w":156,"h":80},{"type":"sandbag","x":640,"y":236,"w":116,"h":36},{"type":"sandbag","x":788,"y":556,"w":96,"h":34},{"type":"barrel","x":742,"y":392,"w":36,"h":36},{"type":"crate","x":620,"y":556,"w":52,"h":52},{"type":"pole","x":742,"y":196,"w":18,"h":18},{"type":"ambulance","x":792,"y":452,"w":78,"h":118},{"type":"hospital","x":890,"y":0,"w":110,"h":300},{"type":"hospital","x":890,"y":430,"w":110,"h":250}],"spawns":[{"x":700,"y":200},{"x":846,"y":360},{"x":700,"y":600},{"x":520,"y":470},{"x":430,"y":120}],"stages":[{"trigger":340,"label":"Коридор. Шаги за спиной — охрана уже знает.","list":["trooper","looter","shooter","trooper"]},{"trigger":560,"label":"Двор. Охрана у ворот больницы.","list":["trooper","brute","shooter","trooper","looter"]},{"trigger":760,"label":"Последний заказ. Дальше — только больница.","list":["elite","brute","trooper","shooter","trooper","looter"]}],"pickups":[{"type":"medkit","x":350,"y":240,"taken":false,"t":0},{"type":"medkit","x":700,"y":604,"taken":false,"t":0},{"type":"ammo","x":92,"y":430,"taken":false,"t":0,"amount":24},{"type":"ammo","x":520,"y":470,"taken":false,"t":0,"amount":24},{"type":"ammo","x":824,"y":236,"taken":false,"t":0,"amount":24},{"type":"cell","x":566,"y":552,"taken":false,"t":0,"amount":40},{"type":"cell","x":640,"y":300,"taken":false,"t":0,"amount":30},{"type":"cell","x":380,"y":620,"taken":false,"t":0,"amount":40},{"type":"bottle","x":96,"y":470,"taken":false,"t":0},{"type":"whiskey","x":300,"y":340,"taken":false,"t":0}],"start":{"x":86,"y":604},"exit":{"x":930,"y":312,"w":58,"h":106},"cage":{"x":56,"y":66,"w":160,"h":130},"cageDoor":{"x":208,"y":96,"w":8,"h":80},"doorSolid":{"x":890,"y":300,"w":80,"h":130}},"village":{"props":[{"type":"izba","x":60,"y":60,"w":190,"h":14},{"type":"izba","x":60,"y":226,"w":84,"h":14},{"type":"izba","x":204,"y":226,"w":46,"h":14},{"type":"izba","x":60,"y":60,"w":14,"h":180},{"type":"izba","x":236,"y":60,"w":14,"h":180},{"type":"izba","x":520,"y":60,"w":180,"h":14},{"type":"izba","x":520,"y":222,"w":100,"h":14},{"type":"izba","x":664,"y":222,"w":36,"h":14},{"type":"izba","x":520,"y":60,"w":14,"h":176},{"type":"izba","x":686,"y":60,"w":14,"h":176},{"type":"izba","x":470,"y":490,"w":55,"h":14},{"type":"izba","x":565,"y":490,"w":85,"h":14},{"type":"izba","x":470,"y":490,"w":14,"h":140},{"type":"izba","x":636,"y":490,"w":14,"h":140},{"type":"izba","x":470,"y":616,"w":180,"h":14},{"type":"shed","x":110,"y":460,"w":55,"h":12},{"type":"shed","x":205,"y":460,"w":85,"h":12},{"type":"shed","x":110,"y":460,"w":12,"h":160},{"type":"shed","x":278,"y":460,"w":12,"h":160},{"type":"shed","x":110,"y":608,"w":180,"h":12},{"type":"fence","x":726,"y":30,"w":10,"h":214},{"type":"fence","x":726,"y":470,"w":10,"h":180},{"type":"well","x":316,"y":254,"w":34,"h":34},{"type":"truck","x":350,"y":418,"w":110,"h":56},{"type":"hay","x":330,"y":470,"w":46,"h":40},{"type":"hay","x":660,"y":250,"w":40,"h":36},{"type":"sandbag","x":470,"y":300,"w":96,"h":26},{"type":"sandbag","x":600,"y":352,"w":80,"h":26},{"type":"pole","x":336,"y":292,"w":10,"h":10},{"type":"pole","x":686,"y":402,"w":10,"h":10},{"type":"crate","x":864,"y":288,"w":26,"h":26},{"type":"crate","x":864,"y":376,"w":26,"h":26},{"type":"crate","x":760,"y":96,"w":26,"h":26},{"type":"crate","x":760,"y":590,"w":26,"h":26}],"spawns":[{"x":950,"y":110},{"x":950,"y":560},{"x":900,"y":250},{"x":860,"y":430},{"x":753,"y":145},{"x":690,"y":600},{"x":360,"y":120},{"x":380,"y":560}],"stages":[{"trigger":330,"label":"Двор. Кто-то уже стучит в рельсу — поднимают гарнизон.","list":["looter","trooper","shooter","looter"]},{"trigger":620,"label":"Поле ПВО. Расчёты у пушек, прикрытие на крышах.","list":["trooper","shooter","brute","trooper","elite"]},{"trigger":800,"label":"Последний расчёт. Третью установку не отдадут.","list":["elite","brute","trooper","shooter","trooper","looter"]}],"pickups":[{"type":"shotgun","x":600,"y":126,"taken":false,"t":0},{"type":"binocs","x":148,"y":150,"taken":false,"t":0},{"type":"shells","x":614,"y":178,"taken":false,"t":0,"amount":18},{"type":"shells","x":840,"y":420,"taken":false,"t":0,"amount":12},{"type":"medkit","x":120,"y":210,"taken":false,"t":0},{"type":"medkit","x":900,"y":120,"taken":false,"t":0},{"type":"ammo","x":300,"y":430,"taken":false,"t":0,"amount":24},{"type":"ammo","x":700,"y":430,"taken":false,"t":0,"amount":24},{"type":"cell","x":520,"y":560,"taken":false,"t":0,"amount":40},{"type":"bottle","x":250,"y":520,"taken":false,"t":0},{"type":"whiskey","x":672,"y":586,"taken":false,"t":0}],"start":{"x":70,"y":344},"exit":{"x":898,"y":318,"w":56,"h":52},"aa":[{"id":"aa1","label":"ПВО-1","x":812,"y":132,"maxhp":240,"hp":240,"kind":"twin"},{"id":"aa2","label":"ПВО-2","x":812,"y":556,"maxhp":240,"hp":240,"kind":"twin"},{"id":"aa3","label":"ПВО-3","x":926,"y":344,"maxhp":0,"hp":0,"kind":"command"}]},"factory":{"props":[{"type":"cityup","x":0,"y":0,"w":640,"h":160},{"type":"citydown","x":0,"y":520,"w":640,"h":160},{"type":"facwall","x":640,"y":0,"w":22,"h":290},{"type":"facwall","x":640,"y":390,"w":22,"h":290},{"type":"facwall","x":662,"y":0,"w":312,"h":110},{"type":"facwall","x":662,"y":570,"w":312,"h":110},{"type":"car","x":210,"y":250,"w":156,"h":66,"tone":"#5a3a34","dir":"h"},{"type":"car","x":300,"y":430,"w":150,"h":64,"tone":"#3a3d43","dir":"h","burnt":true},{"type":"car","x":520,"y":210,"w":64,"h":146,"tone":"#45524a","dir":"v"},{"type":"sandbag","x":420,"y":340,"w":120,"h":36},{"type":"barrier","x":250,"y":470,"w":118,"h":30},{"type":"dumpster","x":100,"y":180,"w":96,"h":52},{"type":"barrel","x":560,"y":470,"w":36,"h":36},{"type":"barrel","x":360,"y":250,"w":36,"h":36},{"type":"lamp","x":180,"y":200,"w":14,"h":14},{"type":"lamp","x":480,"y":500,"w":14,"h":14},{"type":"conveyor","x":680,"y":250,"w":150,"h":34},{"type":"conveyor","x":830,"y":420,"w":34,"h":130},{"type":"crate","x":700,"y":150,"w":56,"h":56},{"type":"crate","x":760,"y":460,"w":60,"h":60},{"type":"press","x":860,"y":150,"w":76,"h":76},{"type":"crate","x":900,"y":480,"w":50,"h":50}],"spawns":[{"x":60,"y":210},{"x":60,"y":470},{"x":320,"y":200},{"x":467,"y":480},{"x":610,"y":330},{"x":240,"y":340},{"x":780,"y":200},{"x":800,"y":410},{"x":920,"y":300}],"stages":[{"trigger":200,"label":"Город. В переулке штурмовик с ПП — береги укрытия.","list":["smg","looter","shooter","trooper"]},{"trigger":430,"label":"Проходная. Их больше, и второй — снова с ПП.","list":["trooper","smg","brute","shooter","looter"]},{"trigger":660,"label":"Цех. Последний расчёт: прикрывают сборку Грозы.","list":["elite","smg","trooper","shooter","brute","looter"]}],"pickups":[{"type":"smg","x":840,"y":300,"taken":false,"t":0},{"type":"smgmag","x":700,"y":232,"taken":false,"t":0,"amount":48},{"type":"smgmag","x":780,"y":310,"taken":false,"t":0,"amount":48},{"type":"smgmag","x":900,"y":410,"taken":false,"t":0,"amount":48},{"type":"ammo","x":260,"y":340,"taken":false,"t":0,"amount":30},{"type":"ammo","x":560,"y":440,"taken":false,"t":0,"amount":30},{"type":"medkit","x":140,"y":272,"taken":false,"t":0},{"type":"medkit","x":700,"y":520,"taken":false,"t":0},{"type":"bottle","x":120,"y":420,"taken":false,"t":0},{"type":"whiskey","x":480,"y":250,"taken":false,"t":0}],"start":{"x":80,"y":340},"exit":{"x":916,"y":300,"w":54,"h":120}},"farm":{"props":[{"type":"barn","x":60,"y":64,"w":300,"h":16},{"type":"barn","x":60,"y":64,"w":16,"h":214},{"type":"barn","x":344,"y":64,"w":16,"h":214},{"type":"barn","x":60,"y":262,"w":118,"h":16},{"type":"barn","x":250,"y":262,"w":110,"h":16},{"type":"silo","x":588,"y":92,"w":64,"h":64},{"type":"kennel","x":300,"y":478,"w":96,"h":12},{"type":"kennel","x":300,"y":478,"w":12,"h":68},{"type":"kennel","x":384,"y":478,"w":12,"h":68},{"type":"fence","x":430,"y":418,"w":130,"h":10},{"type":"fence","x":556,"y":418,"w":10,"h":176},{"type":"fence","x":300,"y":600,"w":250,"h":10},{"type":"fence","x":640,"y":600,"w":210,"h":10},{"type":"tractor","x":462,"y":496,"w":104,"h":58},{"type":"truck","x":108,"y":512,"w":116,"h":58},{"type":"hay","x":176,"y":416,"w":46,"h":38},{"type":"hay","x":708,"y":520,"w":48,"h":42},{"type":"hay","x":620,"y":240,"w":40,"h":34},{"type":"sandbag","x":700,"y":320,"w":104,"h":26},{"type":"sandbag","x":494,"y":356,"w":92,"h":26},{"type":"crate","x":764,"y":186,"w":30,"h":30},{"type":"crate","x":800,"y":178,"w":30,"h":30},{"type":"crate","x":96,"y":322,"w":26,"h":26},{"type":"pole","x":402,"y":330,"w":10,"h":10},{"type":"pole","x":812,"y":470,"w":10,"h":10}],"spawns":[{"x":470,"y":110},{"x":600,"y":190},{"x":760,"y":110},{"x":948,"y":128},{"x":948,"y":250},{"x":940,"y":520},{"x":770,"y":627},{"x":570,"y":613},{"x":430,"y":210},{"x":660,"y":360}],"stages":[{"trigger":300,"label":"Колонна у силоса. Идут через пашню — наводи борт.","list":["trooper","looter","shooter","trooper"]},{"trigger":520,"label":"Вторая колонна обходит двор с востока. Не подпускай.","list":["smg","trooper","brute","shooter","looter"]},{"trigger":760,"label":"Третья колонна у площадки. Прикрывают вертолёт.","list":["elite","smg","brute","trooper","shooter","looter"]}],"pickups":[{"type":"ammocrate","x":348,"y":566,"taken":false,"t":0},{"type":"ammo","x":150,"y":300,"taken":false,"t":0,"amount":30},{"type":"ammo","x":300,"y":350,"taken":false,"t":0,"amount":30},{"type":"shells","x":250,"y":180,"taken":false,"t":0,"amount":12},{"type":"smgmag","x":120,"y":232,"taken":false,"t":0,"amount":32},{"type":"cell","x":320,"y":200,"taken":false,"t":0,"amount":40},{"type":"medkit","x":210,"y":330,"taken":false,"t":0},{"type":"medkit","x":660,"y":570,"taken":false,"t":0},{"type":"whiskey","x":96,"y":190,"taken":false,"t":0}],"start":{"x":196,"y":210},"exit":{"x":948,"y":300,"w":40,"h":90},"heli":{"x":868,"y":340,"pad":84},"crate":{"x":348,"y":566},"kennel":{"x":300,"y":478,"w":96,"h":68}},"roof":{"props":[{"type":"wall","x":424,"y":330,"w":66,"h":16},{"type":"wall","x":550,"y":330,"w":50,"h":16},{"type":"wall","x":424,"y":346,"w":16,"h":58},{"type":"wall","x":584,"y":346,"w":16,"h":58},{"type":"wall","x":30,"y":404,"w":394,"h":26},{"type":"wall","x":600,"y":404,"w":370,"h":26},{"type":"vent","x":104,"y":92,"w":64,"h":44},{"type":"vent","x":664,"y":286,"w":52,"h":38},{"type":"tank","x":884,"y":62,"w":76,"h":76},{"type":"duct","x":330,"y":248,"w":58,"h":34},{"type":"ant","x":58,"y":254,"w":30,"h":30},{"type":"crate","x":186,"y":300,"w":46,"h":46},{"type":"wall","x":640,"y":430,"w":18,"h":62},{"type":"wall","x":702,"y":536,"w":268,"h":18},{"type":"elev","x":452,"y":452,"w":96,"h":74},{"type":"col","x":292,"y":448,"w":30,"h":30},{"type":"col","x":292,"y":606,"w":30,"h":30}],"spawns":[{"x":940,"y":250},{"x":120,"y":160},{"x":470,"y":84},{"x":648,"y":352},{"x":300,"y":350},{"x":904,"y":372}],"stages":[],"pickups":[{"type":"ammo","x":128,"y":250,"taken":false,"t":0,"amount":30},{"type":"ammo","x":452,"y":296,"taken":false,"t":0,"amount":30},{"type":"ammo","x":886,"y":296,"taken":false,"t":0,"amount":30},{"type":"smgmag","x":300,"y":120,"taken":false,"t":0,"amount":32},{"type":"shells","x":232,"y":336,"taken":false,"t":0,"amount":8},{"type":"medkit","x":96,"y":372,"taken":false,"t":0},{"type":"medkit","x":900,"y":620,"taken":false,"t":0},{"type":"cell","x":646,"y":470,"taken":false,"t":0,"amount":40},{"type":"bottle","x":860,"y":300,"taken":false,"t":0},{"type":"whiskey","x":560,"y":470,"taken":false,"t":0}],"start":{"x":486,"y":262},"exit":{"x":946,"y":260,"w":20,"h":60},"heli":{"x":790,"y":200,"pad":74},"mortars":[{"id":"mt1","x":236,"y":166,"maxhp":240},{"id":"mt2","x":576,"y":126,"maxhp":240}],"crates":[{"id":"ammo","label":"ПАТРОНЫ","x":150,"y":596,"tint":"230,190,110"},{"id":"fuel","label":"ТОПЛИВО","x":372,"y":512,"tint":"206,134,74"},{"id":"shells","label":"СНАРЯДЫ","x":764,"y":574,"tint":"200,92,62"}]},"fort":{"props":[{"type":"bldg","x":110,"y":84,"w":236,"h":116,"kind":"barracks"},{"type":"bldg","x":640,"y":78,"w":260,"h":120,"kind":"hq"},{"type":"bldg","x":660,"y":262,"w":148,"h":92,"kind":"depot"},{"type":"shed","x":108,"y":392,"w":150,"h":84},{"type":"fuel","x":490,"y":120,"w":60,"h":60},{"type":"fuel","x":558,"y":120,"w":60,"h":60},{"type":"tower","x":396,"y":70,"w":44,"h":44},{"type":"pit","x":742,"y":418,"w":86,"h":70},{"type":"sandbag","x":360,"y":470,"w":70,"h":26},{"type":"sandbag","x":470,"y":470,"w":70,"h":26},{"type":"crate","x":250,"y":452,"w":40,"h":40},{"type":"truck","x":560,"y":430,"w":96,"h":52},{"type":"flood","x":884,"y":200,"w":26,"h":26},{"type":"barrier","x":858,"y":612,"w":62,"h":18}],"spawns":[{"x":430,"y":250},{"x":566,"y":330},{"x":724,"y":382},{"x":872,"y":246},{"x":302,"y":432},{"x":618,"y":240}],"stages":[{"at":382,"list":["trooper","at","smg","trooper"]},{"at":606,"list":["at","at","trooper","brute"]},{"at":800,"list":["smg","smg","at","at","elite"]}],"pickups":[{"taken":false,"t":0,"type":"ammo","x":330,"y":236,"amount":30},{"taken":false,"t":0,"type":"ammo","x":520,"y":326,"amount":30},{"taken":false,"t":0,"type":"ammo","x":700,"y":512,"amount":30},{"taken":false,"t":0,"type":"cell","x":878,"y":322,"amount":40},{"taken":false,"t":0,"type":"shells","x":276,"y":470,"amount":8},{"taken":false,"t":0,"type":"medkit","x":386,"y":300},{"taken":false,"t":0,"type":"medkit","x":640,"y":500},{"taken":false,"t":0,"type":"bottle","x":208,"y":300},{"taken":false,"t":0,"type":"bottle","x":862,"y":470},{"taken":false,"t":0,"type":"whiskey","x":452,"y":402}],"start":{"x":306,"y":268},"exit":{"x":932,"y":500,"w":36,"h":112},"gate":{"x":902,"y":500,"w":26,"h":112},"mortarPit":{"x":742,"y":418,"w":86,"h":70},"mortar":{"x":785,"y":452}},"res":{"props":[{"type":"dado","x":30,"y":30,"w":940,"h":16,"wd":"h"},{"type":"dado","x":30,"y":634,"w":940,"h":16,"wd":"h"},{"type":"dado","x":30,"y":30,"w":16,"h":620,"wd":"v"},{"type":"dado","x":954,"y":30,"w":16,"h":620,"wd":"v"},{"type":"desk","x":150,"y":170,"w":200,"h":62},{"type":"col","x":200,"y":300,"w":48,"h":48},{"type":"col","x":200,"y":420,"w":48,"h":48},{"type":"sofa","x":80,"y":300,"w":54,"h":140},{"type":"sofa","x":560,"y":470,"w":150,"h":56},{"type":"plant","x":700,"y":110,"w":46,"h":46},{"type":"plant","x":120,"y":586,"w":44,"h":44},{"type":"barrier","x":330,"y":560,"w":170,"h":26},{"type":"crate","x":430,"y":200,"w":44,"h":44}],"spawns":[{"x":640,"y":210},{"x":700,"y":420},{"x":520,"y":300},{"x":300,"y":520}],"stages":[],"pickups":[],"start":{"x":86,"y":600},"exit":{"x":0,"y":0,"w":1,"h":1},"floors":[[{"type":"ammo","x":300,"y":240,"amount":30},{"type":"medkit","x":660,"y":560},{"type":"bottle","x":96,"y":120},{"type":"cell","x":470,"y":620,"amount":40}],[{"type":"ammo","x":560,"y":300,"amount":30},{"type":"cell","x":740,"y":330,"amount":40},{"type":"medkit","x":110,"y":610},{"type":"bottle","x":90,"y":200},{"type":"smgmag","x":620,"y":300,"amount":32}],[{"type":"cell","x":350,"y":320,"amount":40},{"type":"smgmag","x":540,"y":560,"amount":32},{"type":"medkit","x":880,"y":600},{"type":"ammo","x":420,"y":160,"amount":30},{"type":"bottle","x":620,"y":430}]]}}};
+const MISSION_DATA = {"order":["bar","street","school","village","factory","farm","roof","fort","res","mayor"],"wall":30,"weapons":{"pistol":{"name":"ПИСТОЛЕТ","short":"ПИСТОЛЕТ","magSize":8,"dmg":40,"cd":0.17,"speed":940,"spread":0.03,"reload":1.15,"tracer":"rgba(255,220,150,.85)","bolt":false,"pierce":0},"plasma":{"name":"ПЛАЗМЕННЫЙ БЛАСТЕР","short":"ПЛАЗМА","magSize":20,"dmg":66,"cd":0.16,"speed":760,"spread":0.02,"reload":1.35,"tracer":"rgba(150,245,255,.92)","bolt":true,"pierce":1},"shotgun":{"name":"ДРОБОВИК","short":"ДРОБОВИК","magSize":6,"dmg":15,"cd":0.86,"speed":860,"spread":0.19,"reload":1.9,"tracer":"rgba(255,214,150,.8)","bolt":false,"pierce":1,"pellets":9,"life":0.34},"smg":{"name":"ПП «ГРОЗА»","short":"ПП «ГРОЗА»","magSize":32,"dmg":70,"cd":0.09,"speed":980,"spread":0.055,"reload":1.75,"tracer":"rgba(255,205,130,.85)","bolt":false,"pierce":2,"smg":true},"knife":{"name":"НОЖ","short":"НОЖ","melee":true,"dmg":90,"cd":0.42,"range":92,"magSize":0,"reload":0,"speed":0,"spread":0,"tracer":"","bolt":false,"pierce":0}},"enemy":{"looter":{"hp":40,"speed":104,"r":13,"dmg":9,"reach":30,"cd":0.95,"col":"#9a6244"},"shooter":{"hp":70,"speed":66,"r":13,"dmg":8,"reach":0,"cd":1.9,"col":"#6d7d8a"},"trooper":{"hp":64,"speed":94,"r":13,"dmg":7,"reach":0,"cd":1.5,"col":"#4f5f52","burst":3},"brute":{"hp":115,"speed":60,"r":17,"dmg":18,"reach":34,"cd":1.3,"col":"#8c7856"},"elite":{"hp":150,"speed":56,"r":17,"dmg":15,"reach":0,"cd":1.55,"col":"#4a6a74","plasma":true},"smg":{"hp":70,"speed":100,"r":13,"dmg":9,"reach":0,"cd":1.7,"col":"#5c4a5e","burst":3,"smg":true},"at":{"hp":92,"speed":68,"r":14,"dmg":11,"reach":0,"cd":2.4,"col":"#6b5c3f"}},"missions":{"bar":{"props":[{"type":"counter","x":110,"y":478,"w":450,"h":56},{"type":"shelf","x":110,"y":392,"w":450,"h":22},{"type":"table","x":650,"y":132,"w":108,"h":74},{"type":"table","x":726,"y":330,"w":92,"h":96},{"type":"rubble","x":196,"y":152,"w":136,"h":84},{"type":"rubble","x":58,"y":536,"w":128,"h":86},{"type":"pillar","x":604,"y":556,"w":46,"h":46},{"type":"crate","x":856,"y":452,"w":64,"h":64}],"spawns":[{"x":62,"y":316},{"x":300,"y":58},{"x":730,"y":58}],"stages":[{"label":"Волна 1 · мародёры","list":["looter","looter","looter"]},{"label":"Волна 2 · их больше","list":["looter","shooter","looter","looter"]},{"label":"Волна 3 · последний заказ","list":["shooter","looter","brute","shooter","looter"]}],"pickups":[{"type":"pistol","x":232,"y":598,"taken":false,"t":0},{"type":"bottle","x":300,"y":446,"taken":false,"t":0},{"type":"bottle","x":806,"y":182,"taken":false,"t":0},{"type":"bottle","x":352,"y":120,"taken":false,"t":0},{"type":"whiskey","x":470,"y":300,"taken":false,"t":0},{"type":"whiskey","x":900,"y":600,"taken":false,"t":0}],"start":{"x":400,"y":600},"exit":{"x":900,"y":552,"w":70,"h":96}},"street":{"props":[{"type":"building","x":0,"y":0,"w":890,"h":170},{"type":"building","x":0,"y":540,"w":890,"h":140},{"type":"tvwall","x":890,"y":0,"w":110,"h":330},{"type":"tvwall","x":890,"y":460,"w":110,"h":220},{"type":"car","x":206,"y":248,"w":158,"h":66,"tone":"#6a3f36","dir":"h"},{"type":"car","x":300,"y":418,"w":150,"h":64,"tone":"#3c3f45","dir":"h","burnt":true},{"type":"car","x":636,"y":236,"w":64,"h":146,"tone":"#45524a","dir":"v"},{"type":"sandbag","x":470,"y":344,"w":132,"h":40},{"type":"sandbag","x":796,"y":300,"w":38,"h":150},{"type":"barrier","x":556,"y":196,"w":118,"h":30},{"type":"dumpster","x":96,"y":180,"w":98,"h":54},{"type":"barrel","x":388,"y":292,"w":36,"h":36},{"type":"lamp","x":250,"y":202,"w":14,"h":14},{"type":"lamp","x":700,"y":492,"w":14,"h":14}],"spawns":[{"x":872,"y":268},{"x":872,"y":414},{"x":700,"y":200},{"x":430,"y":189},{"x":60,"y":300},{"x":420,"y":505},{"x":760,"y":518}],"stages":[{"trigger":300,"label":"Патруль. Они слышали выстрелы в баре.","list":["looter","looter","shooter","looter"]},{"trigger":540,"label":"Второй заслон. Пригнись.","list":["shooter","trooper","looter","looter","trooper"]},{"trigger":700,"label":"Последний рубеж у телестанции.","list":["elite","brute","trooper","shooter","looter","looter"]}],"pickups":[{"type":"plasma","x":152,"y":452,"taken":false,"t":0},{"type":"cell","x":250,"y":524,"taken":false,"t":0,"amount":40},{"type":"cell","x":508,"y":236,"taken":false,"t":0,"amount":40},{"type":"cell","x":862,"y":470,"taken":false,"t":0,"amount":40},{"type":"bottle","x":828,"y":518,"taken":false,"t":0},{"type":"whiskey","x":418,"y":330,"taken":false,"t":0},{"type":"whiskey","x":760,"y":250,"taken":false,"t":0},{"type":"ammo","x":120,"y":300,"taken":false,"t":0,"amount":16}],"start":{"x":80,"y":440},"exit":{"x":906,"y":338,"w":64,"h":112},"doorSolid":{"x":890,"y":320,"w":110,"h":150}},"school":{"props":[{"type":"wall","x":30,"y":288,"w":120,"h":14},{"type":"wall","x":196,"y":288,"w":184,"h":14},{"type":"wall","x":428,"y":288,"w":182,"h":14},{"type":"wall","x":30,"y":380,"w":98,"h":14},{"type":"wall","x":176,"y":380,"w":284,"h":14},{"type":"wall","x":508,"y":380,"w":102,"h":14},{"type":"wall","x":300,"y":30,"w":14,"h":258},{"type":"wall","x":440,"y":394,"w":14,"h":256},{"type":"wall","x":596,"y":30,"w":14,"h":258},{"type":"wall","x":596,"y":394,"w":14,"h":256},{"type":"cage","x":56,"y":66,"w":160,"h":8},{"type":"cage","x":56,"y":188,"w":160,"h":8},{"type":"cage","x":56,"y":66,"w":8,"h":130},{"type":"cage","x":208,"y":66,"w":8,"h":30},{"type":"cage","x":208,"y":176,"w":8,"h":20},{"type":"bench","x":240,"y":212,"w":52,"h":22},{"type":"mat","x":224,"y":36,"w":62,"h":28},{"type":"mat","x":36,"y":212,"w":62,"h":26},{"type":"desk","x":336,"y":86,"w":74,"h":38},{"type":"desk","x":462,"y":86,"w":74,"h":38},{"type":"desk","x":336,"y":168,"w":74,"h":38},{"type":"locker","x":556,"y":56,"w":30,"h":70},{"type":"locker","x":246,"y":302,"w":34,"h":22},{"type":"locker","x":456,"y":358,"w":34,"h":22},{"type":"table","x":150,"y":450,"w":102,"h":52},{"type":"table","x":300,"y":450,"w":102,"h":52},{"type":"table","x":150,"y":562,"w":102,"h":52},{"type":"table","x":300,"y":562,"w":102,"h":52},{"type":"counter","x":34,"y":394,"w":92,"h":26},{"type":"crate","x":468,"y":578,"w":54,"h":54},{"type":"locker","x":546,"y":410,"w":34,"h":66},{"type":"locker","x":546,"y":496,"w":34,"h":66},{"type":"truck","x":646,"y":64,"w":156,"h":80},{"type":"sandbag","x":640,"y":236,"w":116,"h":36},{"type":"sandbag","x":788,"y":556,"w":96,"h":34},{"type":"barrel","x":742,"y":392,"w":36,"h":36},{"type":"crate","x":620,"y":556,"w":52,"h":52},{"type":"pole","x":742,"y":196,"w":18,"h":18},{"type":"ambulance","x":792,"y":452,"w":78,"h":118},{"type":"hospital","x":890,"y":0,"w":110,"h":300},{"type":"hospital","x":890,"y":430,"w":110,"h":250}],"spawns":[{"x":700,"y":200},{"x":846,"y":360},{"x":700,"y":600},{"x":520,"y":470},{"x":430,"y":120}],"stages":[{"trigger":340,"label":"Коридор. Шаги за спиной — охрана уже знает.","list":["trooper","looter","shooter","trooper"]},{"trigger":560,"label":"Двор. Охрана у ворот больницы.","list":["trooper","brute","shooter","trooper","looter"]},{"trigger":760,"label":"Последний заказ. Дальше — только больница.","list":["elite","brute","trooper","shooter","trooper","looter"]}],"pickups":[{"type":"medkit","x":350,"y":240,"taken":false,"t":0},{"type":"medkit","x":700,"y":604,"taken":false,"t":0},{"type":"ammo","x":92,"y":430,"taken":false,"t":0,"amount":24},{"type":"ammo","x":520,"y":470,"taken":false,"t":0,"amount":24},{"type":"ammo","x":824,"y":236,"taken":false,"t":0,"amount":24},{"type":"cell","x":566,"y":552,"taken":false,"t":0,"amount":40},{"type":"cell","x":640,"y":300,"taken":false,"t":0,"amount":30},{"type":"cell","x":380,"y":620,"taken":false,"t":0,"amount":40},{"type":"bottle","x":96,"y":470,"taken":false,"t":0},{"type":"whiskey","x":300,"y":340,"taken":false,"t":0}],"start":{"x":86,"y":604},"exit":{"x":930,"y":312,"w":58,"h":106},"cage":{"x":56,"y":66,"w":160,"h":130},"cageDoor":{"x":208,"y":96,"w":8,"h":80},"doorSolid":{"x":890,"y":300,"w":80,"h":130}},"village":{"props":[{"type":"izba","x":60,"y":60,"w":190,"h":14},{"type":"izba","x":60,"y":226,"w":84,"h":14},{"type":"izba","x":204,"y":226,"w":46,"h":14},{"type":"izba","x":60,"y":60,"w":14,"h":180},{"type":"izba","x":236,"y":60,"w":14,"h":180},{"type":"izba","x":520,"y":60,"w":180,"h":14},{"type":"izba","x":520,"y":222,"w":100,"h":14},{"type":"izba","x":664,"y":222,"w":36,"h":14},{"type":"izba","x":520,"y":60,"w":14,"h":176},{"type":"izba","x":686,"y":60,"w":14,"h":176},{"type":"izba","x":470,"y":490,"w":55,"h":14},{"type":"izba","x":565,"y":490,"w":85,"h":14},{"type":"izba","x":470,"y":490,"w":14,"h":140},{"type":"izba","x":636,"y":490,"w":14,"h":140},{"type":"izba","x":470,"y":616,"w":180,"h":14},{"type":"shed","x":110,"y":460,"w":55,"h":12},{"type":"shed","x":205,"y":460,"w":85,"h":12},{"type":"shed","x":110,"y":460,"w":12,"h":160},{"type":"shed","x":278,"y":460,"w":12,"h":160},{"type":"shed","x":110,"y":608,"w":180,"h":12},{"type":"fence","x":726,"y":30,"w":10,"h":214},{"type":"fence","x":726,"y":470,"w":10,"h":180},{"type":"well","x":316,"y":254,"w":34,"h":34},{"type":"truck","x":350,"y":418,"w":110,"h":56},{"type":"hay","x":330,"y":470,"w":46,"h":40},{"type":"hay","x":660,"y":250,"w":40,"h":36},{"type":"sandbag","x":470,"y":300,"w":96,"h":26},{"type":"sandbag","x":600,"y":352,"w":80,"h":26},{"type":"pole","x":336,"y":292,"w":10,"h":10},{"type":"pole","x":686,"y":402,"w":10,"h":10},{"type":"crate","x":864,"y":288,"w":26,"h":26},{"type":"crate","x":864,"y":376,"w":26,"h":26},{"type":"crate","x":760,"y":96,"w":26,"h":26},{"type":"crate","x":760,"y":590,"w":26,"h":26}],"spawns":[{"x":950,"y":110},{"x":950,"y":560},{"x":900,"y":250},{"x":860,"y":430},{"x":753,"y":145},{"x":690,"y":600},{"x":360,"y":120},{"x":380,"y":560}],"stages":[{"trigger":330,"label":"Двор. Кто-то уже стучит в рельсу — поднимают гарнизон.","list":["looter","trooper","shooter","looter"]},{"trigger":620,"label":"Поле ПВО. Расчёты у пушек, прикрытие на крышах.","list":["trooper","shooter","brute","trooper","elite"]},{"trigger":800,"label":"Последний расчёт. Третью установку не отдадут.","list":["elite","brute","trooper","shooter","trooper","looter"]}],"pickups":[{"type":"shotgun","x":600,"y":126,"taken":false,"t":0},{"type":"binocs","x":148,"y":150,"taken":false,"t":0},{"type":"shells","x":614,"y":178,"taken":false,"t":0,"amount":18},{"type":"shells","x":840,"y":420,"taken":false,"t":0,"amount":12},{"type":"medkit","x":120,"y":210,"taken":false,"t":0},{"type":"medkit","x":900,"y":120,"taken":false,"t":0},{"type":"ammo","x":300,"y":430,"taken":false,"t":0,"amount":24},{"type":"ammo","x":700,"y":430,"taken":false,"t":0,"amount":24},{"type":"cell","x":520,"y":560,"taken":false,"t":0,"amount":40},{"type":"bottle","x":250,"y":520,"taken":false,"t":0},{"type":"whiskey","x":672,"y":586,"taken":false,"t":0}],"start":{"x":70,"y":344},"exit":{"x":898,"y":318,"w":56,"h":52},"aa":[{"id":"aa1","label":"ПВО-1","x":812,"y":132,"maxhp":240,"hp":240,"kind":"twin"},{"id":"aa2","label":"ПВО-2","x":812,"y":556,"maxhp":240,"hp":240,"kind":"twin"},{"id":"aa3","label":"ПВО-3","x":926,"y":344,"maxhp":0,"hp":0,"kind":"command"}]},"factory":{"props":[{"type":"cityup","x":0,"y":0,"w":640,"h":160},{"type":"citydown","x":0,"y":520,"w":640,"h":160},{"type":"facwall","x":640,"y":0,"w":22,"h":290},{"type":"facwall","x":640,"y":390,"w":22,"h":290},{"type":"facwall","x":662,"y":0,"w":312,"h":110},{"type":"facwall","x":662,"y":570,"w":312,"h":110},{"type":"car","x":210,"y":250,"w":156,"h":66,"tone":"#5a3a34","dir":"h"},{"type":"car","x":300,"y":430,"w":150,"h":64,"tone":"#3a3d43","dir":"h","burnt":true},{"type":"car","x":520,"y":210,"w":64,"h":146,"tone":"#45524a","dir":"v"},{"type":"sandbag","x":420,"y":340,"w":120,"h":36},{"type":"barrier","x":250,"y":470,"w":118,"h":30},{"type":"dumpster","x":100,"y":180,"w":96,"h":52},{"type":"barrel","x":560,"y":470,"w":36,"h":36},{"type":"barrel","x":360,"y":250,"w":36,"h":36},{"type":"lamp","x":180,"y":200,"w":14,"h":14},{"type":"lamp","x":480,"y":500,"w":14,"h":14},{"type":"conveyor","x":680,"y":250,"w":150,"h":34},{"type":"conveyor","x":830,"y":420,"w":34,"h":130},{"type":"crate","x":700,"y":150,"w":56,"h":56},{"type":"crate","x":760,"y":460,"w":60,"h":60},{"type":"press","x":860,"y":150,"w":76,"h":76},{"type":"crate","x":900,"y":480,"w":50,"h":50}],"spawns":[{"x":60,"y":210},{"x":60,"y":470},{"x":320,"y":200},{"x":467,"y":480},{"x":610,"y":330},{"x":240,"y":340},{"x":780,"y":200},{"x":800,"y":410},{"x":920,"y":300}],"stages":[{"trigger":200,"label":"Город. В переулке штурмовик с ПП — береги укрытия.","list":["smg","looter","shooter","trooper"]},{"trigger":430,"label":"Проходная. Их больше, и второй — снова с ПП.","list":["trooper","smg","brute","shooter","looter"]},{"trigger":660,"label":"Цех. Последний расчёт: прикрывают сборку Грозы.","list":["elite","smg","trooper","shooter","brute","looter"]}],"pickups":[{"type":"smg","x":840,"y":300,"taken":false,"t":0},{"type":"smgmag","x":700,"y":232,"taken":false,"t":0,"amount":48},{"type":"smgmag","x":780,"y":310,"taken":false,"t":0,"amount":48},{"type":"smgmag","x":900,"y":410,"taken":false,"t":0,"amount":48},{"type":"ammo","x":260,"y":340,"taken":false,"t":0,"amount":30},{"type":"ammo","x":560,"y":440,"taken":false,"t":0,"amount":30},{"type":"medkit","x":140,"y":272,"taken":false,"t":0},{"type":"medkit","x":700,"y":520,"taken":false,"t":0},{"type":"bottle","x":120,"y":420,"taken":false,"t":0},{"type":"whiskey","x":480,"y":250,"taken":false,"t":0}],"start":{"x":80,"y":340},"exit":{"x":916,"y":300,"w":54,"h":120}},"farm":{"props":[{"type":"barn","x":60,"y":64,"w":300,"h":16},{"type":"barn","x":60,"y":64,"w":16,"h":214},{"type":"barn","x":344,"y":64,"w":16,"h":214},{"type":"barn","x":60,"y":262,"w":118,"h":16},{"type":"barn","x":250,"y":262,"w":110,"h":16},{"type":"silo","x":588,"y":92,"w":64,"h":64},{"type":"kennel","x":300,"y":478,"w":96,"h":12},{"type":"kennel","x":300,"y":478,"w":12,"h":68},{"type":"kennel","x":384,"y":478,"w":12,"h":68},{"type":"fence","x":430,"y":418,"w":130,"h":10},{"type":"fence","x":556,"y":418,"w":10,"h":176},{"type":"fence","x":300,"y":600,"w":250,"h":10},{"type":"fence","x":640,"y":600,"w":210,"h":10},{"type":"tractor","x":462,"y":496,"w":104,"h":58},{"type":"truck","x":108,"y":512,"w":116,"h":58},{"type":"hay","x":176,"y":416,"w":46,"h":38},{"type":"hay","x":708,"y":520,"w":48,"h":42},{"type":"hay","x":620,"y":240,"w":40,"h":34},{"type":"sandbag","x":700,"y":320,"w":104,"h":26},{"type":"sandbag","x":494,"y":356,"w":92,"h":26},{"type":"crate","x":764,"y":186,"w":30,"h":30},{"type":"crate","x":800,"y":178,"w":30,"h":30},{"type":"crate","x":96,"y":322,"w":26,"h":26},{"type":"pole","x":402,"y":330,"w":10,"h":10},{"type":"pole","x":812,"y":470,"w":10,"h":10}],"spawns":[{"x":470,"y":110},{"x":600,"y":190},{"x":760,"y":110},{"x":948,"y":128},{"x":948,"y":250},{"x":940,"y":520},{"x":770,"y":627},{"x":570,"y":613},{"x":430,"y":210},{"x":660,"y":360}],"stages":[{"trigger":300,"label":"Колонна у силоса. Идут через пашню — наводи борт.","list":["trooper","looter","shooter","trooper"]},{"trigger":520,"label":"Вторая колонна обходит двор с востока. Не подпускай.","list":["smg","trooper","brute","shooter","looter"]},{"trigger":760,"label":"Третья колонна у площадки. Прикрывают вертолёт.","list":["elite","smg","brute","trooper","shooter","looter"]}],"pickups":[{"type":"ammocrate","x":348,"y":566,"taken":false,"t":0},{"type":"ammo","x":150,"y":300,"taken":false,"t":0,"amount":30},{"type":"ammo","x":300,"y":350,"taken":false,"t":0,"amount":30},{"type":"shells","x":250,"y":180,"taken":false,"t":0,"amount":12},{"type":"smgmag","x":120,"y":232,"taken":false,"t":0,"amount":32},{"type":"cell","x":320,"y":200,"taken":false,"t":0,"amount":40},{"type":"medkit","x":210,"y":330,"taken":false,"t":0},{"type":"medkit","x":660,"y":570,"taken":false,"t":0},{"type":"whiskey","x":96,"y":190,"taken":false,"t":0}],"start":{"x":196,"y":210},"exit":{"x":948,"y":300,"w":40,"h":90},"heli":{"x":868,"y":340,"pad":84},"crate":{"x":348,"y":566},"kennel":{"x":300,"y":478,"w":96,"h":68}},"roof":{"props":[{"type":"wall","x":424,"y":330,"w":66,"h":16},{"type":"wall","x":550,"y":330,"w":50,"h":16},{"type":"wall","x":424,"y":346,"w":16,"h":58},{"type":"wall","x":584,"y":346,"w":16,"h":58},{"type":"wall","x":30,"y":404,"w":394,"h":26},{"type":"wall","x":600,"y":404,"w":370,"h":26},{"type":"vent","x":104,"y":92,"w":64,"h":44},{"type":"vent","x":664,"y":286,"w":52,"h":38},{"type":"tank","x":884,"y":62,"w":76,"h":76},{"type":"duct","x":330,"y":248,"w":58,"h":34},{"type":"ant","x":58,"y":254,"w":30,"h":30},{"type":"crate","x":186,"y":300,"w":46,"h":46},{"type":"wall","x":640,"y":430,"w":18,"h":62},{"type":"wall","x":702,"y":536,"w":268,"h":18},{"type":"elev","x":452,"y":452,"w":96,"h":74},{"type":"col","x":292,"y":448,"w":30,"h":30},{"type":"col","x":292,"y":606,"w":30,"h":30}],"spawns":[{"x":940,"y":250},{"x":120,"y":160},{"x":470,"y":84},{"x":648,"y":352},{"x":300,"y":350},{"x":904,"y":372}],"stages":[],"pickups":[{"type":"ammo","x":128,"y":250,"taken":false,"t":0,"amount":30},{"type":"ammo","x":452,"y":296,"taken":false,"t":0,"amount":30},{"type":"ammo","x":886,"y":296,"taken":false,"t":0,"amount":30},{"type":"smgmag","x":300,"y":120,"taken":false,"t":0,"amount":32},{"type":"shells","x":232,"y":336,"taken":false,"t":0,"amount":8},{"type":"medkit","x":96,"y":372,"taken":false,"t":0},{"type":"medkit","x":900,"y":620,"taken":false,"t":0},{"type":"cell","x":646,"y":470,"taken":false,"t":0,"amount":40},{"type":"bottle","x":860,"y":300,"taken":false,"t":0},{"type":"whiskey","x":560,"y":470,"taken":false,"t":0}],"start":{"x":486,"y":262},"exit":{"x":946,"y":260,"w":20,"h":60},"heli":{"x":790,"y":200,"pad":74},"mortars":[{"id":"mt1","x":236,"y":166,"maxhp":240},{"id":"mt2","x":576,"y":126,"maxhp":240}],"crates":[{"id":"ammo","label":"ПАТРОНЫ","x":150,"y":596,"tint":"230,190,110"},{"id":"fuel","label":"ТОПЛИВО","x":372,"y":512,"tint":"206,134,74"},{"id":"shells","label":"СНАРЯДЫ","x":764,"y":574,"tint":"200,92,62"}]},"fort":{"props":[{"type":"bldg","x":110,"y":84,"w":236,"h":116,"kind":"barracks"},{"type":"bldg","x":640,"y":78,"w":260,"h":120,"kind":"hq"},{"type":"bldg","x":660,"y":262,"w":148,"h":92,"kind":"depot"},{"type":"shed","x":108,"y":392,"w":150,"h":84},{"type":"fuel","x":490,"y":120,"w":60,"h":60},{"type":"fuel","x":558,"y":120,"w":60,"h":60},{"type":"tower","x":396,"y":70,"w":44,"h":44},{"type":"pit","x":742,"y":418,"w":86,"h":70},{"type":"sandbag","x":360,"y":470,"w":70,"h":26},{"type":"sandbag","x":470,"y":470,"w":70,"h":26},{"type":"crate","x":250,"y":452,"w":40,"h":40},{"type":"truck","x":560,"y":430,"w":96,"h":52},{"type":"flood","x":884,"y":200,"w":26,"h":26},{"type":"barrier","x":858,"y":612,"w":62,"h":18}],"spawns":[{"x":430,"y":250},{"x":566,"y":330},{"x":724,"y":382},{"x":872,"y":246},{"x":302,"y":432},{"x":618,"y":240}],"stages":[{"at":382,"list":["trooper","at","smg","trooper"]},{"at":606,"list":["at","at","trooper","brute"]},{"at":800,"list":["smg","smg","at","at","elite"]}],"pickups":[{"taken":false,"t":0,"type":"ammo","x":330,"y":236,"amount":30},{"taken":false,"t":0,"type":"ammo","x":520,"y":326,"amount":30},{"taken":false,"t":0,"type":"ammo","x":700,"y":512,"amount":30},{"taken":false,"t":0,"type":"cell","x":878,"y":322,"amount":40},{"taken":false,"t":0,"type":"shells","x":276,"y":470,"amount":8},{"taken":false,"t":0,"type":"medkit","x":386,"y":300},{"taken":false,"t":0,"type":"medkit","x":640,"y":500},{"taken":false,"t":0,"type":"bottle","x":208,"y":300},{"taken":false,"t":0,"type":"bottle","x":862,"y":470},{"taken":false,"t":0,"type":"whiskey","x":452,"y":402}],"start":{"x":306,"y":268},"exit":{"x":932,"y":500,"w":36,"h":112},"gate":{"x":902,"y":500,"w":26,"h":112},"mortarPit":{"x":742,"y":418,"w":86,"h":70},"mortar":{"x":785,"y":452}},"res":{"props":[{"type":"dado","x":30,"y":30,"w":940,"h":16,"wd":"h"},{"type":"dado","x":30,"y":634,"w":940,"h":16,"wd":"h"},{"type":"dado","x":30,"y":30,"w":16,"h":620,"wd":"v"},{"type":"dado","x":954,"y":30,"w":16,"h":620,"wd":"v"},{"type":"desk","x":150,"y":170,"w":200,"h":62},{"type":"col","x":200,"y":300,"w":48,"h":48},{"type":"col","x":200,"y":420,"w":48,"h":48},{"type":"sofa","x":80,"y":300,"w":54,"h":140},{"type":"sofa","x":560,"y":470,"w":150,"h":56},{"type":"plant","x":700,"y":110,"w":46,"h":46},{"type":"plant","x":120,"y":586,"w":44,"h":44},{"type":"barrier","x":330,"y":560,"w":170,"h":26},{"type":"crate","x":430,"y":200,"w":44,"h":44}],"spawns":[{"x":640,"y":210},{"x":700,"y":420},{"x":520,"y":300},{"x":300,"y":520}],"stages":[],"pickups":[],"start":{"x":86,"y":600},"exit":{"x":0,"y":0,"w":1,"h":1},"floors":[[{"type":"ammo","x":300,"y":240,"amount":30},{"type":"medkit","x":660,"y":560},{"type":"bottle","x":96,"y":120},{"type":"cell","x":470,"y":620,"amount":40}],[{"type":"ammo","x":560,"y":300,"amount":30},{"type":"cell","x":740,"y":330,"amount":40},{"type":"medkit","x":110,"y":610},{"type":"bottle","x":90,"y":200},{"type":"smgmag","x":620,"y":300,"amount":32}],[{"type":"cell","x":350,"y":320,"amount":40},{"type":"smgmag","x":540,"y":560,"amount":32},{"type":"medkit","x":880,"y":600},{"type":"ammo","x":420,"y":160,"amount":30},{"type":"bottle","x":620,"y":430}]]},"mayor":{"props":[{"type":"dado","x":650,"y":96,"w":316,"h":14,"wd":"h"},{"type":"dado","x":650,"y":462,"w":316,"h":14,"wd":"h"},{"type":"dado","x":952,"y":96,"w":14,"h":380,"wd":"v"},{"type":"dado","x":650,"y":96,"w":14,"h":150,"wd":"v"},{"type":"dado","x":650,"y":334,"w":14,"h":142,"wd":"v"},{"type":"col","x":628,"y":204,"w":36,"h":36},{"type":"col","x":628,"y":358,"w":36,"h":36},{"type":"dado","x":812,"y":96,"w":12,"h":132,"wd":"v"},{"type":"dado","x":812,"y":312,"w":12,"h":164,"wd":"v"},{"type":"desk","x":834,"y":164,"w":112,"h":46},{"type":"sofa","x":826,"y":396,"w":120,"h":52},{"type":"col","x":690,"y":150,"w":40,"h":40},{"type":"col","x":756,"y":150,"w":40,"h":40},{"type":"col","x":690,"y":410,"w":36,"h":36},{"type":"desk","x":684,"y":422,"w":100,"h":38},{"type":"plant","x":676,"y":380,"w":34,"h":34},{"type":"flood","x":604,"y":222,"w":18,"h":18},{"type":"flood","x":604,"y":356,"w":18,"h":18},{"type":"sandbag","x":586,"y":186,"w":78,"h":28},{"type":"sandbag","x":586,"y":398,"w":78,"h":28},{"type":"ambulance","x":44,"y":440,"w":56,"h":100},{"type":"mat","x":168,"y":478,"w":72,"h":32},{"type":"mat","x":262,"y":478,"w":72,"h":32},{"type":"mat","x":168,"y":568,"w":72,"h":32},{"type":"mat","x":262,"y":568,"w":72,"h":32},{"type":"crate","x":300,"y":602,"w":36,"h":36},{"type":"flood","x":372,"y":470,"w":18,"h":18},{"type":"sandbag","x":380,"y":560,"w":80,"h":26},{"type":"building","x":250,"y":36,"w":150,"h":70},{"type":"bldg","x":430,"y":38,"w":120,"h":66},{"type":"building","x":300,"y":592,"w":160,"h":56},{"type":"car","x":300,"y":360,"w":50,"h":96,"burnt":true},{"type":"rubble","x":350,"y":130,"w":96,"h":64},{"type":"barrier","x":330,"y":296,"w":120,"h":22},{"type":"sandbag","x":398,"y":520,"w":100,"h":28},{"type":"crate","x":470,"y":180,"w":42,"h":42},{"type":"truck","x":480,"y":566,"w":130,"h":56},{"type":"car","x":548,"y":300,"w":96,"h":50},{"type":"barrel","x":430,"y":358,"w":30,"h":30},{"type":"barrel","x":462,"y":368,"w":30,"h":30},{"type":"lamp","x":270,"y":226,"w":14,"h":14},{"type":"lamp","x":560,"y":156,"w":14,"h":14},{"type":"pole","x":420,"y":418,"w":16,"h":16},{"type":"rubble","x":556,"y":452,"w":76,"h":54}],"spawns":[{"x":330,"y":180},{"x":420,"y":560},{"x":500,"y":120},{"x":540,"y":480},{"x":616,"y":272},{"x":740,"y":292},{"x":600,"y":170},{"x":460,"y":300},{"x":736,"y":214}],"stages":[{"trigger":250,"label":"Площадь. Патруль вышел на связь.","list":["shooter","looter","trooper","shooter"]},{"trigger":440,"label":"Ближе к мэрии. Охрана разворачивается.","list":["trooper","smg","brute","shooter","looter"]},{"trigger":630,"label":"Мэрия. Командир внутри — не дай ему уйти.","list":["elite","smg","trooper","brute","shooter","smg"]}],"pickups":[],"start":{"x":150,"y":536},"exit":{"x":40,"y":566,"w":60,"h":80},"commander":{"x":892,"y":300}}}};
 
 </script>
 <script>
@@ -1542,6 +1543,13 @@ const THEMES = {
     bg: 0x0a0908, fog: 0x0a0908, fogD: 0.00044,
     hemi: [0x7a8494, 0x3a2e22, .65], amb: 0x3c3830, ambI: 1.0, moonI: 0,
     lamps: [[0xffd8a0, 1.8, 900, 300, 320, 240], [0xffd8a0, 1.5, 800, 700, 320, 300], [0xffc080, 1.2, 700, 500, 300, 560]]
+  },
+  mayor: {
+    floor: ['asphalt', 0x4a4a48], wall: ['concrete', 0x55504a], ceil: 0, borderH: 760,
+    bg: 0x070a10, fog: 0x0a0f18, fogD: 0.00030,
+    hemi: [0x9ab2d4, 0x2a2e36, .92], amb: 0x3a4450, ambI: .92, moonI: 1.2,
+    lamps: [[0xffe0b0, 1.7, 900, 150, 330, 512], [0xffc078, 1.5, 800, 430, 380, 340],
+      [0xffd8a0, 1.6, 900, 700, 340, 286], [0xffd8a0, 1.4, 800, 880, 340, 300]]
   }
 };
 
@@ -1725,7 +1733,8 @@ const PLAYER = {
     pistol: { owned: false, mag: 0, reserve: 0 },
     plasma: { owned: false, mag: 0, reserve: 0 },
     shotgun: { owned: false, mag: 0, reserve: 0 },
-    smg: { owned: false, mag: 0, reserve: 0 }
+    smg: { owned: false, mag: 0, reserve: 0 },
+    knife: { owned: false, mag: 0, reserve: 0 }
   },
   binocs: false, sprint: false, dead: false, steps: 0
 };
@@ -1862,6 +1871,15 @@ function buildViewGun(kind) {
     g.add(box(2, 2, 5, steel, 0, 5, -22));
     g.add(box(7.2, 10, 8.5, glove, 0.4, -11, 3.4));
     g.add(box(4.2, 5.5, 7, glove, 2.6, -6, -16));
+  } else if (kind === 'knife') {
+    g.add(box(2.4, 2.4, 30, steel, 0, 1, -18));        /* клинок */
+    g.add(box(2.4, 2.4, 7, steel, 0, 1, -6));          /* пятка клинка */
+    g.add(box(1.4, 8, 3, steel, 0, 0, -2));            /* гарда */
+    g.add(box(5, 5.4, 12, dark, 0, -0.4, 5));          /* рукоять */
+    g.add(box(5.2, 4, 3, steel, 0, -0.4, 11));         /* навершие */
+    g.add(box(7.2, 9.5, 9, glove, 0.6, -2, 5));        /* рука в перчатке */
+    g.add(box(4.2, 5.5, 7, glove, 2.6, 1, -4));        /* пальцы */
+    g.rotation.z = -0.12;
   }
   g.position.set(24, -18, -46);
   g.rotation.y = -.10;
@@ -2043,12 +2061,44 @@ function wcfg() { return MISSION_DATA.weapons[PLAYER.weapon]; }
 function wcur() { return PLAYER.weapons[PLAYER.weapon]; }
 function anyWeapon() {
   return PLAYER.weapons.pistol.owned || PLAYER.weapons.plasma.owned ||
-    PLAYER.weapons.shotgun.owned || PLAYER.weapons.smg.owned;
+    PLAYER.weapons.shotgun.owned || PLAYER.weapons.smg.owned || PLAYER.weapons.knife.owned;
+}
+
+/* ближний бой ножом: бьёт всё в конусе перед игроком, патроны не нужны */
+function meleeAttack() {
+  const w = wcfg(), st = wcur();
+  if (PLAYER.reloading > 0 || PLAYER.fireCd > 0 || PLAYER.dead) return;
+  if (!st.owned) return;
+  PLAYER.fireCd = w.cd;
+  PLAYER.recoil = 1;
+  PLAYER.kick += .012;
+  shaking = Math.max(shaking, 1.6);
+  const dx = Math.cos(PLAYER.yaw), dy = Math.sin(PLAYER.yaw);
+  let hitAny = false;
+  for (const e of ENEMIES) {
+    if (e.dead) continue;
+    const ex = e.x - PLAYER.x, ey = e.y - PLAYER.y;
+    const d = Math.hypot(ex, ey);
+    if (d > w.range) continue;
+    const proj = ex * dx + ey * dy;
+    if (proj < -12) continue;
+    if (Math.abs(ex * dy - ey * dx) > e.r + 22 && d > 26) continue;
+    const dir = Math.atan2(ey, ex);
+    damageEnemy(e, w.dmg, PLAYER.x, PLAYER.y, 'player');
+    spawnBlood(wx(e.x), rand(110, 150), wz(e.y), dir);
+    hitAny = true;
+  }
+  const th = targetHitAlong(PLAYER.x, PLAYER.y, dx, dy, w.range + 22);
+  if (th.t) { damageTarget(th.t, w.dmg); hitAny = true; }
+  sfx.swing();
+  if (hitAny) sfx.hit();
+  updateHud();
 }
 
 function fireWeapon() {
   const w = wcfg();
   const st = wcur();
+  if (w.melee) { meleeAttack(); return; }
   if (PLAYER.reloading > 0 || PLAYER.fireCd > 0 || PLAYER.dead) return;
   if (DMGAME.on && DMGAME.deadT > 0) return;
   if (!st.owned) return;
@@ -2245,6 +2295,7 @@ function bindInput() {
     if (e.code === 'Digit2') switchWeapon('plasma');
     if (e.code === 'Digit3') switchWeapon('shotgun');
     if (e.code === 'Digit4') switchWeapon('smg');
+    if (e.code === 'Digit5' || e.code === 'KeyV') switchWeapon('knife');
     if (e.code === 'KeyR') startReload();
     if (e.code === 'KeyE') interact();
     if (e.code === 'KeyQ') dropSupply('ammo');
@@ -2701,6 +2752,44 @@ function addTarget(kind, x, y, hp, extra) {
     WORLD.add(g);
     t.mesh = g;
     t.r = 40;
+  } else if (kind === 'commander') {
+    const g = new THREE.Group();
+    const coat = mat('fabric', 0x3c4436, .9);
+    const coatD = mat('fabric', 0x272d22, .9);
+    const skin = mat(null, 0x8a6a54, .92);
+    const capM = mat('fabric', 0x30362a, .9);
+    const gold = mat('metal', 0xb8923a, .45, .65);
+    const redM = mat(null, 0x8e1f18, .85);
+    const steel = mat('metal', 0x22262a, .55, .6);
+    /* сапоги и полы шинели */
+    g.add(box(18, 62, 22, coatD, -13, 31, 0));
+    g.add(box(18, 62, 22, coatD, 13, 31, 0));
+    g.add(box(54, 52, 34, coat, 0, 86, 0));
+    /* торс, ремень, портупея */
+    g.add(box(48, 60, 28, coat, 0, 132, 0));
+    g.add(box(50, 9, 30, coatD, 0, 106, 0));
+    g.add(box(9, 58, 31, coatD, 0, 132, -1));
+    g.add(box(20, 16, 6, gold, 0, 126, -15));          /* пряжка */
+    /* руки и погоны */
+    g.add(box(14, 62, 16, coat, -32, 128, 0));
+    g.add(box(14, 62, 16, coat, 32, 128, 0));
+    g.add(box(17, 5, 22, gold, -23, 163, 0));
+    g.add(box(17, 5, 22, gold, 23, 163, 0));
+    /* голова, фуражка с красным околышем и кокардой */
+    g.add(box(24, 26, 24, skin, 0, 173, 0));
+    g.add(box(30, 6, 28, redM, 0, 187, 0));
+    g.add(box(36, 9, 32, capM, 0, 194, 0));
+    g.add(box(30, 4, 12, capM, 0, 184, -17));
+    g.add(box(8, 8, 3, MAT_EMIT(0xffd24a, 1.0), 0, 194, -17));
+    /* пистолет в правой руке, направлен вперёд */
+    g.add(box(7, 11, 28, steel, 23, 122, -26));
+    g.add(box(6, 15, 8, steel, 23, 109, -16));
+    g.add(box(22, 7, 4, mat(null, 0x1c1a16, .7), 0, 176, -13));   /* тёмные очки */
+    g.add(box(10, 3, 3, mat(null, 0x6a5040, .8), 0, 165, -12));    /* рот */
+    g.position.set(wx(x), 0, wz(y));
+    WORLD.add(g);
+    t.mesh = g;
+    t.r = 44;
   }
   TARGETS.push(t);
   return t;
@@ -2729,10 +2818,10 @@ function updateTargets(dt) {
     const dx = PLAYER.x - t.x, dy = PLAYER.y - t.y;
     const d = Math.hypot(dx, dy) || 1;
     if (t.mesh) t.mesh.rotation.y = Math.atan2(dy, dx) - Math.PI / 2;
-    if ((t.kind === 'aa' || t.kind === 'mortar' || t.kind === 'tank' || t.kind === 'president') && d < 1000) {
+    if ((t.kind === 'aa' || t.kind === 'mortar' || t.kind === 'tank' || t.kind === 'president' || t.kind === 'commander') && d < 1000) {
       t.fireT -= dt;
       if (t.fireT <= 0 && losClear(t.x, t.y, PLAYER.x, PLAYER.y)) {
-        t.fireT = t.kind === 'tank' ? 3.4 : (t.kind === 'president' ? .7 : 2.2);
+        t.fireT = t.kind === 'tank' ? 3.4 : ((t.kind === 'president' || t.kind === 'commander') ? .7 : 2.2);
         if (t.kind === 'mortar') {
           /* навесной обстрел: тень падает рядом с игроком */
           const tx = PLAYER.x + rand(-90, 90), ty = PLAYER.y + rand(-90, 90);
@@ -2746,8 +2835,8 @@ function updateTargets(dt) {
           spawnFire(PLAYER.x + rand(-30, 30), PLAYER.y + rand(-30, 30), 60, 1);
           if (Math.random() < .8) hurtPlayer(22);
           sfx.boom(.6);
-        } else if (t.kind === 'president') {
-          enemyShoot({ x: t.x, y: t.y, yaw: Math.atan2(dy, dx), dmg: 5, kind: 'smg' });
+        } else if (t.kind === 'president' || t.kind === 'commander') {
+          enemyShoot({ x: t.x, y: t.y, yaw: Math.atan2(dy, dx), dmg: t.kind === 'commander' ? 6 : 5, kind: 'smg' });
         } else {
           const mz = { x: wx(t.x), y: 100, z: wz(t.y) };
           addTracer(mz.x, mz.y, mz.z, wx(PLAYER.x), 120, wz(PLAYER.y), 0xff5a2a);
@@ -2779,7 +2868,7 @@ const DIRECTOR = {
   waves: [], stages: [], total: 0, spawned: 0, alive: 0
 };
 
-const NO_AUTO_UNLOCK = { fort: 1, res: 1, village: 1, roof: 1 };
+const NO_AUTO_UNLOCK = { fort: 1, res: 1, village: 1, roof: 1, mayor: 1 };
 
 function directorReset() {
   DIRECTOR.kind = LEVEL.def.stages && LEVEL.def.stages.length && LEVEL.id !== 'bar' ? 'stages' : 'waves';
@@ -3008,11 +3097,12 @@ function saveSettings() {
 /* ---------------- прогресс ---------------- */
 const PROGRESS_KEY = 'lastorder3d.progress.v1';
 const SAVE_KEY = 'lastorder3d.save.v1';
-const ORDER = ['bar', 'street', 'school', 'village', 'factory', 'farm', 'roof', 'fort', 'res'];
+const ORDER = ['bar', 'street', 'school', 'village', 'factory', 'farm', 'roof', 'fort', 'res', 'mayor'];
 const TITLES = {
   bar: 'Бар «У Гая»', street: 'Улица · телестанция', school: 'Школа №4 · больница',
   village: 'Деревня и три ПВО', factory: 'Завод №7', farm: 'Ферма у реки',
-  roof: 'Крыша и два миномёта', fort: 'Форт и последний танк', res: 'Резиденция · президент'
+  roof: 'Крыша и два миномёта', fort: 'Форт и последний танк', res: 'Резиденция · президент',
+  mayor: 'Мэрия · вражеский командир'
 };
 const SUBTITLES = {
   bar: 'три волны, пистолет под стойкой',
@@ -3023,7 +3113,8 @@ const SUBTITLES = {
   farm: 'авиаудары по колоннам',
   roof: 'миномёты и груз',
   fort: 'танк и ворота',
-  res: 'верхний этаж и президент'
+  res: 'верхний этаж и президент',
+  mayor: 'госпиталь, нож и пистолет'
 };
 const PROGRESS = { done: {}, last: 'bar' };
 
@@ -3060,7 +3151,7 @@ function writeSave() {
     v: 1, mission: GAME.mission, hp: PLAYER.hp, bottles: PLAYER.bottles, weapon: PLAYER.weapon,
     weapons: {}, binocs: PLAYER.binocs, at: Date.now()
   };
-  ['pistol', 'plasma', 'shotgun', 'smg'].forEach(k => { st.weapons[k] = Object.assign({}, PLAYER.weapons[k]); });
+  ['pistol', 'plasma', 'shotgun', 'smg', 'knife'].forEach(k => { st.weapons[k] = Object.assign({}, PLAYER.weapons[k]); });
   try { localStorage.setItem(SAVE_KEY, JSON.stringify(st)); PROGRESS.saved = st; } catch (e) { }
   toast('Сохранено: ' + TITLES[GAME.mission], 1800);
   renderSaveMeta();
@@ -3069,7 +3160,7 @@ function renderSaveMeta() {
   const s = PROGRESS.saved;
   if (!els.saveMeta) return;
   els.saveMeta.textContent = s
-    ? 'СОХРАНЕНИЕ · ' + (TITLES[s.mission] || s.mission).toUpperCase() + ' · ОТБИТО ' + unlockedCount() + ' ИЗ 9'
+    ? 'СОХРАНЕНИЕ · ' + (TITLES[s.mission] || s.mission).toUpperCase() + ' · ОТБИТО ' + unlockedCount() + ' ИЗ 10'
     : 'СОХРАНЕНИЙ НЕТ';
   if (els.loadBtn) els.loadBtn.classList.toggle('is-disabled', !s);
   if (els.loadBtn2) els.loadBtn2.classList.toggle('is-disabled', !s);
@@ -3093,6 +3184,9 @@ function updateHud() {
   if (!st.owned) {
     els.ammoNum.textContent = '— / —';
     els.ammoLabel.textContent = 'НЕТ ОРУЖИЯ';
+  } else if (w && w.melee) {
+    els.ammoNum.textContent = '∞';
+    els.ammoLabel.textContent = w.short || w.name;
   } else {
     els.ammoNum.textContent = st.mag + ' / ' + st.reserve;
     els.ammoLabel.textContent = w.short || w.name;
@@ -3237,7 +3331,7 @@ function showEnd(win) {
   els.endTitle.textContent = win ? 'Заказ закрыт' : 'Смена не закончена';
   const nextId = ORDER[n];
   els.endText.textContent = win
-    ? (nextId ? 'Дальше — ' + TITLES[nextId] + '. Открыто ' + unlockedCount() + ' из 9 заказов.' : 'Девять заказов одной ночью. Ты дошёл до конца.')
+    ? (nextId ? 'Дальше — ' + TITLES[nextId] + '. Открыто ' + unlockedCount() + ' из 10 заказов.' : 'Десять заказов одной ночью. Ты дошёл до конца.')
     : 'Марк не дошёл. Попробуй ещё — или смени сложность в настройках.';
   const stats = [
     ['Убито', STATS.kills], ['Выстрелов', STATS.shots], ['Попаданий', STATS.hits],
@@ -3327,6 +3421,10 @@ const BRIEFS = {
   res: {
     lead: 'Резиденция. Мрамор, тишина и президент на верхнем этаже.',
     body: 'Пробейся через залы, сними охрану и президента с пулемётом. После него дверь на выход откроется.'
+  },
+  mayor: {
+    lead: 'Война закончилась. Но началась новая. Ты в полевом госпитале — руки бинтует санитар, за окном стреляют.',
+    body: 'У тебя только нож и пистолет — всё остальное добудешь с убитых солдат. Пробейся через площадь к мэрии и уничтожь вражеского командира: он засел на втором этаже. Потом уходи к эвакуации у госпиталя. Нож — клавиша 5 (или V), бьёт вплотную и без патронов.'
   }
 };
 
@@ -3354,7 +3452,8 @@ function resetPlayer(id, dm) {
     pistol: { owned: false, mag: 0, reserve: 0 },
     plasma: { owned: false, mag: 0, reserve: 0 },
     shotgun: { owned: false, mag: 0, reserve: 0 },
-    smg: { owned: false, mag: 0, reserve: 0 }
+    smg: { owned: false, mag: 0, reserve: 0 },
+    knife: { owned: false, mag: 0, reserve: 0 }
   };
   PLAYER.binocs = false;
   if (dm) {
@@ -3363,12 +3462,21 @@ function resetPlayer(id, dm) {
       pistol: { owned: true, mag: 8, reserve: 60 },
       plasma: { owned: true, mag: 20, reserve: 60 },
       shotgun: { owned: true, mag: 6, reserve: 30 },
-      smg: { owned: true, mag: 32, reserve: 160 }
+      smg: { owned: true, mag: 32, reserve: 160 },
+      knife: { owned: false, mag: 0, reserve: 0 }
     };
     PLAYER.weapon = 'smg';
     PLAYER.bottles = 2;
     PLAYER.binocs = true;
     buildViewGun('smg');
+    return;
+  }
+  /* Миссия 10: полевой госпиталь, в руках только нож и пистолет */
+  if (id === 'mayor') {
+    PLAYER.weapons.knife = { owned: true, mag: 0, reserve: 0 };
+    PLAYER.weapons.pistol = { owned: true, mag: 8, reserve: 16 };
+    PLAYER.weapon = 'pistol';
+    buildViewGun('pistol');
     return;
   }
   const n = ORDER.indexOf(id) + 1;
@@ -3490,6 +3598,98 @@ function spawnResStuff(def) {
   LEVEL.exits.push({ rect: r, mesh: z, unlocked: false });
 }
 
+/* ---------- декорации миссии 10: палатка госпиталя и вывеска мэрии ---------- */
+function textBoard(text, wcm, hcm) {
+  const c = document.createElement('canvas');
+  c.width = 512; c.height = 128;
+  const g = c.getContext('2d');
+  g.fillStyle = '#141f2a'; g.fillRect(0, 0, 512, 128);
+  g.strokeStyle = '#c9a24a'; g.lineWidth = 8; g.strokeRect(7, 7, 498, 114);
+  g.fillStyle = '#f2e6c8'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.font = 'bold 78px Georgia, "Times New Roman", serif';
+  g.fillText(text, 256, 70);
+  const t = new THREE.CanvasTexture(c);
+  t.encoding = THREE.sRGBEncoding;
+  t.anisotropy = 4;
+  return new THREE.Mesh(new THREE.PlaneGeometry(wcm, hcm), new THREE.MeshBasicMaterial({ map: t, toneMapped: false }));
+}
+
+function buildFieldTent() {
+  const g = new THREE.Group();
+  const canvasM = mat('fabric', 0x5c6446, .95);
+  const metalM = mat('metal', 0x2a2e2a, .8, .4);
+  const X0 = 138, X1 = 356, Y0 = 454, Y1 = 618;
+  const mx = (X0 + X1) / 2, my = (Y0 + Y1) / 2;
+  [[X0 + 5, Y0 + 5], [X1 - 5, Y0 + 5], [X0 + 5, Y1 - 5], [X1 - 5, Y1 - 5],
+   [X0 + 5, my], [mx, Y0 + 5], [mx, Y1 - 5]].forEach(([x, y]) => {
+    g.add(box(9, 322, 9, metalM, wx(x), 161, wz(y)));
+  });
+  const wcm = (X1 - X0) * S, dcm = (Y1 - Y0) * S;
+  const r1 = box(wcm, 7, dcm * .54, canvasM, wx(mx), 334, wz(my + (Y1 - Y0) * .25));
+  r1.rotation.x = .10;
+  const r2 = box(wcm, 7, dcm * .54, canvasM, wx(mx), 334, wz(my - (Y1 - Y0) * .25));
+  r2.rotation.x = -.10;
+  g.add(r1, r2);
+  /* передний борт палатки (смотрит на площадь) с красным крестом */
+  const fx = wx(X1);
+  g.add(box(4, 36, dcm, canvasM, fx, 320, wz(my)));
+  /* белый щит с красным крестом с обеих сторон борта */
+  const shieldM = new THREE.MeshBasicMaterial({ color: 0xf2efe6 }); shieldM.toneMapped = false;
+  const crossM = new THREE.MeshBasicMaterial({ color: 0xd8241a }); crossM.toneMapped = false;
+  g.add(box(6, 54, 54, shieldM, fx + 3, 300, wz(my)));
+  [fx + 0.5, fx + 5.5].forEach(bx => {
+    g.add(box(4, 40, 14, crossM, bx, 300, wz(my)));
+    g.add(box(4, 14, 40, crossM, bx, 300, wz(my)));
+  });
+  /* задний борт */
+  g.add(box(4, 36, dcm, canvasM, wx(X0), 320, wz(my)));
+  /* капельницы у коек */
+  [[248, 516], [248, 566], [338, 520]].forEach(([x, y]) => {
+    g.add(cyl(2.4, 200, metalM, wx(x), 100, wz(y), 6));
+    g.add(box(8, 12, 5, MAT_EMIT(0xdfe8e4, .35), wx(x) + 3, 196, wz(y)));
+  });
+  WORLD.add(g);
+}
+
+function buildMayorDecor() {
+  /* вывеска «МЭРИЯ» над входом, лицом к площади */
+  const sx = wx(650) - 5;
+  WORLD.add(box(6, 66, 250, mat('wood', 0x2e2418, .8), sx + 2, 307, wz(290)));
+  const sign = textBoard('МЭРИЯ', 240, 58);
+  sign.position.set(sx - 2, 307, wz(290));
+  sign.rotation.y = -Math.PI / 2;
+  WORLD.add(sign);
+  /* карниз над входом */
+  WORLD.add(box(20, 18, 300, mat('concrete', 0xcfc6b0, .88), wx(650) - 2, 351, wz(290)));
+  /* красные знамёна по бокам входа */
+  [[232], [348]].forEach(([y]) => {
+    WORLD.add(box(4, 150, 22, mat('fabric', 0x8a1c18, .85), sx, 236, wz(y)));
+    WORLD.add(box(5, 10, 24, MAT_EMIT(0xd8b04a, .55), sx - 1, 316, wz(y)));
+  });
+  /* золотая звезда над вывеской */
+  const star = glow(0xffd24a, 60, .85);
+  star.position.set(sx - 6, 350, wz(290));
+  WORLD.add(star);
+}
+
+function spawnMayorStuff(def) {
+  buildFieldTent();
+  buildMayorDecor();
+  const c = def.commander || { x: 892, y: 300 };
+  const fp = freeSpot(c.x, c.y, 26);
+  const t = addTarget('commander', fp.x, fp.y, 380, { label: 'командир' });
+  LEVEL.commander = t;
+  LEVEL.exits.length = 0;
+  const r = def.exit && def.exit.w > 4 ? def.exit : { x: 40, y: 566, w: 60, h: 80 };
+  const z = new THREE.Mesh(new THREE.PlaneGeometry(r.w * S, r.h * S),
+    new THREE.MeshBasicMaterial({ color: 0x36d67a, transparent: true, opacity: .16, side: THREE.DoubleSide, depthWrite: false }));
+  z.rotation.x = -Math.PI / 2;
+  z.position.set(wx(r.x + r.w / 2), 3, wz(r.y + r.h / 2));
+  z.visible = false;
+  WORLD.add(z);
+  LEVEL.exits.push({ rect: r, mesh: z, unlocked: false });
+}
+
 /* ---------------- запуск миссии ---------------- */
 function startMission(id) {
   dmStop();
@@ -3519,6 +3719,7 @@ function startMission(id) {
   PLAYER.yaw = -Math.PI / 2;
   if (id === 'street') PLAYER.yaw = 0;
   if (id === 'fort') PLAYER.yaw = 0;
+  if (id === 'mayor') PLAYER.yaw = 0;
 
   /* цели */
   GAME.objectives = buildObjectives(id);
@@ -3542,6 +3743,7 @@ function startMission(id) {
     LEVEL.exits.push({ rect: r, mesh: z, unlocked: false });
   }
   if (id === 'fort') spawnFortStuff(def);
+  if (id === 'mayor') spawnMayorStuff(def);
   if (id === 'res') {
     spawnResStuff(def);
     DIRECTOR.kind = 'stages';
@@ -3617,6 +3819,12 @@ function buildObjectives(id) {
     { id: 'gate', text: 'Пробить ворота' },
     { id: 'out', text: 'Уйти за стену' }
   ]);
+  if (id === 'mayor') return L([
+    { id: 'out', text: 'Выйти из полевого госпиталя', active: true },
+    { id: 'breach', text: 'Пробиться через площадь к мэрии (0 / 3)' },
+    { id: 'comm', text: 'Уничтожить вражеского командира в мэрии' },
+    { id: 'evac', text: 'Уйти к эвакуации' }
+  ]);
   return L([
     { id: 'guard', text: 'Пробиться через охрану', active: true },
     { id: 'pres', text: 'Снять президента' },
@@ -3682,6 +3890,15 @@ function syncMission() {
     const g = LEVEL.gateTarget;
     setObj('gate', 'Пробить ворота', !!(g && g.dead), !!(g && !g.dead) && DIRECTOR.done);
     setObj('out', 'Уйти за стену', false, !!(g && g.dead));
+  } else if (id === 'mayor') {
+    const cm = LEVEL.commander;
+    const left = PLAYER.x > 240 || DIRECTOR.stage >= 0 || (STATS.stagesDone || 0) > 0;
+    const total = (DIRECTOR.stages && DIRECTOR.stages.length) || 3;
+    setObj('out', 'Выйти из полевого госпиталя', left, !left);
+    setObj('breach', 'Пробиться через площадь к мэрии (' + Math.min(total, STATS.stagesDone || 0) + ' / ' + total + ')',
+      DIRECTOR.done, left && !DIRECTOR.done);
+    setObj('comm', 'Уничтожить вражеского командира в мэрии', !!(cm && cm.dead), left && !(cm && cm.dead));
+    setObj('evac', 'Уйти к эвакуации', false, !!(cm && cm.dead));
   } else if (id === 'res') {
     const p = LEVEL.president;
     const guardDone = DIRECTOR.done || (STATS.kills || 0) >= 3;
@@ -3704,6 +3921,8 @@ function checkMissionUnlock() {
     if (m >= 2 && !LEVEL.exits[0].unlocked) unlockExit();
   } else if (id === 'res') {
     if (LEVEL.president && LEVEL.president.dead && !LEVEL.exits[0].unlocked) unlockExit();
+  } else if (id === 'mayor') {
+    if (LEVEL.commander && LEVEL.commander.dead && LEVEL.exits[0] && !LEVEL.exits[0].unlocked) unlockExit();
   } else if (id === 'fort') {
     if (LEVEL.gateTarget && LEVEL.gateTarget.dead && !LEVEL.exits[0].unlocked) {
       if (LEVEL.gateTarget.solid) {
@@ -3850,6 +4069,25 @@ onKill = function (e) {
       addPickup('bottle', e.x, e.y, 0);
     }
   }
+  if (GAME.mission === 'mayor') {
+    /* всё остальное оружие и патроны — с убитых солдат */
+    const k = STATS.kills || 0;
+    const drop = (t, amt) => {
+      const fp = freeSpot(e.x, e.y, 14);
+      addPickup(t, fp.x, fp.y, amt || 0);
+    };
+    if (k === 1) drop('ammo', 16);
+    else if (k === 2) drop('ammo', 24);
+    else if (k === 3) drop('shotgun');
+    else if (k === 4) drop('shells', 18);
+    else if (k === 5) drop('smg');
+    else if (k === 6) drop('smgmag', 32);
+    else if (k === 7) drop('plasma');
+    else if (k === 8) drop('cell', 40);
+    else if (k === 9) drop('medkit');
+    else if (k === 10) drop('ammo', 30);
+    else if (k % 2 === 0) drop(pick(['ammo', 'medkit', 'shells', 'cell', 'smgmag']), k % 4 === 0 ? 24 : 0);
+  }
 };
 onTargetDown = function (t) {
   spawnSpark(t.mesh.position.x, 120, t.mesh.position.z, 0xffa040, 30, 340);
@@ -3878,7 +4116,7 @@ function bindMenus() {
     if (!PROGRESS.saved) return;
     startMission(PROGRESS.saved.mission);
     if (PROGRESS.saved.weapons) {
-      ['pistol', 'plasma', 'shotgun', 'smg'].forEach(k => {
+      ['pistol', 'plasma', 'shotgun', 'smg', 'knife'].forEach(k => {
         if (PROGRESS.saved.weapons[k]) PLAYER.weapons[k] = Object.assign({}, PROGRESS.saved.weapons[k]);
       });
       PLAYER.weapon = PROGRESS.saved.weapon || PLAYER.weapon;
